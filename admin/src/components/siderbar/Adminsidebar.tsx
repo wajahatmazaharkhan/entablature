@@ -561,7 +561,7 @@ export default function AdminSidebar({
                     >
                         <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400" />
                         <Link to='https://stats.uptimerobot.com/hbpwUvexUV' className={'cursor-pointer hover:underline' + cn(isRailCollapsed && 'md:hidden')}>
-                            All systems operational
+                            View system status
                         </Link>
                     </div>
                     <button
