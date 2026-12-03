@@ -3,7 +3,6 @@ import { useParams, useNavigate } from 'react-router-dom';
 import {
     ArrowLeft,
     CheckCircle2,
-    ChevronDown,
     Eye,
     FileSpreadsheet,
     FileText,
@@ -17,6 +16,7 @@ import {
     ImageIcon,
     Users,
 } from 'lucide-react';
+import ManuscriptPreview from './ManuscriptPreview';
 import { apiClient } from '@/api/api-client';
 import { cn } from '@/lib/utils';
 import useTitle from '@/hooks/useTitle';
@@ -378,9 +378,9 @@ export default function ReviewWindow() {
                                             </div>
                                         </div>
                                     </div>
-                                    <button className="rounded-xl bg-white px-5 py-2.5 text-xs font-bold text-slate-700 shadow-sm ring-1 ring-inset ring-slate-200 transition-all hover:bg-slate-50 hover:shadow">
+                                    {/* <button className="rounded-xl bg-white px-5 py-2.5 text-xs font-bold text-slate-700 shadow-sm ring-1 ring-inset ring-slate-200 transition-all hover:bg-slate-50 hover:shadow">
                                         View Profile
-                                    </button>
+                                    </button> */}
                                 </div>
 
                                 {/* Co-Authors Box */}
@@ -534,20 +534,11 @@ export default function ReviewWindow() {
                                     Manuscript Content
                                 </h3>
                             </div>
-                            <div className="p-8">
-                                <div
-                                    className="prose prose-slate max-w-none prose-headings:font-extrabold prose-headings:tracking-tight prose-h2:text-2xl prose-p:text-slate-600 prose-p:leading-relaxed prose-a:font-semibold prose-a:text-indigo-600 hover:prose-a:text-indigo-500 prose-img:rounded-2xl prose-img:shadow-sm"
-                                    dangerouslySetInnerHTML={{
-                                        __html: blog.content,
-                                    }}
+                            <div className="px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+                                <ManuscriptPreview
+                                    content={blog.content}
+                                    articleSlug={slug}
                                 />
-                                <div className="mt-10 flex justify-center border-t border-slate-100 pt-8">
-                                    <button className="flex items-center gap-2 rounded-full bg-slate-50 px-6 py-2.5 text-sm font-bold text-indigo-600 shadow-sm ring-1 ring-inset ring-slate-200 transition-all hover:bg-indigo-50 hover:ring-indigo-200">
-                                        Read full draft (
-                                        {wordCount.toLocaleString()} words)
-                                        <ChevronDown className="h-4 w-4" />
-                                    </button>
-                                </div>
                             </div>
                         </div>
                     </div>
