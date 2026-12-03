@@ -3,10 +3,12 @@
         "Cloudnery",
         "getuser",
         "Ideasgrid",
+        "IISPPR",
         "pdfs",
         "Reviewwindow",
         "uploadoncloudinary",
         "useremail",
         "Usermanagement"
-    ]
+    ],
+    "python.terminal.useEnvFile": true
 }
