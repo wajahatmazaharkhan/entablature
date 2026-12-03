@@ -1,55 +1,76 @@
-import { Button as ButtonPrimitive } from "@base-ui/react/button"
-import { cva, type VariantProps } from "class-variance-authority"
-import { cn } from "cn"
+import MuiButton from '@mui/material/Button';
+import type { ButtonProps as MuiButtonProps } from '@mui/material/Button';
+import { cn } from '@/lib/utils';
 
-const buttonVariants = cva(
-  "group/button inline-flex shrink-0 items-center justify-center rounded-none border border-transparent bg-clip-padding text-xs font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-1 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-  {
-    variants: {
-      variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/80",
-        outline:
-          "border-border bg-background hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
-        secondary:
-          "bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
-        ghost:
-          "hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50",
-        destructive:
-          "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
-        link: "text-primary underline-offset-4 hover:underline",
-      },
-      size: {
-        default:
-          "h-8 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
-        xs: "h-6 gap-1 rounded-none px-2 text-xs has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3",
-        sm: "h-7 gap-1 rounded-none px-2.5 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3.5",
-        lg: "h-9 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
-        icon: "size-8",
-        "icon-xs": "size-6 rounded-none [&_svg:not([class*='size-'])]:size-3",
-        "icon-sm": "size-7 rounded-none",
-        "icon-lg": "size-9",
-      },
-    },
-    defaultVariants: {
-      variant: "default",
-      size: "default",
-    },
-  }
-)
+const buttonVariants = {
+  default: { variant: 'contained' as const, color: 'primary' as const },
+  outline: { variant: 'outlined' as const, color: 'primary' as const },
+  secondary: { variant: 'contained' as const, color: 'secondary' as const },
+  ghost: { variant: 'text' as const, color: 'primary' as const },
+  destructive: { variant: 'contained' as const, color: 'error' as const },
+  link: { variant: 'text' as const, color: 'primary' as const },
+};
 
+export type ButtonVariant = keyof typeof buttonVariants;
+export type ButtonSize = 'xs' | 'sm' | 'default' | 'lg' | 'icon' | 'icon-sm' | 'icon-lg';
+
+/**
+ * MUI-backed button that keeps the original shadcn API
+ * (`variant`: default | outline | secondary | ghost | destructive | link,
+ *  `size`: xs | sm | default | lg | icon | icon-sm | icon-lg) so every
+ * existing consumer keeps working unchanged.
+ */
 function Button({
   className,
-  variant = "default",
-  size = "default",
+  variant = 'default',
+  size = 'default',
+  children,
+  sx,
   ...props
-}: ButtonPrimitive.Props & VariantProps<typeof buttonVariants>) {
+}: Omit<MuiButtonProps, 'variant' | 'color' | 'size'> & {
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+}) {
+  const mapped = buttonVariants[variant] ?? buttonVariants.default;
+
+  const sizeSx: Record<ButtonSize, MuiButtonProps['sx']> = {
+    xs: { minHeight: 26, fontSize: '0.75rem', py: 0.25, px: 1.25 },
+    sm: undefined,
+    default: undefined,
+    lg: undefined,
+    icon: { minWidth: 34, width: 34, height: 34, minHeight: 34, p: 0, borderRadius: '8px' },
+    'icon-sm': { minWidth: 28, width: 28, height: 28, minHeight: 28, p: 0, borderRadius: 8 },
+    'icon-lg': { minWidth: 40, width: 40, height: 40, minHeight: 40, p: 0, borderRadius: 10 },
+  };
+
+  const baseSx: MuiButtonProps['sx'] =
+    variant === 'link'
+      ? {
+          textDecoration: 'none',
+          minHeight: 'auto',
+          py: 0,
+          px: 0,
+          '&:hover': { textDecoration: 'underline', backgroundColor: 'transparent' },
+        }
+      : undefined;
+
+  const muiSize =
+    size === 'lg' ? 'large' : size === 'sm' || size.startsWith('icon') ? 'small' : 'medium';
+
   return (
-    <ButtonPrimitive
+    <MuiButton
       data-slot="button"
-      className={cn(buttonVariants({ variant, size, className }))}
+      variant={mapped.variant}
+      color={mapped.color}
+      size={muiSize}
+      className={cn(className)}
+      sx={[sizeSx[size], baseSx, ...(Array.isArray(sx) ? sx : sx ? [sx] : [])]}
+      disableElevation
       {...props}
-    />
-  )
+    >
+      {children}
+    </MuiButton>
+  );
 }
 
 export { Button, buttonVariants }

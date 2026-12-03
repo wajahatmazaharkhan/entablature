@@ -50,8 +50,16 @@ import {
     UserCog,
 } from 'lucide-react';
 
+import Box from '@mui/material/Box';
+import Card from '@mui/material/Card';
+import CardContent from '@mui/material/CardContent';
+import Chip from '@mui/material/Chip';
+import Typography from '@mui/material/Typography';
+import { alpha } from '@mui/material/styles';
+
 import { apiClient } from '@/api/api-client';
 import { cn } from '@/lib/utils';
+import theme from '@/theme';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
@@ -240,23 +248,40 @@ function RangeToggle({
     onChange: (v: RangeOption) => void;
 }) {
     return (
-        <div className="inline-flex items-center gap-1 rounded-full bg-white p-1 shadow-sm">
+        <Box
+            sx={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 0.5,
+                p: 0.5,
+                bgcolor: 'background.paper',
+                border: '1px solid',
+                borderColor: 'divider',
+                borderRadius: 999,
+                boxShadow: 1,
+            }}
+        >
             {RANGE_OPTIONS.map((option) => (
-                <button
+                <Button
                     key={option}
                     type="button"
+                    variant={value === option ? 'default' : 'ghost'}
                     onClick={() => onChange(option)}
-                    className={cn(
-                        'rounded-full px-3 py-1.5 text-xs font-semibold transition-colors sm:text-sm',
-                        value === option
-                            ? 'bg-indigo-600 text-white'
-                            : 'text-slate-500 hover:text-slate-700',
-                    )}
+                    sx={{
+                        minWidth: 'auto',
+                        borderRadius: 999,
+                        px: 1.5,
+                        py: 0.5,
+                        minHeight: 28,
+                        fontSize: { xs: '0.75rem', sm: '0.875rem' },
+                        fontWeight: 600,
+                        lineHeight: 1.4,
+                    }}
                 >
                     {option}
-                </button>
+                </Button>
             ))}
-        </div>
+        </Box>
     );
 }
 

@@ -253,3 +253,380 @@
         letter-spacing: var(--tracking-normal);
     }
 }
+
+/* =====================================================================
+   Manuscript Content Preview
+   Editorial typesetting for stored blog HTML rendered in the review window
+   (admin/src/pages/editor/review/ManuscriptPreview.tsx).
+   Scoped under `.manuscript` so it never affects the rest of the admin UI.
+   ===================================================================== */
+
+.manuscript-surface {
+	/* No fixed height: the full document scrolls naturally with the page. */
+	max-height: none;
+	overflow: visible;
+	/* Page surface */
+	background: #fff;
+	color: #1e293b;
+	/* Comfortable measure (~70-80 characters) while still filling the column */
+	max-width: 46rem;
+	margin-inline: auto;
+	/* Page-like presentation */
+	border-radius: 0.75rem;
+	border: 1px solid rgba(148, 163, 184, 0.25);
+	box-shadow:
+		0 1px 2px rgba(15, 23, 42, 0.04),
+		0 12px 32px -16px rgba(15, 23, 42, 0.18);
+	padding: clamp(1.5rem, 4vw, 3.5rem) clamp(1.25rem, 5vw, 4rem);
+	transition: max-height 0.35s ease;
+}
+
+/* Collapsed state — applied only while the "Read full draft" toggle is on. */
+.manuscript-surface.is-collapsed {
+	max-height: 800px;
+	overflow: hidden;
+}
+
+/* Soft fade while the document is collapsed */
+.manuscript-fade {
+	pointer-events: none;
+	position: absolute;
+	inset-inline: 0;
+	bottom: 4.5rem;
+	height: 8rem;
+	background: linear-gradient(
+		to bottom,
+		rgba(255, 255, 255, 0),
+		rgba(255, 255, 255, 0.95) 70%,
+		#fff
+	);
+}
+
+/* ---------- Typography ---------- */
+
+.manuscript {
+	font-family: var(--font-serif);
+	font-size: 1.0625rem;
+	line-height: 1.85;
+	color: #1e293b;
+	overflow-wrap: anywhere;
+	word-break: normal;
+}
+
+/* Quill applies this class to justified paragraphs — honour it. */
+.manuscript .ql-align-justify,
+.manuscript p.ql-align-justify {
+	text-align: justify;
+	text-justify: inter-word;
+}
+
+/* Body paragraphs: justified with a readable rhythm */
+.manuscript p {
+	margin-block: 0 1.15em;
+	text-align: justify;
+	text-justify: inter-word;
+	hyphens: auto;
+}
+
+/* Explicit Quill alignment overrides */
+.manuscript p.ql-align-center {
+	text-align: center;
+	hyphens: none;
+}
+.manuscript p.ql-align-right {
+	text-align: right;
+	hyphens: none;
+}
+.manuscript p.ql-align-left {
+	text-align: left;
+	hyphens: none;
+}
+
+/* Empty paragraphs (`<p><br></p>`) keep their vertical space */
+.manuscript p:empty,
+.manuscript p:has(> br:only-child),
+.manuscript p:has(> br:only-child + br:only-child) {
+	min-height: 1.4em;
+	margin-block-end: 1.15em;
+}
+
+/* First paragraph after a heading or at the document start has no top gap */
+.manuscript > :first-child,
+.manuscript h1 + p,
+.manuscript h2 + p,
+.manuscript h3 + p,
+.manuscript h4 + p,
+.manuscript h5 + p,
+.manuscript h6 + p,
+.manuscript blockquote + p,
+.manuscript ul + p,
+.manuscript ol + p,
+.manuscript figure + p {
+	margin-block-start: 0;
+}
+
+/* ---------- Headings ---------- */
+
+.manuscript h1,
+.manuscript h2,
+.manuscript h3,
+.manuscript h4,
+.manuscript h5,
+.manuscript h6 {
+	font-family: var(--font-serif);
+	font-weight: 700;
+	line-height: 1.3;
+	color: #0f172a;
+	margin-block: 1.8em 0.7em;
+	letter-spacing: -0.01em;
+}
+
+.manuscript h1 {
+	font-size: 2rem;
+	margin-block-start: 0;
+}
+.manuscript h2 {
+	font-size: 1.5rem;
+}
+.manuscript h3 {
+	font-size: 1.25rem;
+}
+.manuscript h4 {
+	font-size: 1.1rem;
+}
+.manuscript h5,
+.manuscript h6 {
+	font-size: 1rem;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: #334155;
+}
+
+/* ---------- Inline formatting ---------- */
+
+.manuscript strong,
+.manuscript b {
+	font-weight: 700;
+	color: #0f172a;
+}
+
+.manuscript em,
+.manuscript i {
+	font-style: italic;
+}
+
+.manuscript u {
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.manuscript s,
+.manuscript strike {
+	text-decoration: line-through;
+}
+
+.manuscript code {
+	font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+	font-size: 0.875em;
+	background: #f1f5f9;
+	border: 1px solid #e2e8f0;
+	border-radius: 0.375rem;
+	padding: 0.1em 0.35em;
+}
+
+.manuscript pre {
+	font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+	font-size: 0.875rem;
+	line-height: 1.6;
+	background: #f8fafc;
+	border: 1px solid #e2e8f0;
+	border-radius: 0.75rem;
+	padding: 1rem 1.25rem;
+	margin-block: 1.25em;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.manuscript pre code {
+	background: none;
+	border: none;
+	padding: 0;
+	font-size: inherit;
+}
+
+/* ---------- Links ---------- */
+
+.manuscript a {
+	color: #4f46e5;
+	font-weight: 600;
+	text-decoration: underline;
+	text-decoration-color: rgba(79, 70, 229, 0.35);
+	text-underline-offset: 3px;
+	transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+.manuscript a:hover {
+	color: #4338ca;
+	text-decoration-color: #4338ca;
+}
+
+/* ---------- Lists ---------- */
+
+.manuscript ul,
+.manuscript ol {
+	margin-block: 0.5em 1.35em;
+	padding-inline-start: 1.6em;
+}
+
+.manuscript ul {
+	list-style: disc;
+}
+.manuscript ul ul {
+	list-style: circle;
+}
+.manuscript ul ul ul {
+	list-style: square;
+}
+.manuscript ol {
+	list-style: decimal;
+}
+.manuscript ol ol {
+	list-style: lower-alpha;
+}
+.manuscript ol ol ol {
+	list-style: lower-roman;
+}
+
+.manuscript li {
+	margin-block: 0.35em;
+	padding-inline-start: 0.25em;
+	line-height: 1.75;
+}
+
+/* Quill list classes */
+.manuscript li.ql-indent-1 {
+	margin-inline-start: 1.5em;
+}
+.manuscript li.ql-indent-2 {
+	margin-inline-start: 3em;
+}
+.manuscript li.ql-indent-3 {
+	margin-inline-start: 4.5em;
+}
+
+.manuscript li p {
+	margin-block: 0.2em;
+}
+
+/* ---------- Blockquote ---------- */
+
+.manuscript blockquote {
+	margin-block: 1.5em;
+	margin-inline: 0;
+	padding: 0.75em 1.25em;
+	border-inline-start: 4px solid #6366f1;
+	background: rgba(99, 102, 241, 0.05);
+	border-radius: 0 0.5rem 0.5rem 0;
+	color: #475569;
+	font-style: italic;
+}
+
+.manuscript blockquote p:last-child {
+	margin-block-end: 0;
+}
+
+/* ---------- Images ---------- */
+/* Constrain layout only — stored bytes are never modified */
+
+.manuscript img {
+	max-width: 100%;
+	height: auto;
+	border-radius: 0.75rem;
+	margin-block: 1.25em;
+	display: block;
+	box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1);
+}
+
+/* Quill captioned image wrapper */
+.manuscript .ql-image-align-center {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+.manuscript figure {
+	margin-block: 1.5em;
+	margin-inline: 0;
+}
+
+.manuscript figcaption {
+	font-family: var(--font-sans);
+	font-size: 0.8125rem;
+	color: #64748b;
+	text-align: center;
+	margin-top: 0.5em;
+	line-height: 1.5;
+}
+
+/* ---------- Tables ---------- */
+
+.manuscript table {
+	width: 100%;
+	border-collapse: collapse;
+	margin-block: 1.5em;
+	font-family: var(--font-sans);
+	font-size: 0.9375rem;
+}
+
+.manuscript th,
+.manuscript td {
+	border: 1px solid #e2e8f0;
+	padding: 0.6em 0.85em;
+	text-align: left;
+	vertical-align: top;
+	line-height: 1.6;
+}
+
+.manuscript th {
+	background: #f8fafc;
+	font-weight: 700;
+	color: #0f172a;
+}
+
+.manuscript tbody tr:nth-child(even) {
+	background: #fafafa;
+}
+
+/* ---------- Horizontal rule ---------- */
+
+.manuscript hr {
+	border: none;
+	border-top: 1px solid #e2e8f0;
+	margin-block: 2em;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 640px) {
+	.manuscript {
+		font-size: 1rem;
+		line-height: 1.8;
+	}
+
+	.manuscript h1 {
+		font-size: 1.5rem;
+	}
+	.manuscript h2 {
+		font-size: 1.3rem;
+	}
+	.manuscript h3 {
+		font-size: 1.15rem;
+	}
+
+	.manuscript table {
+		display: block;
+		overflow-x: auto;
+		-webkit-overflow-scrolling: touch;
+	}
+}

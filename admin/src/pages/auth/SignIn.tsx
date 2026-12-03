@@ -1,3 +1,10 @@
+import Box from '@mui/material/Box';
+import Typography from '@mui/material/Typography';
+import Stack from '@mui/material/Stack';
+
+import AdminPanelSettingsOutlinedIcon from '@mui/icons-material/AdminPanelSettingsOutlined';
+import EditNoteOutlinedIcon from '@mui/icons-material/EditNoteOutlined';
+
 import { Button } from '@/components/ui/button';
 import useTitle from '@/hooks/useTitle';
 
@@ -13,48 +20,64 @@ export default function SignIn() {
     };
 
     return (
-        <div className="h-screen flex items-center justify-center">
-            <div className="flex min-h-full flex-col justify-center px-6 py-12 lg:px-8">
-                <div className="sm:mx-auto sm:w-full sm:max-w-sm">
+        <Box
+            sx={{
+                minHeight: '100vh',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                bgcolor: 'background.default',
+                px: 3,
+            }}
+        >
+            <Box sx={{ width: '100%', maxWidth: 400 }}>
+                <Box sx={{ textAlign: 'center' }}>
                     <img
                         alt="Your Company"
                         src="https://pub-d65f9d792dba44cfb4b36fdd1925ed72.r2.dev/TheEvidence_logo.png"
-                        className="mx-auto h-50 w-auto"
                         draggable="false"
+                        style={{ height: 200, width: 'auto', margin: '0 auto', display: 'block' }}
                     />
-                    <h2 className="mt-10 text-center text-2xl/9 font-bold tracking-tight">
+
+                    <Typography variant="h5" sx={{ mt: 3, fontWeight: 700, letterSpacing: '-0.02em' }}>
                         Sign in to the panel
-                    </h2>
-                    <p className="mt-2 text-center text-sm text-slate-500">
+                    </Typography>
+
+                    <Typography variant="body2" sx={{ mt: 1, color: 'text.secondary' }}>
                         Choose your role to continue
-                    </p>
-                </div>
+                    </Typography>
+                </Box>
 
-                <div className="mt-10 sm:mx-auto sm:w-full sm:max-w-sm">
-                    <div className="flex gap-3 flex-col">
-                        <Button
-                            className="text-lg py-7"
-                            onClick={handleGoogleSignInAdmin}
-                            type="button"
-                        >
-                            Sign in as Admin
-                        </Button>
+                <Stack spacing={2} sx={{ mt: 5 }}>
+                    <Button
+                        size="lg"
+                        fullWidth
+                        startIcon={<AdminPanelSettingsOutlinedIcon />}
+                        onClick={handleGoogleSignInAdmin}
+                        type="button"
+                    >
+                        Sign in as Admin
+                    </Button>
 
-                        <Button
-                            className="text-lg py-7"
-                            variant="outline"
-                            onClick={handleGoogleSignInEditor}
-                            type="button"
-                        >
-                            Sign in as Editor
-                        </Button>
-                    </div>
+                    <Button
+                        size="lg"
+                        fullWidth
+                        variant="outline"
+                        startIcon={<EditNoteOutlinedIcon />}
+                        onClick={handleGoogleSignInEditor}
+                        type="button"
+                    >
+                        Sign in as Editor
+                    </Button>
+                </Stack>
 
-                    <p className="mt-10 text-center text-sm/6 text-slate-500">
-                        This portal is restricted to authorized staff.
-                    </p>
-                </div>
-            </div>
-        </div>
+                <Typography
+                    variant="body2"
+                    sx={{ mt: 5, textAlign: 'center', color: 'text.secondary' }}
+                >
+                    This portal is restricted to authorized staff.
+                </Typography>
+            </Box>
+        </Box>
     );
 }

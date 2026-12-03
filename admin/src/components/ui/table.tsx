@@ -1,102 +1,98 @@
 import * as React from 'react';
 
+import MuiTable from '@mui/material/Table';
+import MuiTableBody from '@mui/material/TableBody';
+import MuiTableCell from '@mui/material/TableCell';
+import MuiTableContainer from '@mui/material/TableContainer';
+import MuiTableFooter from '@mui/material/TableFooter';
+import MuiTableHead from '@mui/material/TableHead';
+import MuiTableRow from '@mui/material/TableRow';
+
 import { cn } from '@/lib/utils';
 
 function Table({ className, ...props }: React.ComponentProps<'table'>) {
     return (
-        <div
+        <MuiTableContainer
             data-slot="table-container"
             className="relative w-full overflow-x-auto"
         >
-            <table
+            <MuiTable
                 data-slot="table"
-                className={cn('w-full caption-bottom text-xs', className)}
-                {...props}
+                className={cn(className)}
+                {...(props as React.ComponentProps<typeof MuiTable>)}
             />
-        </div>
+        </MuiTableContainer>
     );
 }
 
 function TableHeader({ className, ...props }: React.ComponentProps<'thead'>) {
     return (
-        <thead
+        <MuiTableHead
             data-slot="table-header"
-            className={cn('[&_tr]:border-b', className)}
-            {...props}
+            className={cn(className)}
+            {...(props as React.ComponentProps<typeof MuiTableHead>)}
         />
     );
 }
 
 function TableBody({ className, ...props }: React.ComponentProps<'tbody'>) {
     return (
-        <tbody
+        <MuiTableBody
             data-slot="table-body"
-            className={cn('[&_tr:last-child]:border-0', className)}
-            {...props}
+            className={cn(className)}
+            {...(props as React.ComponentProps<typeof MuiTableBody>)}
         />
     );
 }
 
 function TableFooter({ className, ...props }: React.ComponentProps<'tfoot'>) {
     return (
-        <tfoot
+        <MuiTableFooter
             data-slot="table-footer"
-            className={cn(
-                'border-t bg-muted/50 font-medium [&>tr]:last:border-b-0',
-                className,
-            )}
-            {...props}
+            className={cn(className)}
+            {...(props as React.ComponentProps<typeof MuiTableFooter>)}
         />
     );
 }
 
 function TableRow({ className, ...props }: React.ComponentProps<'tr'>) {
     return (
-        <tr
+        <MuiTableRow
             data-slot="table-row"
-            className={cn(
-                'border-b transition-colors hover:bg-muted/50 has-aria-expanded:bg-muted/50 data-[state=selected]:bg-muted',
-                className,
-            )}
-            {...props}
+            className={cn(className)}
+            {...(props as React.ComponentProps<typeof MuiTableRow>)}
         />
     );
 }
 
 function TableHead({ className, ...props }: React.ComponentProps<'th'>) {
     return (
-        <th
+        <MuiTableCell
             data-slot="table-head"
-            className={cn(
-                'h-10 px-2 text-left align-middle font-medium whitespace-nowrap text-foreground [&:has([role=checkbox])]:pr-0',
-                className,
-            )}
-            {...props}
+            component="th"
+            scope="col"
+            className={cn(className)}
+            {...(props as React.ComponentProps<typeof MuiTableCell>)}
         />
     );
 }
 
 function TableCell({ className, ...props }: React.ComponentProps<'td'>) {
     return (
-        <td
+        <MuiTableCell
             data-slot="table-cell"
-            className={cn(
-                'p-2 align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0',
-                className,
-            )}
-            {...props}
+            className={cn(className)}
+            {...(props as React.ComponentProps<typeof MuiTableCell>)}
         />
     );
 }
 
-function TableCaption({
-    className,
-    ...props
-}: React.ComponentProps<'caption'>) {
+function TableCaption({ className, ...props }: React.ComponentProps<'caption'>) {
     return (
         <caption
             data-slot="table-caption"
-            className={cn('mt-4 text-xs text-muted-foreground', className)}
+            className={className}
+            style={{ captionSide: 'bottom', fontSize: '0.8125rem', color: '#64748b', padding: '8px 4px' }}
             {...props}
         />
     );
@@ -111,4 +107,4 @@ export {
     TableRow,
     TableCell,
     TableCaption,
-};
+}

@@ -1,5 +1,11 @@
 import * as React from 'react';
 import { Link, Navigate, replace, useLocation, useNavigate } from 'react-router-dom';
+import Box from '@mui/material/Box';
+import IconButton from '@mui/material/IconButton';
+import ListItemButton from '@mui/material/ListItemButton';
+import ListItemIcon from '@mui/material/ListItemIcon';
+import MuiTooltip from '@mui/material/Tooltip';
+import Typography from '@mui/material/Typography';
 import {
     LayoutGrid,
     Users,
@@ -219,7 +225,7 @@ function HamburgerButton({
     onClick: () => void;
 }) {
     return (
-        <button
+        <IconButton
             type="button"
             onClick={onClick}
             aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
@@ -230,7 +236,7 @@ function HamburgerButton({
                 open && 'bg-amber-400 text-slate-900 ring-amber-400',
             )}
         >
-            <span className="relative flex h-5 w-5 items-center justify-center">
+            <Box sx={{ position: 'relative', display: 'flex', width: 20, height: 20, alignItems: 'center', justifyContent: 'center' }}>
                 <Menu
                     className={cn(
                         'absolute h-5 w-5 transition-all duration-200 ease-out motion-reduce:transition-none',
@@ -247,8 +253,8 @@ function HamburgerButton({
                             : '-rotate-90 scale-0 opacity-0',
                     )}
                 />
-            </span>
-        </button>
+            </Box>
+        </IconButton>
     );
 }
 
@@ -375,7 +381,7 @@ export default function AdminSidebar({
             {!hideTrigger && <HamburgerButton open={open} onClick={toggle} />}
 
             {/* Backdrop — mobile/tablet only, sits above content, below the drawer */}
-            <div
+            <Box
                 aria-hidden="true"
                 onClick={close}
                 className={cn(
@@ -387,7 +393,8 @@ export default function AdminSidebar({
             />
 
             {/* Sidebar / drawer */}
-            <aside
+            <Box
+                component="aside"
                 id="admin-sidebar"
                 aria-label="Admin navigation"
                 className={cn(
@@ -398,76 +405,134 @@ export default function AdminSidebar({
                 )}
             >
                 {/* Brand row */}
-                <div
-                    className={cn(
-                        'flex h-16 shrink-0 items-center gap-2.5 border-b border-white/[0.06] px-4',
-                        isRailCollapsed && 'md:justify-center md:px-0',
-                    )}
+                <Box
+                    sx={{
+                        display: 'flex',
+                        height: 64,
+                        flexShrink: 0,
+                        alignItems: 'center',
+                        gap: 1.25,
+                        px: 2,
+                        borderBottom: '1px solid rgba(255,255,255,0.06)',
+                        justifyContent: { md: isRailCollapsed ? 'center' : 'flex-start' },
+                        pl: { md: isRailCollapsed ? 0 : 2 },
+                        pr: { md: isRailCollapsed ? 0 : 2 },
+                    }}
                 >
-                    <span
-                        className={cn(
-                            'truncate text-[15px] font-semibold tracking-tight text-white',
-                            isRailCollapsed && 'md:hidden',
-                        )}
+                    <Typography
+                        sx={{
+                            fontSize: '0.9375rem',
+                            fontWeight: 600,
+                            letterSpacing: '-0.01em',
+                            color: '#ffffff',
+                            minWidth: 0,
+                            display: { md: isRailCollapsed ? 'none' : 'block' },
+                            overflow: 'hidden',
+                            textOverflow: 'ellipsis',
+                            whiteSpace: 'nowrap',
+                        }}
                     >
                         {brandName}
-                    </span>
+                    </Typography>
                     {collapsible && (
-                        <button
+                        <IconButton
                             type="button"
                             onClick={() => setCollapsed((prev) => !prev)}
                             aria-label={
                                 isRailCollapsed ? 'Expand sidebar' : 'Collapse sidebar'
                             }
-                            className="ml-auto hidden h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-white/[0.06] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/60 md:flex"
+                            sx={{
+                                ml: 'auto',
+                                width: 32,
+                                height: 32,
+                                flexShrink: 0,
+                                borderRadius: '8px',
+                                color: '#94a3b8',
+                                display: { xs: 'none', md: 'flex' },
+                                '&:hover': { bgcolor: 'rgba(255,255,255,0.06)', color: '#ffffff' },
+                            }}
                         >
                             {isRailCollapsed ? (
                                 <PanelLeftOpen className="h-4 w-4" />
                             ) : (
                                 <PanelLeftClose className="h-4 w-4" />
                             )}
-                        </button>
+                        </IconButton>
                     )}
-                </div>
+                </Box>
 
                 {/* Body (scrollable) */}
-                <div className="flex-1 overflow-y-auto overflow-x-hidden px-3 py-4">
+                <Box sx={{ flex: 1, overflowY: 'auto', overflowX: 'hidden', px: 1.5, py: 2 }}>
                     {/* User card */}
-                    <div
-                        className={cn(
-                            'flex items-center gap-3 rounded-xl bg-white/[0.04] p-2.5',
-                            isRailCollapsed && 'md:justify-center md:p-2',
-                        )}
+                    <Box
+                        sx={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: 1.5,
+                            borderRadius: '12px',
+                            bgcolor: 'rgba(255,255,255,0.04)',
+                            justifyContent: { md: isRailCollapsed ? 'center' : 'flex-start' },
+                            p: { xs: 1.25, md: isRailCollapsed ? 1 : 1.25 },
+                        }}
                     >
-                        <div className="relative shrink-0">
-                            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-amber-400 text-[13px] font-semibold text-slate-900">
+                        <Box sx={{ position: 'relative', flexShrink: 0 }}>
+                            <Box
+                                sx={{
+                                    display: 'flex',
+                                    width: 36,
+                                    height: 36,
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    borderRadius: '8px',
+                                    bgcolor: '#fbbf24',
+                                    color: '#0f172a',
+                                    fontSize: '0.8125rem',
+                                    fontWeight: 600,
+                                }}
+                            >
                                 {getInitials(userName)}
-                            </div>
-                            <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-emerald-400 ring-2 ring-[#121826]" />
-                        </div>
-                        <div
-                            className={cn(
-                                'min-w-0 flex-1',
-                                isRailCollapsed && 'md:hidden',
-                            )}
+                            </Box>
+                            <Box
+                                component="span"
+                                sx={{
+                                    position: 'absolute',
+                                    bottom: -2,
+                                    right: -2,
+                                    width: 10,
+                                    height: 10,
+                                    borderRadius: '50%',
+                                    bgcolor: '#34d399',
+                                    boxShadow: '0 0 0 2px #121826',
+                                }}
+                            />
+                        </Box>
+                        <Box
+                            sx={{
+                                minWidth: 0,
+                                flex: 1,
+                                display: { md: isRailCollapsed ? 'none' : 'block' },
+                            }}
                         >
-                            <p className="truncate text-sm font-semibold text-white">
+                            <Typography
+                                sx={{ fontSize: '0.875rem', fontWeight: 600, color: '#ffffff', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}
+                            >
                                 {userName || consoleLabel}
-                            </p>
+                            </Typography>
                             {userName && (
-                                <p className="truncate text-xs text-slate-400">
+                                <Typography
+                                    sx={{ fontSize: '0.75rem', color: '#94a3b8', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}
+                                >
                                     {consoleLabel}
-                                </p>
+                                </Typography>
                             )}
-                        </div>
-                    </div>
+                        </Box>
+                    </Box>
 
                     {/* Navigation */}
-                    <nav
-                        className={cn(
-                            'mt-5 space-y-0.5 border-t border-white/[0.06] pt-4',
-                        )}
+                    <Box
+                        component="nav"
                         aria-label="Primary"
+                        sx={{ mt: 5, pt: 2, borderTop: '1px solid rgba(255,255,255,0.06)', display: 'flex', flexDirection: 'column', gap: 0.25 }}
                     >
                         {visibleNavItems.map(
                             ({
@@ -481,104 +546,163 @@ export default function AdminSidebar({
                                     forcedActive ??
                                     isPathActive(location.pathname, navigateTo);
 
-                                return (
-                                    <Link
-                                        to={navigateTo ?? '#'}
+                                const item = (
+                                    <ListItemButton
                                         key={label}
+                                        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                                        component={Link as any}
+                                        to={navigateTo ?? '#'}
                                         aria-current={active ? 'page' : undefined}
-                                        onClick={(event) => {
+                                        onClick={(event: React.MouseEvent<HTMLAnchorElement>) => {
                                             // Items without a real destination (e.g. "Settings" until
                                             // it's wired up) shouldn't navigate to a broken route.
-                                            if (!navigateTo) event.preventDefault();
+                                            if (!navigateTo)
+                                                event.preventDefault();
                                             close();
                                         }}
-                                        className={cn(
-                                            'group relative flex items-center gap-3 rounded-lg border-l-2 py-2 pl-2.5 pr-2.5 text-[13.5px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/60',
-                                            active
-                                                ? 'border-amber-400 bg-amber-400/10 text-white'
-                                                : 'border-transparent text-slate-400 hover:bg-white/[0.05] hover:text-slate-100',
-                                            isRailCollapsed && 'md:justify-center md:border-l-0 md:px-0',
-                                        )}
+                                        sx={{
+                                            borderRadius: '8px',
+                                            py: 1,
+                                            minHeight: 40,
+                                            borderLeft: '2px solid',
+                                            borderColor: active ? '#fbbf24' : 'transparent',
+                                            color: active ? '#ffffff' : '#94a3b8',
+                                            bgcolor: active ? 'rgba(251,191,36,0.10)' : 'transparent',
+                                            justifyContent: { md: isRailCollapsed ? 'center' : 'flex-start' },
+                                            pl: { xs: 1.25, md: isRailCollapsed ? 0 : 1.25 },
+                                            pr: { xs: 1.25, md: isRailCollapsed ? 0 : 1.25 },
+                                            '&:hover': {
+                                                bgcolor: active ? 'rgba(251,191,36,0.14)' : 'rgba(255,255,255,0.05)',
+                                                color: active ? '#ffffff' : '#f1f5f9',
+                                            },
+                                        }}
                                     >
-                                        <span
-                                            className={cn(
-                                                'flex h-7 w-7 shrink-0 items-center justify-center rounded-md',
-                                                active && 'bg-amber-400/15',
-                                            )}
+                                        <ListItemIcon
+                                            sx={{
+                                                minWidth: { xs: 44, md: isRailCollapsed ? 40 : 44 },
+                                                justifyContent: 'center',
+                                                width: 28,
+                                                height: 28,
+                                                borderRadius: '6px',
+                                                bgcolor: active ? 'rgba(251,191,36,0.15)' : 'transparent',
+                                                color: 'inherit',
+                                                display: 'flex',
+                                            }}
                                         >
                                             <Icon
                                                 className={cn(
                                                     'h-[17px] w-[17px]',
-                                                    active ? 'text-amber-300' : 'text-slate-500 group-hover:text-slate-300',
+                                                    active ? 'text-amber-300' : 'text-slate-500',
                                                 )}
                                             />
-                                        </span>
-                                        <span
-                                            className={cn(
-                                                'min-w-0 flex-1 truncate',
-                                                isRailCollapsed && 'md:hidden',
-                                            )}
+                                        </ListItemIcon>
+                                        <Typography
+                                            component="span"
+                                            sx={{
+                                                minWidth: 0,
+                                                flex: 1,
+                                                fontSize: '0.84375rem',
+                                                fontWeight: 500,
+                                                overflow: 'hidden',
+                                                textOverflow: 'ellipsis',
+                                                whiteSpace: 'nowrap',
+                                                display: { md: isRailCollapsed ? 'none' : 'block' },
+                                            }}
                                         >
                                             {label}
-                                        </span>
+                                        </Typography>
                                         {badge?.label && (
-                                            <span
+                                            <Typography
+                                                component="span"
                                                 className={cn(
                                                     'shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold tabular-nums',
                                                     BADGE_TONE_CLASSES[badge.tone],
-                                                    isRailCollapsed && 'md:hidden',
                                                 )}
+                                                sx={{ display: { md: isRailCollapsed ? 'none' : 'block' } }}
                                             >
                                                 {badge.label}
-                                            </span>
+                                            </Typography>
                                         )}
+                                    </ListItemButton>
+                                );
 
-                                        {/* Collapsed-rail tooltip */}
-                                        {isRailCollapsed && (
-                                            <span className="pointer-events-none absolute left-full top-1/2 z-50 ml-3 hidden -translate-y-1/2 whitespace-nowrap rounded-md bg-slate-800 px-2.5 py-1.5 text-xs font-medium text-white opacity-0 shadow-lg ring-1 ring-white/10 transition-opacity duration-150 group-hover:opacity-100 motion-reduce:transition-none md:block">
-                                                {label}
-                                                {badge?.label && (
-                                                    <span className="ml-1.5 text-slate-400">
-                                                        · {badge.label}
-                                                    </span>
-                                                )}
-                                            </span>
-                                        )}
-                                    </Link>
+                                return isRailCollapsed ? (
+                                    <MuiTooltip
+                                        key={label}
+                                        title={
+                                            badge?.label ? `${label} · ${badge.label}` : label
+                                        }
+                                        placement="right"
+                                        arrow
+                                    >
+                                        {item}
+                                    </MuiTooltip>
+                                ) : (
+                                    item
                                 );
                             },
                         )}
-                    </nav>
-                </div>
+                    </Box>
+                </Box>
 
                 {/* Footer */}
-                <div className="shrink-0 border-t border-white/[0.06] px-3 py-3">
-                    <div
-                        className={cn(
-                            'mb-2 flex items-center gap-2 rounded-lg bg-white/[0.04] px-3 py-2 text-xs font-medium text-slate-400',
-                            isRailCollapsed && 'md:justify-center md:px-0',
-                        )}
+                <Box sx={{ flexShrink: 0, px: 1.5, py: 1.5, borderTop: '1px solid rgba(255,255,255,0.06)' }}>
+                    <Box
+                        sx={{
+                            mb: 1,
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: 1,
+                            borderRadius: '8px',
+                            bgcolor: 'rgba(255,255,255,0.04)',
+                            py: 1,
+                            fontSize: '0.75rem',
+                            fontWeight: 500,
+                            color: '#94a3b8',
+                            justifyContent: { md: isRailCollapsed ? 'center' : 'flex-start' },
+                            px: { xs: 1.5, md: isRailCollapsed ? 0 : 1.5 },
+                        }}
                     >
-                        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400" />
-                        <Link to='https://stats.uptimerobot.com/hbpwUvexUV' className={'cursor-pointer hover:underline' + cn(isRailCollapsed && 'md:hidden')}>
+                        <Box
+                            component="span"
+                            sx={{ width: 6, height: 6, flexShrink: 0, borderRadius: '50%', bgcolor: '#34d399' }}
+                        />
+                        <Link
+                            to="https://stats.uptimerobot.com/hbpwUvexUV"
+                            className={cn('cursor-pointer hover:underline', isRailCollapsed && 'md:hidden')}
+                        >
                             View system status
                         </Link>
-                    </div>
-                    <button
+                    </Box>
+                    <ListItemButton
                         type="button"
                         onClick={onLogout}
-                        className={cn(
-                            'flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-slate-400 transition-colors hover:bg-rose-400/10 hover:text-rose-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/50',
-                            isRailCollapsed && 'md:justify-center md:px-0',
-                        )}
+                        sx={{
+                            width: '100%',
+                            borderRadius: '8px',
+                            py: 1,
+                            minHeight: 38,
+                            color: '#94a3b8',
+                            fontSize: '0.875rem',
+                            fontWeight: 500,
+                            justifyContent: { md: isRailCollapsed ? 'center' : 'flex-start' },
+                            pl: { xs: 1.5, md: isRailCollapsed ? 0 : 1.5 },
+                            pr: { xs: 1.5, md: isRailCollapsed ? 0 : 1.5 },
+                            '&:hover': { bgcolor: 'rgba(244,63,94,0.10)', color: '#fda4af' },
+                        }}
                     >
-                        <LogOut className="h-4 w-4 shrink-0" />
-                        <span className={cn(isRailCollapsed && 'md:hidden')}>
+                        <ListItemIcon sx={{ minWidth: { xs: 36, md: isRailCollapsed ? 0 : 36 }, color: 'inherit' }}>
+                            <LogOut className="h-4 w-4 shrink-0" />
+                        </ListItemIcon>
+                        <Typography
+                            component="span"
+                            sx={{ display: { md: isRailCollapsed ? 'none' : 'block' } }}
+                        >
                             Log out
-                        </span>
-                    </button>
-                </div>
-            </aside>
+                        </Typography>
+                    </ListItemButton>
+                </Box>
+            </Box>
         </>
     );
 }

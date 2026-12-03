@@ -2,7 +2,6 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
     Search,
-    Filter,
     ArrowUpDown,
     FileText,
     FileSpreadsheet,
@@ -19,11 +18,29 @@ import {
     AlertCircle,
     ChevronLeft,
     ChevronRight,
-    ChevronDown,
+    Filter,
 } from 'lucide-react';
+import Avatar from '@mui/material/Avatar';
+import Box from '@mui/material/Box';
+import Card from '@mui/material/Card';
+import Chip from '@mui/material/Chip';
+import IconButton from '@mui/material/IconButton';
+import InputAdornment from '@mui/material/InputAdornment';
+import MenuItem from '@mui/material/MenuItem';
+import OutlinedInput from '@mui/material/OutlinedInput';
+import Paper from '@mui/material/Paper';
+import Select from '@mui/material/Select';
+import Stack from '@mui/material/Stack';
+import TextField from '@mui/material/TextField';
+import Tooltip from '@mui/material/Tooltip';
+import Typography from '@mui/material/Typography';
+import { Alert } from '@/components/ui/alert';
+import { Button } from '@/components/ui/button';
+import { Skeleton } from '@/components/ui/skeleton';
 import { apiClient } from '@/api/api-client';
 import { cn } from '@/lib/utils';
 import useTitle from '@/hooks/useTitle';
+import { ChevronDown } from 'lucide-react';
 
 // =====================================================================
 // Interfaces & Types
@@ -258,7 +275,16 @@ export default function ReviewQueue() {
                 : [];
 
     return (
-        <div className="-mx-4 -mt-4 min-h-screen bg-[#f4f6fa] text-slate-900 font-sans pb-16 sm:-mx-6 sm:-mt-6">
+        <Box
+            sx={{
+                mx: { xs: -2, sm: -3 },
+                mt: { xs: -2, sm: -3 },
+                minHeight: '100vh',
+                bgcolor: 'background.default',
+                color: 'text.primary',
+                pb: 16,
+            }}
+        >
             {/*
                 top-0 (previously top-16): this bar used to sit below
                 AdminPanelLayout's own sticky top-0 h-16 header. That header
@@ -268,22 +294,60 @@ export default function ReviewQueue() {
                 the (still present) sidebar, matching the flush-top
                 treatment used on the Access Control / Blocked Users screen.
             */}
-            <div className="sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur-md px-4 py-4 md:px-8 shadow-xs">
-                <div className="mx-auto max-w-7xl space-y-4">
-                    <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-                        <div className="relative min-w-0 flex-1 md:max-w-xl">
-                            <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-                            <input
-                                type="text"
-                                value={searchQuery}
-                                onChange={(e) => setSearchQuery(e.target.value)}
-                                placeholder="Filter published records by title, slug, author, category, or tag..."
-                                className="w-full rounded-xl border border-slate-200 bg-slate-50/70 pl-10 pr-4 py-2 text-sm text-slate-800 placeholder-slate-400 focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 transition-all"
-                            />
-                        </div>
+            <Box
+                component={Paper}
+                elevation={0}
+                sx={{
+                    position: 'sticky',
+                    top: 0,
+                    zIndex: 20,
+                    borderBottom: '1px solid',
+                    borderColor: 'divider',
+                    bgcolor: 'rgba(255, 255, 255, 0.95)',
+                    backdropFilter: 'blur(12px)',
+                    px: { xs: 2, md: 4 },
+                    py: 2,
+                    boxShadow: '0 1px 2px 0 rgba(15, 23, 42, 0.05)',
+                }}
+            >
+                <Box
+                    sx={{
+                        mx: 'auto',
+                        maxWidth: '80rem',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: 2,
+                    }}
+                >
+                    <Box
+                        sx={{
+                            display: 'flex',
+                            flexDirection: { xs: 'column', md: 'row' },
+                            gap: 2,
+                            alignItems: { xs: 'stretch', md: 'center' },
+                            justifyContent: 'space-between',
+                        }}
+                    >
+                        <TextField
+                            fullWidth
+                            size="small"
+                            value={searchQuery}
+                            onChange={(e) => setSearchQuery(e.target.value)}
+                            placeholder="Filter published records by title, slug, author, category, or tag..."
+                            slotProps={{
+                                input: {
+                                    startAdornment: (
+                                        <InputAdornment position="start">
+                                            <Search className="h-4 w-4 text-slate-400" />
+                                        </InputAdornment>
+                                    ),
+                                }
+                            }}
+                            sx={{ maxWidth: { md: '36rem' } }}
+                        />
 
                         <div className="flex flex-wrap items-center gap-2.5">
-                            {/* <div className="relative flex items-center">
+                            <div className="relative flex items-center">
                                 <Filter className="absolute left-3 h-3.5 w-3.5 text-slate-400 pointer-events-none z-10" />
                                 <select
                                     value={selectedCategory}
@@ -302,7 +366,7 @@ export default function ReviewQueue() {
                                     ))}
                                 </select>
                                 <ChevronDown className="absolute right-2.5 h-3.5 w-3.5 text-slate-400 pointer-events-none" />
-                            </div> */}
+                            </div>
 
                             <div className="relative flex items-center">
                                 <ArrowUpDown className="absolute left-3 h-3.5 w-3.5 text-slate-400 pointer-events-none z-10" />
@@ -340,48 +404,48 @@ export default function ReviewQueue() {
                                 />
                             </button>
                         </div>
-                    </div>
+                    </Box>
+                </Box>
 
-                    <div className="flex items-center gap-2 overflow-x-auto pb-1 pt-1 no-scrollbar">
-                        <button
-                            onClick={() => setActiveTab('ALL')}
-                            className={cn(
-                                'flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-bold transition-all whitespace-nowrap shrink-0',
-                                activeTab === 'ALL'
-                                    ? 'bg-indigo-600 text-white shadow-sm'
-                                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200',
-                            )}
-                        >
-                            <Layers className="h-3.5 w-3.5" />
-                            All Published ({filteredBlogs.length})
-                        </button>
-                        <button
-                            onClick={() => setActiveTab('RESEARCH')}
-                            className={cn(
-                                'flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-bold transition-all whitespace-nowrap shrink-0',
-                                activeTab === 'RESEARCH'
-                                    ? 'bg-indigo-600 text-white shadow-sm'
-                                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200',
-                            )}
-                        >
-                            <FlaskConical className="h-3.5 w-3.5" />
-                            Research Library ({researchQueue.length})
-                        </button>
-                        <button
-                            onClick={() => setActiveTab('BLOG')}
-                            className={cn(
-                                'flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-bold transition-all whitespace-nowrap shrink-0',
-                                activeTab === 'BLOG'
-                                    ? 'bg-indigo-600 text-white shadow-sm'
-                                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200',
-                            )}
-                        >
-                            <BookOpen className="h-3.5 w-3.5" />
-                            Blog Articles ({blogQueue.length})
-                        </button>
-                    </div>
-                </div>
-            </div>
+                <Box className="mx-auto flex w-full max-w-7xl flex-nowrap items-center gap-2 overflow-x-auto px-4 pb-4 pt-6 [scrollbar-width:none] sm:flex-wrap sm:gap-3 sm:overflow-visible md:px-8 [&::-webkit-scrollbar]:hidden">
+                    <button
+                        onClick={() => setActiveTab('ALL')}
+                        className={cn(
+                            'flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-4 py-1.5 text-xs font-bold transition-all',
+                            activeTab === 'ALL'
+                                ? 'bg-indigo-600 text-white shadow-sm'
+                                : 'bg-slate-100 text-slate-600 hover:bg-slate-200',
+                        )}
+                    >
+                        <Layers className="h-3.5 w-3.5" />
+                        All Published ({filteredBlogs.length})
+                    </button>
+                    <button
+                        onClick={() => setActiveTab('RESEARCH')}
+                        className={cn(
+                            'flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-4 py-1.5 text-xs font-bold transition-all',
+                            activeTab === 'RESEARCH'
+                                ? 'bg-indigo-600 text-white shadow-sm'
+                                : 'bg-slate-100 text-slate-600 hover:bg-slate-200',
+                        )}
+                    >
+                        <FlaskConical className="h-3.5 w-3.5" />
+                        Research Library ({researchQueue.length})
+                    </button>
+                    <button
+                        onClick={() => setActiveTab('BLOG')}
+                        className={cn(
+                            'flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-4 py-1.5 text-xs font-bold transition-all',
+                            activeTab === 'BLOG'
+                                ? 'bg-indigo-600 text-white shadow-sm'
+                                : 'bg-slate-100 text-slate-600 hover:bg-slate-200',
+                        )}
+                    >
+                        <BookOpen className="h-3.5 w-3.5" />
+                        Blog Articles ({blogQueue.length})
+                    </button>
+                </Box>
+            </Box>
 
             <div className="mx-auto max-w-7xl px-4 pt-6 md:px-8 space-y-10">
                 {isLoading && (
@@ -553,7 +617,7 @@ export default function ReviewQueue() {
                     </span>
                 </div>
             </footer>
-        </div>
+        </Box>
     );
 }
 

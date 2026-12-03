@@ -1,5 +1,10 @@
 import * as React from 'react';
 
+import Box from '@mui/material/Box';
+import IconButton from '@mui/material/IconButton';
+import Typography from '@mui/material/Typography';
+import Stack from '@mui/material/Stack';
+
 import { Menu, X } from 'lucide-react';
 
 import { cn } from '@/lib/utils';
@@ -83,7 +88,7 @@ export default function AdminPanelLayout({
     };
 
     return (
-        <div className="flex min-h-screen w-full bg-slate-50">
+        <Box sx={{ display: 'flex', minHeight: '100vh', width: '100%', bgcolor: 'background.default' }}>
             <AdminSidebar
                 role={role}
                 userName={userName}
@@ -94,15 +99,32 @@ export default function AdminPanelLayout({
                 onOpenChange={setIsSidebarOpen}
             />
 
-            <div className="flex min-w-0 flex-1 flex-col">
+            <Box sx={{ display: 'flex', minWidth: 0, flex: 1, flexDirection: 'column' }}>
                 {/*
                     In-flow mobile topbar. Sticky, not fixed — it reserves
                     height in the document, so it cannot overlap whatever
                     the page renders next.
                 */}
-                <header className="sticky top-0 z-20 flex h-14 shrink-0 items-center gap-3 border-b border-slate-200 bg-white/90 px-4 backdrop-blur-sm md:hidden">
-                    <button
-                        type="button"
+                <Box
+                    component="header"
+                    sx={{
+                        position: 'sticky',
+                        top: 0,
+                        zIndex: 20,
+                        display: { xs: 'flex', md: 'none' },
+                        height: 56,
+                        flexShrink: 0,
+                        alignItems: 'center',
+                        gap: 1.5,
+                        px: 2,
+                        bgcolor: 'rgba(255,255,255,0.9)',
+                        borderBottom: '1px solid',
+                        borderColor: 'divider',
+                        backdropFilter: 'blur(8px)',
+                    }}
+                >
+                    <IconButton
+                        size="small"
                         onClick={() => setIsSidebarOpen((prev) => !prev)}
                         aria-label={
                             isSidebarOpen
@@ -111,12 +133,18 @@ export default function AdminPanelLayout({
                         }
                         aria-expanded={isSidebarOpen}
                         aria-controls="admin-sidebar"
-                        className={cn(
-                            'flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-slate-600 transition-colors active:scale-90 motion-reduce:transition-none',
-                            isSidebarOpen && 'bg-[#121826] text-white',
-                        )}
+                        sx={{
+                            width: 36,
+                            height: 36,
+                            flexShrink: 0,
+                            borderRadius: '8px',
+                            color: isSidebarOpen ? '#ffffff' : 'text.secondary',
+                            bgcolor: isSidebarOpen ? '#121826' : 'transparent',
+                            transition: 'background-color 150ms ease, transform 150ms ease',
+                            '&:active': { transform: 'scale(0.92)' },
+                        }}
                     >
-                        <span className="relative flex h-5 w-5 items-center justify-center">
+                        <Box sx={{ position: 'relative', display: 'flex', width: 20, height: 20, alignItems: 'center', justifyContent: 'center' }}>
                             <Menu
                                 className={cn(
                                     'absolute h-5 w-5 transition-all duration-200 ease-out motion-reduce:transition-none',
@@ -134,52 +162,80 @@ export default function AdminPanelLayout({
                                         : '-rotate-90 scale-0 opacity-0',
                                 )}
                             />
-                        </span>
-                    </button>
+                        </Box>
+                    </IconButton>
 
                     {title && (
-                        <span className="truncate text-sm font-semibold text-slate-900">
+                        <Typography
+                            variant="subtitle2"
+                            noWrap
+                            sx={{ color: 'text.primary', fontWeight: 600 }}
+                        >
                             {title}
-                        </span>
+                        </Typography>
                     )}
-                </header>
+                </Box>
 
-                <main className="min-w-0 flex-1">
-                    <div
-                        className={cn(
-                            'w-full px-4 py-6 sm:px-6 lg:px-8',
-                            contentWidth === 'default' &&
-                            'max-w-none',
-                        )}
+                <Box component="main" sx={{ minWidth: 0, flex: 1 }}>
+                    <Box
+                        sx={{
+                            width: '100%',
+                            px: { xs: 2, sm: 3, lg: 4 },
+                            py: 6,
+                            ...(contentWidth === 'default' ? { maxWidth: 'none' } : {}),
+                        }}
                     >
                         {(title || description || actions) && (
-                            <div className="mb-6 flex flex-col gap-4 border-b border-slate-200 pb-5 sm:flex-row sm:items-end sm:justify-between">
-                                <div className="min-w-0">
+                            <Box
+                                sx={{
+                                    mb: 6,
+                                    pb: 2.5,
+                                    display: 'flex',
+                                    flexDirection: { xs: 'column', sm: 'row' },
+                                    alignItems: { xs: 'stretch', sm: 'flex-end' },
+                                    justifyContent: 'space-between',
+                                    gap: 4,
+                                    borderBottom: '1px solid',
+                                    borderColor: 'divider',
+                                }}
+                            >
+                                <Box sx={{ minWidth: 0 }}>
                                     {title && (
-                                        <h1 className="hidden truncate text-xl font-semibold tracking-tight text-slate-900 md:block">
+                                        <Typography
+                                            variant="h5"
+                                            sx={{
+                                                display: { xs: 'none', md: 'block' },
+                                                fontWeight: 600,
+                                                letterSpacing: '-0.015em',
+                                                color: 'text.primary',
+                                            }}
+                                        >
                                             {title}
-                                        </h1>
+                                        </Typography>
                                     )}
 
                                     {description && (
-                                        <p className="mt-1 max-w-2xl text-sm text-slate-500">
+                                        <Typography
+                                            variant="body2"
+                                            sx={{ mt: 1, maxWidth: '42rem', color: 'text.secondary' }}
+                                        >
                                             {description}
-                                        </p>
+                                        </Typography>
                                     )}
-                                </div>
+                                </Box>
 
                                 {actions && (
-                                    <div className="flex shrink-0 items-center gap-2">
+                                    <Stack direction="row" spacing={1.5} sx={{ flexShrink: 0 }}>
                                         {actions}
-                                    </div>
+                                    </Stack>
                                 )}
-                            </div>
+                            </Box>
                         )}
 
                         {children}
-                    </div>
-                </main>
-            </div>
-        </div>
+                    </Box>
+                </Box>
+            </Box>
+        </Box>
     );
 }
