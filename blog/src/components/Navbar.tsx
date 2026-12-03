@@ -5,6 +5,7 @@ import darkLogo from '../assets/dark-logo.png';
 import { openAuthModal } from '../lib/authModal';
 import { LOGO_URL } from '../constants';
 import { navigate } from 'astro:transitions/client';
+import IISPPRLogo from "../assets/IISPPR_logo.png"
 
 const Navbar = () => {
     const navRef = useRef<HTMLDivElement>(null);
@@ -21,7 +22,7 @@ const Navbar = () => {
         return () => ctx.revert();
     }, []);
 
-    const logoUrl = LOGO_URL;
+    const logoUrl = String(IISPPRLogo.src);
 
     return (
         <div className="flex justify-center px-4 sm:px-6" ref={navRef}>
@@ -40,15 +41,23 @@ const Navbar = () => {
                     />
 
                     <div
-                        className="signature-logo leading-none text-neutral-900 dark:text-neutral-100"
-                        style={{
-                            fontFamily: "'Yellowtail', cursive",
-                            fontWeight: 400,
-                            fontSize: '22px',
-                            whiteSpace: 'nowrap',
-                        }}
+                        onClick={() => navigate('/')}
+                        className="flex flex-col items-end gap-0.5 cursor-pointer"
                     >
-                        Entablature
+                        <span
+                            className="signature-logo leading-none text-neutral-900 dark:text-neutral-100"
+                            style={{
+                                fontFamily: "'Yellowtail', cursive",
+                                fontWeight: 400,
+                                fontSize: '22px',
+                                whiteSpace: 'nowrap',
+                            }}
+                        >
+                            Entablature
+                        </span>
+                        <span className="font-sans font-medium leading-none whitespace-nowrap text-[9px] sm:text-[11px] text-neutral-500 dark:text-neutral-400">
+                            by <span className="uppercase tracking-[0.08em] -mr-[0.08em]">IISPPR</span>
+                        </span>
                     </div>
                 </div>
                 <div className="sm:mr-6">

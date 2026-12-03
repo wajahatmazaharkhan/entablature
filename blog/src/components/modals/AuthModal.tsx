@@ -5,8 +5,8 @@ import { stopLenis, startLenis } from '../../lib/lenis';
 
 import illus from '../../assets/illus.png';
 import { LOGO_URL } from '../../constants';
-
-const THE_ENTABLATURE_LIGHT_LOGO = LOGO_URL;
+import IISPPR_Logo from "../../assets/IISPPR_logo.png"
+const THE_ENTABLATURE_LIGHT_LOGO = String(IISPPR_Logo.src);
 
 interface DisplayProps {
     display: boolean;
@@ -190,12 +190,17 @@ const ModalHeader = ({ mode }: { mode: AuthMode }) => (
         </div>
 
         {mode === 'signup' ? (
-            <div className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1">
+            <div className="flex flex-wrap items-baseline justify-center gap-x-2.5 gap-y-1">
                 <h1 className="m-0 text-[26px] font-bold tracking-[-0.03em] text-[#111] sm:text-[30px]">
                     Become a part of
                 </h1>
-                <span className="font-literata text-[26px] italic tracking-[-0.03em] text-[#2864e8] sm:text-[30px]">
-                    Entablature
+                <span className="inline-flex flex-col items-end gap-0.5">
+                    <span className="font-literata text-[26px] italic tracking-[-0.03em] text-[#2864e8] sm:text-[30px]">
+                        Entablature
+                    </span>
+                    <span className="font-sans font-medium text-[11px] leading-none whitespace-nowrap text-neutral-500 sm:text-[13px]">
+                        by <span className="uppercase tracking-[0.08em] -mr-[0.08em]">IISPPR</span>
+                    </span>
                 </span>
             </div>
         ) : (
@@ -278,7 +283,7 @@ const MainContent = ({ mode, onSwitch, onGoogleAuth }: MainContentProps) => (
             </p>
 
             <h2 className="m-0 font-literata text-[34px] font-normal italic leading-[1.08] tracking-[-0.045em] text-[#111] sm:text-[40px]">
-                {mode === 'signup' ? 'Be a researcher' : 'Welcome back'}
+                {mode === 'signup' ? 'Be a researcher' : 'Continue to Entablature'}
             </h2>
 
             <div className="mt-4 h-px w-16 bg-[#d8b35c]" />
@@ -291,7 +296,7 @@ const MainContent = ({ mode, onSwitch, onGoogleAuth }: MainContentProps) => (
         {/* Small visual reassurance block */}
         <div className="mt-8 flex items-center gap-3 rounded-2xl border border-[#ececec] bg-white/70 px-4 py-3.5">
             <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#eef4ff]">
-                <span className="h-2 w-2 rounded-full bg-[#2864e8]" />
+                <span className="h-2 w-2 rounded-full bg-[#0c45c2]" />
             </div>
             <p className="m-0 text-[11px] leading-[17px] text-[#777]">
                 {mode === 'signup'
