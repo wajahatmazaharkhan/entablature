@@ -20,12 +20,12 @@ interface GradientPalette {
 }
 
 const GRADIENT_PALETTES: GradientPalette[] = [
-    { from: '#7DD3FC', to: '#F0ABFC' },
-    { from: '#FDE68A', to: '#F87171' },
-    { from: '#86EFAC', to: '#60A5FA' },
-    { from: '#C4B5FD', to: '#FCA5A5' },
-    { from: '#5EEAD4', to: '#FBCFE8' },
-    { from: '#FDBA74', to: '#A5B4FC' },
+    { from: '#1d4a29', to: '#102d19' },
+    { from: '#1d4a29', to: '#102d19' },
+    { from: '#1d4a29', to: '#102d19' },
+    { from: '#1d4a29', to: '#102d19' },
+    { from: '#1d4a29', to: '#102d19' },
+    { from: '#1d4a29', to: '#102d19' },
 ];
 
 const ideas: Idea[] = [
@@ -275,7 +275,7 @@ const IdeaCard = ({ idea, index }: { idea: Idea; index: number }) => {
     const palette = GRADIENT_PALETTES[index % GRADIENT_PALETTES.length];
 
     return (
-        <article className="flex w-full flex-col overflow-hidden rounded-2xl bg-white shadow-[0_1px_3px_rgba(0,0,0,0.06)] ring-1 ring-black/[0.04] dark:bg-[#111114] dark:ring-white/[0.06]">
+        <article className="flex w-full flex-col overflow-hidden rounded-2xl bg-card shadow-[0_1px_3px_rgb(16_45_25/0.06)] ring-1 ring-border dark:bg-brand-dark dark:ring-white/[0.06]">
             <div className="aspect-[4/3] w-full overflow-hidden">
                 <img
                     src={idea.imageUrl}
@@ -292,17 +292,17 @@ const IdeaCard = ({ idea, index }: { idea: Idea; index: number }) => {
                     backgroundImage: `radial-gradient(circle at 100% 0%, ${palette.from}3d, transparent 58%), radial-gradient(circle at 100% 100%, ${palette.to}3d, transparent 58%)`,
                 }}
             >
-                <h3 className="line-clamp-3 text-[14px] font-semibold leading-snug text-[#151515] sm:text-[15px] md:text-[16px] dark:text-white">
+                <h3 className="line-clamp-3 text-[14px] font-semibold leading-snug text-foreground sm:text-[15px] md:text-[16px] dark:text-white">
                     {idea.title}
                 </h3>
 
                 <div className="mt-3">
-                    <p className="truncate text-[12px] font-semibold text-[#151515] sm:text-[13px] dark:text-white">
+                    <p className="truncate text-[12px] font-semibold text-foreground sm:text-[13px] dark:text-white">
                         {idea.author}
                     </p>
-                    <div className="mt-1 flex items-center gap-2 text-[11px] text-[#73736F] sm:text-[12px] dark:text-brand-gray">
+                    <div className="mt-1 flex items-center gap-2 text-[11px] text-muted-foreground sm:text-[12px] dark:text-brand-gray">
                         <span className="truncate">{idea.date}</span>
-                        <span className="text-[#D0D0CB] dark:text-white/20">&bull;</span>
+                        <span className="text-border dark:text-white/20">&bull;</span>
                         <span className="flex shrink-0 items-center gap-1">
                             <Eye className="h-3 w-3" strokeWidth={1.75} />
                             {idea.views}
@@ -397,10 +397,10 @@ const IdeasGrid = () => {
         >
             <div className="sticky top-0 flex h-screen w-full flex-col overflow-hidden py-10 sm:py-14">
                 <div className="mx-auto w-full max-w-[1600px] px-5 text-center sm:px-8 md:px-12 lg:px-16">
-                    <h2 className="text-[26px] leading-tight text-[#151515] sm:text-[32px] md:text-[40px] dark:text-white">
+                    <h2 className="text-[26px] leading-tight text-foreground sm:text-[32px] md:text-[40px] dark:text-white">
                         Ideas worth <span className="font-serif italic">sharing</span>
                     </h2>
-                    <p className="mt-2 text-[15px] text-[#73736F] sm:text-[16px] md:text-[18px] dark:text-brand-gray">
+                    <p className="mt-2 text-[15px] text-muted-foreground sm:text-[16px] md:text-[18px] dark:text-brand-gray">
                         Thoughts and insights on the ideas shaping our world.
                     </p>
                 </div>

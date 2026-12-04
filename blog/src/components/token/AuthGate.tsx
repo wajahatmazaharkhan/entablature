@@ -12,8 +12,8 @@ const AuthGate = () => {
     }
 
     return (
-        <div className="fixed inset-0 z-[99999] flex items-center justify-center bg-white">
-            <div className="h-10 w-10 animate-spin rounded-full border-4 border-gray-300 border-t-black" />
+        <div className="fixed inset-0 z-[99999] flex items-center justify-center bg-card">
+            <div className="h-10 w-10 animate-spin rounded-full border-4 border-border border-t-foreground" />
         </div>
     );
 };

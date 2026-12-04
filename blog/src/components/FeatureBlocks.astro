@@ -11,19 +11,19 @@
             class="fb-reveal flex flex-col text-center lg:text-left order-2 lg:order-1"
         >
             <span
-                class="mx-auto lg:mx-0 mb-4 inline-flex w-fit items-center gap-1.5 rounded-full bg-blue-50 dark:bg-blue-500/10 px-3 py-1 text-xs font-medium text-blue-600 dark:text-blue-400"
+                class="mx-auto lg:mx-0 mb-4 inline-flex w-fit items-center gap-1.5 rounded-full bg-accent dark:bg-primary/10 px-3 py-1 text-xs font-medium text-primary dark:text-primary"
             >
                 Growing every day
             </span>
             <h2
-                class="text-3xl sm:text-4xl lg:text-[2.6rem] font-bold tracking-tight leading-tight text-neutral-900 dark:text-neutral-100"
+                class="text-3xl sm:text-4xl lg:text-[2.6rem] font-bold tracking-tight leading-tight text-foreground"
             >
                 Explore what's been <span
                     class="font-literata italic font-normal">researched</span
                 >.
             </h2>
             <p
-                class="mt-4 text-sm sm:text-base text-neutral-500 dark:text-neutral-400 max-w-md mx-auto lg:mx-0"
+                class="mt-4 text-sm sm:text-base text-muted-foreground dark:text-muted-foreground max-w-md mx-auto lg:mx-0"
             >
                 A growing collection of published work, made easier to explore —
                 searchable, tagged, and organized by field.
@@ -34,22 +34,22 @@
             >
                 <div>
                     <div
-                        class="text-xl font-bold text-neutral-900 dark:text-neutral-100"
+                        class="text-xl font-bold text-foreground"
                     >
                         12,482
                     </div>
-                    <div class="text-xs text-neutral-500 dark:text-neutral-400">
+                    <div class="text-xs text-muted-foreground dark:text-muted-foreground">
                         Papers indexed
                     </div>
                 </div>
-                <div class="h-8 w-px bg-neutral-200 dark:bg-neutral-800"></div>
+                <div class="h-8 w-px bg-border dark:bg-brand-dark"></div>
                 <div>
                     <div
-                        class="text-xl font-bold text-neutral-900 dark:text-neutral-100"
+                        class="text-xl font-bold text-foreground"
                     >
                         40+
                     </div>
-                    <div class="text-xs text-neutral-500 dark:text-neutral-400">
+                    <div class="text-xs text-muted-foreground dark:text-muted-foreground">
                         Fields covered
                     </div>
                 </div>
@@ -60,7 +60,7 @@
     <div class="fb-reveal relative order-1 lg:order-2">
         <!-- main visual -->
         <div
-            class="relative aspect-[4/3] w-full rounded-3xl overflow-hidden ring-1 ring-black/[0.04] shadow-[0_8px_30px_rgba(0,0,0,0.08)]"
+            class="relative aspect-[4/3] w-full rounded-3xl overflow-hidden ring-1 ring-border shadow-[0_8px_30px_rgb(16_45_25/0.08)]"
         >
             <img
                 src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=900&h=700&fit=crop"
@@ -76,13 +76,13 @@
 
         <!-- floating search card -->
         <div
-            class="absolute -bottom-6 -left-4 sm:-left-8 w-[78%] sm:w-[65%] rounded-2xl bg-white dark:bg-[#111114] p-4 shadow-[0_10px_40px_rgba(0,0,0,0.12)] ring-1 ring-black/[0.04]"
+            class="absolute -bottom-6 -left-4 sm:-left-8 w-[78%] sm:w-[65%] rounded-2xl bg-card p-4 shadow-[0_10px_40px_rgb(16_45_25/0.12)] ring-1 ring-border"
         >
             <div
-                class="flex items-center gap-2 rounded-lg bg-neutral-100 dark:bg-neutral-800/60 px-3 py-2"
+                class="flex items-center gap-2 rounded-lg bg-muted px-3 py-2"
             >
                 <svg
-                    class="w-4 h-4 text-neutral-400 shrink-0"
+                    class="w-4 h-4 text-muted-foreground shrink-0"
                     fill="none"
                     stroke="currentColor"
                     stroke-width="2"
@@ -92,14 +92,14 @@
                     ></circle>
                     <path stroke-linecap="round" d="M21 21l-3.5-3.5"></path>
                 </svg>
-                <span class="text-xs text-neutral-400 truncate"
+                <span class="text-xs text-muted-foreground truncate"
                     >Search "climate modeling"…</span
                 >
             </div>
             <div class="mt-3 flex flex-wrap gap-1.5">
                 {
                     ['AI Ethics', 'Neuroscience', 'Climate'].map((tag) => (
-                        <span class="rounded-full bg-neutral-100 dark:bg-neutral-800/60 px-2.5 py-1 text-[11px] font-medium text-neutral-600 dark:text-neutral-300">
+                        <span class="rounded-full bg-muted px-2.5 py-1 text-[11px] font-medium text-muted-foreground">
                             {tag}
                         </span>
                     ))
@@ -109,7 +109,7 @@
 
         <!-- floating badge -->
         <div
-            class="absolute -top-4 -right-3 sm:-right-6 flex items-center gap-2 rounded-full bg-white dark:bg-[#111114] pl-2 pr-3.5 py-2 shadow-[0_10px_30px_rgba(0,0,0,0.12)] ring-1 ring-black/[0.04]"
+            class="absolute -top-4 -right-3 sm:-right-6 flex items-center gap-2 rounded-full bg-card pl-2 pr-3.5 py-2 shadow-[0_10px_30px_rgb(16_45_25/0.12)] ring-1 ring-border"
         >
             <span
                 class="flex size-7 items-center justify-center rounded-full bg-amber-500/15 text-amber-600"
@@ -126,11 +126,11 @@
             </span>
             <div class="leading-tight">
                 <div
-                    class="text-[11px] font-semibold text-neutral-900 dark:text-neutral-100"
+                    class="text-[11px] font-semibold text-foreground"
                 >
                     Peer reviewed
                 </div>
-                <div class="text-[10px] text-neutral-400">
+                <div class="text-[10px] text-muted-foreground">
                     Editorially vetted
                 </div>
             </div>
@@ -146,13 +146,13 @@
         Curated weekly
     </span>
     <h2
-        class="fb-reveal text-3xl sm:text-4xl lg:text-[2.6rem] font-bold tracking-tight text-neutral-900 dark:text-neutral-100"
+        class="fb-reveal text-3xl sm:text-4xl lg:text-[2.6rem] font-bold tracking-tight text-foreground"
     >
         <span class="font-literata italic font-normal">Discover</span> what's worth
         reading
     </h2>
     <p
-        class="fb-reveal mt-4 text-sm sm:text-base text-neutral-500 dark:text-neutral-400 max-w-xl"
+        class="fb-reveal mt-4 text-sm sm:text-base text-muted-foreground dark:text-muted-foreground max-w-xl"
     >
         Explore research, ideas, and perspectives from Entablature.
     </p>
@@ -189,7 +189,7 @@
                 ].map((card) => (
                     <article
                         class:list={[
-                            'fb-card absolute w-52 sm:w-64 rounded-2xl bg-white dark:bg-[#111114] p-3 shadow-[0_16px_40px_rgba(0,0,0,0.12)] ring-1 ring-black/[0.04] transition-transform duration-500 ease-out hover:-translate-y-2 hover:rotate-0 hover:z-30',
+                            'fb-card absolute w-52 sm:w-64 rounded-2xl bg-card p-3 shadow-[0_16px_40px_rgb(16_45_25/0.12)] ring-1 ring-border transition-transform duration-500 ease-out hover:-translate-y-2 hover:rotate-0 hover:z-30',
                             card.rotate,
                             card.z,
                         ]}
@@ -203,10 +203,10 @@
                             />
                         </div>
                         <div class="mt-3 px-1 pb-1 text-left">
-                            <span class="text-[10px] font-semibold uppercase tracking-wide text-blue-600">
+                            <span class="text-[10px] font-semibold uppercase tracking-wide text-primary">
                                 {card.tag}
                             </span>
-                            <h3 class="mt-1 text-sm font-semibold leading-snug text-neutral-900 dark:text-neutral-100 line-clamp-2">
+                            <h3 class="mt-1 text-sm font-semibold leading-snug text-foreground line-clamp-2">
                                 {card.title}
                             </h3>
                         </div>

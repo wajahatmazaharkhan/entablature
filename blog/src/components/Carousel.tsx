@@ -28,31 +28,31 @@ interface GradientPalette {
     to: string;
 }
 
-/** Soft pastel corner-gradient palettes — cycled so neighbors never repeat. */
+/** Soft brand-tinted corner-gradient palettes — cycled so neighbors never repeat. */
 const GRADIENT_PALETTES: GradientPalette[] = [
-    { from: '#7DD3FC', to: '#F0ABFC' }, // sky -> fuchsia
-    { from: '#FDE68A', to: '#F87171' }, // amber -> rose
-    { from: '#86EFAC', to: '#60A5FA' }, // green -> blue
-    { from: '#C4B5FD', to: '#FCA5A5' }, // violet -> red
-    { from: '#5EEAD4', to: '#FBCFE8' }, // teal -> pink
-    { from: '#FDBA74', to: '#A5B4FC' }, // orange -> indigo
+    { from: '#1d4a29', to: '#102d19' },
+    { from: '#1d4a29', to: '#102d19' },
+    { from: '#1d4a29', to: '#102d19' },
+    { from: '#1d4a29', to: '#102d19' },
+    { from: '#1d4a29', to: '#102d19' },
+    { from: '#1d4a29', to: '#102d19' },
 ];
 
 /** Ambient section glow. */
 const GLOW_LIGHT = [
-    'radial-gradient(45% 40% at 18% 52%, rgba(99,102,241,0.14) 0%, transparent 70%)',
-    'radial-gradient(40% 40% at 82% 62%, rgba(217,70,239,0.11) 0%, transparent 70%)',
+    'radial-gradient(45% 40% at 18% 52%, rgb(47 122 64 / 0.14) 0%, transparent 70%)',
+    'radial-gradient(40% 40% at 82% 62%, rgb(29 74 41 / 0.11) 0%, transparent 70%)',
 ].join(', ');
 
 const GLOW_DARK = [
-    'radial-gradient(45% 40% at 18% 52%, rgba(129,140,248,0.20) 0%, transparent 70%)',
-    'radial-gradient(40% 40% at 82% 62%, rgba(217,70,239,0.15) 0%, transparent 70%)',
+    'radial-gradient(45% 40% at 18% 52%, rgb(111 207 131 / 0.20) 0%, transparent 70%)',
+    'radial-gradient(40% 40% at 82% 62%, rgb(111 207 131 / 0.15) 0%, transparent 70%)',
 ].join(', ');
 
 const SPOTLIGHT_LIGHT =
-    'radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(99,102,241,0.14), transparent 70%)';
+    'radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgb(47 122 64 / 0.14), transparent 70%)';
 const SPOTLIGHT_DARK =
-    'radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(165,180,252,0.14), transparent 70%)';
+    'radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(111,207,131,0.14), transparent 70%)';
 
 const CarouselCard = ({ post, index }: { post: BlogCardDTO; index: number }) => {
     const palette = GRADIENT_PALETTES[index % GRADIENT_PALETTES.length];
@@ -72,7 +72,7 @@ const CarouselCard = ({ post, index }: { post: BlogCardDTO; index: number }) => 
             href={`/papers/${post.slug}`}
             onMouseMove={handleMouseMove}
             aria-label={post.title}
-            className="group relative flex h-[220px] w-[300px] shrink-0 overflow-hidden rounded-2xl bg-white shadow-[0_1px_3px_rgba(0,0,0,0.06)] ring-1 ring-black/[0.04] transition-[box-shadow,--tw-ring-color] duration-300 hover:cursor-pointer hover:shadow-[0_10px_34px_-10px_rgba(99,102,241,0.45)] hover:ring-indigo-400/50 sm:h-[250px] sm:w-[380px] md:h-[280px] md:w-[440px] dark:bg-[#111114] dark:ring-white/[0.06] dark:hover:ring-indigo-300/40"
+            className="group relative flex h-[220px] w-[300px] shrink-0 overflow-hidden rounded-2xl bg-card shadow-[0_1px_3px_rgb(16_45_25/0.06)] ring-1 ring-border transition-[box-shadow,--tw-ring-color] duration-300 hover:cursor-pointer hover:shadow-[0_10px_34px_-10px_rgb(47_122_64/0.45)] hover:ring-primary/50 sm:h-[250px] sm:w-[380px] md:h-[280px] md:w-[440px] dark:bg-brand-dark dark:ring-white/[0.06] dark:hover:ring-primary/40"
         >
             {/* Photo — plain, no gradient */}
             <div className="w-[36%] shrink-0 overflow-hidden">
@@ -93,31 +93,31 @@ const CarouselCard = ({ post, index }: { post: BlogCardDTO; index: number }) => 
                 }}
             >
                 <div>
-                    <span className="inline-block rounded-full bg-blue-50 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-blue-600 sm:text-[11px] dark:bg-blue-500/10 dark:text-blue-300">
+                    <span className="inline-block rounded-full bg-accent px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-primary sm:text-[11px] dark:bg-primary/10 dark:text-primary">
                         {post.category}
                     </span>
 
-                    <h3 className="mt-2.5 line-clamp-2 text-[14px] font-semibold leading-snug text-[#151515] sm:mt-3 sm:text-[16px] md:text-[18px] dark:text-white">
+                    <h3 className="mt-2.5 line-clamp-2 text-[14px] font-semibold leading-snug text-foreground sm:mt-3 sm:text-[16px] md:text-[18px] dark:text-white">
                         {post.title}
                     </h3>
 
-                    <p className="mt-1.5 line-clamp-2 text-[12px] leading-relaxed text-[#73736F] sm:mt-2 sm:text-[13px] md:text-[14px] dark:text-brand-gray">
+                    <p className="mt-1.5 line-clamp-2 text-[12px] leading-relaxed text-muted-foreground sm:mt-2 sm:text-[13px] md:text-[14px] dark:text-brand-gray">
                         {post.description}
                     </p>
                 </div>
 
                 <div>
-                    <p className="truncate text-[12px] font-semibold text-[#151515] sm:text-[13px] dark:text-white">
+                    <p className="truncate text-[12px] font-semibold text-foreground sm:text-[13px] dark:text-white">
                         {post.author}
                     </p>
-                    <div className="mt-1 flex items-center gap-2 text-[11px] text-[#73736F] sm:text-[12px] dark:text-brand-gray">
+                    <div className="mt-1 flex items-center gap-2 text-[11px] text-muted-foreground sm:text-[12px] dark:text-brand-gray">
                         <span className="truncate">{post.date}</span>
-                        <span className="text-[#D0D0CB] dark:text-white/20">&bull;</span>
+                        <span className="text-border dark:text-white/20">&bull;</span>
                         <span className="flex shrink-0 items-center gap-1">
                             <Eye className="h-3 w-3" strokeWidth={1.75} />
                             {post.views}
                         </span>
-                        <span className="text-[#D0D0CB] dark:text-white/20">&bull;</span>
+                        <span className="text-border dark:text-white/20">&bull;</span>
                         <span className="flex shrink-0 items-center gap-1">
                             <Clock className="h-3 w-3" strokeWidth={1.75} />
                             {post.readTime}
@@ -142,7 +142,7 @@ const CarouselCard = ({ post, index }: { post: BlogCardDTO; index: number }) => 
 };
 
 const CarouselSkeletonCard = () => (
-    <div className="h-[220px] w-[300px] shrink-0 animate-pulse rounded-2xl bg-gray-100 sm:h-[250px] sm:w-[380px] md:h-[280px] md:w-[440px] dark:bg-white/5" />
+    <div className="h-[220px] w-[300px] shrink-0 animate-pulse rounded-2xl bg-muted sm:h-[250px] sm:w-[380px] md:h-[280px] md:w-[440px] dark:bg-foreground/5" />
 );
 
 const CarouselRow = ({
@@ -246,10 +246,10 @@ const Carousel = () => {
             </div>
 
             <div className="w-full max-w-full px-5 sm:px-8 md:px-16 lg:px-[220px]">
-                <h2 className="text-[26px] font-bold leading-tight text-[#151515] sm:text-[32px] md:text-[40px] dark:text-white">
+                <h2 className="text-[26px] font-bold leading-tight text-foreground sm:text-[32px] md:text-[40px] dark:text-white">
                     Research worth <span className="font-serif italic">reading</span>
                 </h2>
-                <p className="mt-2 text-[15px] text-[#73736F] sm:text-[16px] md:text-[18px] dark:text-brand-gray">
+                <p className="mt-2 text-[15px] text-muted-foreground sm:text-[16px] md:text-[18px] dark:text-brand-gray">
                     Explore research and evidence on the ideas shaping what comes next
                 </p>
             </div>

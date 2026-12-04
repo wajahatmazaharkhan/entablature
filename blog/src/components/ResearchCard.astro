@@ -23,7 +23,7 @@ const {
 } = Astro.props;
 ---
 
-<article class="bg-white rounded-2xl p-5 border border-[#eaeaea] hover:border-neutral-300 transition shadow-[0_2px_8px_rgba(0,0,0,0.02)] flex gap-4">
+<article class="bg-card rounded-2xl p-5 border border-border hover:border-border transition shadow-[0_2px_8px_rgb(16_45_25/0.02)] flex gap-4">
   <img
     src={thumbnail}
     alt=""
@@ -32,13 +32,13 @@ const {
   />
   <div class="flex flex-col justify-between flex-1 min-w-0">
     <div>
-      <span class="text-[11px] font-medium text-[#737373] tracking-wide uppercase">{category}</span>
-      <h3 class="font-bold text-base text-[#111] leading-snug mt-0.5 line-clamp-1">{title}</h3>
-      <p class="text-xs text-[#666] leading-relaxed mt-1.5 line-clamp-2">{description}</p>
+      <span class="text-[11px] font-medium text-muted-foreground tracking-wide uppercase">{category}</span>
+      <h3 class="font-bold text-base text-foreground leading-snug mt-0.5 line-clamp-1">{title}</h3>
+      <p class="text-xs text-muted-foreground leading-relaxed mt-1.5 line-clamp-2">{description}</p>
     </div>
     
-    <div class="flex items-center gap-3 text-[11px] text-[#8c8c8c] mt-3">
-      {author && <span class="font-medium text-[#444]">{author}</span>}
+    <div class="flex items-center gap-3 text-[11px] text-muted-foreground mt-3">
+      {author && <span class="font-medium text-muted-foreground">{author}</span>}
       <span>Published {date}</span>
       {views && <span>• {views} views</span>}
       <span>• {readTime} read</span>

@@ -65,13 +65,13 @@ const GoogleButton = ({ mode, onClick }: GoogleButtonProps) => (
             flex h-[54px] w-full
             items-center justify-center gap-3
             rounded-full
-            bg-[#2864e8]
+            bg-primary
             px-6
             text-[16px] font-normal leading-none text-white
-            shadow-[0_10px_24px_-10px_rgba(37,99,235,0.65)]
+            shadow-[0_10px_24px_-10px_rgb(47_122_64/0.65)]
             transition-all duration-200
-            hover:-translate-y-0.5 hover:bg-[#235bd4]
-            hover:shadow-[0_14px_28px_-10px_rgba(37,99,235,0.75)]
+            hover:-translate-y-0.5 hover:bg-primary/90
+            hover:shadow-[0_14px_28px_-10px_rgb(47_122_64/0.75)]
             active:translate-y-0 active:scale-[0.985]
         "
     >
@@ -94,7 +94,7 @@ interface AccountSwitchProps {
 }
 
 const AccountSwitch = ({ mode, onSwitch }: AccountSwitchProps) => (
-    <p className="mt-5 text-center text-[14px] leading-5 text-[#777]">
+    <p className="mt-5 text-center text-[14px] leading-5 text-muted-foreground">
         {mode === 'signup' ? (
             <>
                 Already have an account?{' '}
@@ -102,8 +102,8 @@ const AccountSwitch = ({ mode, onSwitch }: AccountSwitchProps) => (
                     type="button"
                     onClick={() => onSwitch('signin')}
                     className="
-                        font-medium text-[#4f4f4f] underline underline-offset-[3px]
-                        transition-colors duration-150 hover:text-black
+                        font-medium text-muted-foreground underline underline-offset-[3px]
+                        transition-colors duration-150 hover:text-foreground
                     "
                 >
                     Sign in
@@ -116,8 +116,8 @@ const AccountSwitch = ({ mode, onSwitch }: AccountSwitchProps) => (
                     type="button"
                     onClick={() => onSwitch('signup')}
                     className="
-                        font-medium text-[#4f4f4f] underline underline-offset-[3px]
-                        transition-colors duration-150 hover:text-black
+                        font-medium text-muted-foreground underline underline-offset-[3px]
+                        transition-colors duration-150 hover:text-foreground
                     "
                 >
                     Sign up
@@ -132,18 +132,18 @@ const AccountSwitch = ({ mode, onSwitch }: AccountSwitchProps) => (
 ------------------------------------------------------- */
 
 const SignupFooter = () => (
-    <p className="whitespace-nowrap text-[12px] leading-5 text-[#686868]">
+    <p className="whitespace-nowrap text-[12px] leading-5 text-muted-foreground">
         By clicking &quot;Sign up&quot; you agree our{' '}
         <a
             href="/privacy"
-            className="underline underline-offset-[2px] transition-colors hover:text-black"
+            className="underline underline-offset-[2px] transition-colors hover:text-foreground"
         >
             Privacy
         </a>{' '}
         &amp;{' '}
         <a
             href="/terms"
-            className="underline underline-offset-[2px] transition-colors hover:text-black"
+            className="underline underline-offset-[2px] transition-colors hover:text-foreground"
         >
             Terms
         </a>
@@ -151,7 +151,7 @@ const SignupFooter = () => (
 );
 
 const SigninFooter = () => (
-    <p className="whitespace-nowrap text-[13px] leading-5 text-[#686868]">
+    <p className="whitespace-nowrap text-[13px] leading-5 text-muted-foreground">
         Return to where your research belongs
     </p>
 );
@@ -165,8 +165,8 @@ const BrandMark = ({ className = '' }: { className?: string }) => (
         className={`
             relative flex shrink-0 items-center justify-center
             overflow-hidden rounded-full
-            border border-white/80 bg-white
-            shadow-[0_8px_24px_-10px_rgba(0,0,0,0.35)]
+            border border-white/80 bg-card
+            shadow-[0_8px_24px_-10px_rgb(16_45_25/0.35)]
             ${className}
         `}
     >
@@ -191,25 +191,25 @@ const ModalHeader = ({ mode }: { mode: AuthMode }) => (
 
         {mode === 'signup' ? (
             <div className="flex flex-wrap items-baseline justify-center gap-x-2.5 gap-y-1">
-                <h1 className="m-0 text-[26px] font-bold tracking-[-0.03em] text-[#111] sm:text-[30px]">
+                <h1 className="m-0 text-[26px] font-bold tracking-[-0.03em] text-foreground sm:text-[30px]">
                     Become a part of
                 </h1>
                 <span className="inline-flex flex-col items-end gap-0.5">
-                    <span className="font-literata text-[26px] italic tracking-[-0.03em] text-[#2864e8] sm:text-[30px]">
+                    <span className="font-literata text-[26px] italic tracking-[-0.03em] text-primary sm:text-[30px]">
                         Entablature
                     </span>
-                    <span className="font-sans font-medium text-[11px] leading-none whitespace-nowrap text-neutral-500 sm:text-[13px]">
+                    <span className="font-sans font-medium text-[11px] leading-none whitespace-nowrap text-muted-foreground sm:text-[13px]">
                         by <span className="uppercase tracking-[0.08em] -mr-[0.08em]">IISPPR</span>
                     </span>
                 </span>
             </div>
         ) : (
-            <h1 className="m-0 text-[26px] font-bold tracking-[-0.03em] text-[#111] sm:text-[30px]">
+            <h1 className="m-0 text-[26px] font-bold tracking-[-0.03em] text-foreground sm:text-[30px]">
                 Welcome back
             </h1>
         )}
 
-        <div className="mt-3 h-px w-12 bg-gradient-to-r from-transparent via-[#d8b35c] to-transparent" />
+        <div className="mt-3 h-px w-12 bg-gradient-to-r from-transparent via-brand-primary to-transparent" />
     </div>
 );
 
@@ -221,25 +221,25 @@ const IllustrationPanel = ({ mode }: { mode: AuthMode }) => (
     <div
         className="
             relative flex min-h-[280px] items-center justify-center overflow-hidden
-            rounded-[28px] bg-[#f1f5ff]
+            rounded-[28px] bg-accent
             px-6 py-8
             md:min-h-[430px] md:px-8
         "
     >
         {/* Decorative background */}
-        <div className="absolute -right-20 -top-20 h-56 w-56 rounded-full bg-[#dbe7ff] blur-2xl" />
-        <div className="absolute -bottom-24 -left-16 h-56 w-56 rounded-full bg-[#fff0c8] blur-3xl" />
-        <div className="absolute right-8 top-8 h-2 w-2 rounded-full bg-[#2864e8]" />
-        <div className="absolute left-10 top-1/3 h-1.5 w-1.5 rounded-full bg-[#d7aa43]" />
+        <div className="absolute -right-20 -top-20 h-56 w-56 rounded-full bg-accent blur-2xl" />
+        <div className="absolute -bottom-24 -left-16 h-56 w-56 rounded-full bg-accent blur-3xl" />
+        <div className="absolute right-8 top-8 h-2 w-2 rounded-full bg-primary" />
+        <div className="absolute left-10 top-1/3 h-1.5 w-1.5 rounded-full bg-brand-primary" />
 
         {/* Research cards */}
-        <div className="absolute left-5 top-6 hidden gap-1.5 rounded-full border border-white/80 bg-white/80 px-3 py-1.5 text-[9px] font-medium tracking-[0.12em] text-[#69748a] shadow-sm backdrop-blur md:flex">
+        <div className="absolute left-5 top-6 hidden gap-1.5 rounded-full border border-white/80 bg-card/80 px-3 py-1.5 text-[9px] font-medium tracking-[0.12em] text-muted-foreground shadow-sm backdrop-blur md:flex">
             RESEARCH
         </div>
 
         <div className="relative z-10 w-full max-w-[390px]">
-            <div className="absolute -left-2 top-5 h-14 w-20 rotate-[-7deg] rounded-xl border border-white bg-white/75 shadow-[0_12px_30px_-18px_rgba(0,0,0,0.4)] backdrop-blur sm:-left-4 sm:h-16 sm:w-24" />
-            <div className="absolute -right-2 bottom-8 h-12 w-20 rotate-[7deg] rounded-xl border border-white bg-white/75 shadow-[0_12px_30px_-18px_rgba(0,0,0,0.4)] backdrop-blur sm:-right-4 sm:h-14 sm:w-24" />
+            <div className="absolute -left-2 top-5 h-14 w-20 rotate-[-7deg] rounded-xl border border-white bg-card/75 shadow-[0_12px_30px_-18px_rgb(16_45_25/0.4)] backdrop-blur sm:-left-4 sm:h-16 sm:w-24" />
+            <div className="absolute -right-2 bottom-8 h-12 w-20 rotate-[7deg] rounded-xl border border-white bg-card/75 shadow-[0_12px_30px_-18px_rgb(16_45_25/0.4)] backdrop-blur sm:-right-4 sm:h-14 sm:w-24" />
 
             <img
                 src={illus.src}
@@ -247,7 +247,7 @@ const IllustrationPanel = ({ mode }: { mode: AuthMode }) => (
                 draggable={false}
                 className="
                     relative z-10 mx-auto block h-auto w-full max-w-[360px]
-                    object-contain drop-shadow-[0_18px_22px_rgba(31,51,92,0.12)]
+                    object-contain drop-shadow-[0_18px_22px_rgb(16_45_25/0.12)]
                     pointer-events-none select-none
                 "
                 onError={(e) => {
@@ -256,7 +256,7 @@ const IllustrationPanel = ({ mode }: { mode: AuthMode }) => (
             />
         </div>
 
-        <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between text-[10px] text-[#7c8799] sm:bottom-6 sm:left-7 sm:right-7">
+        <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between text-[10px] text-muted-foreground sm:bottom-6 sm:left-7 sm:right-7">
             <span>Research belongs here.</span>
             <span className="hidden sm:inline">
                 {mode === 'signup' ? 'Start contributing' : 'Continue researching'}
@@ -278,15 +278,15 @@ interface MainContentProps {
 const MainContent = ({ mode, onSwitch, onGoogleAuth }: MainContentProps) => (
     <div className="flex w-full flex-col justify-center">
         <div className="mb-8">
-            <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#2864e8]">
+            <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.22em] text-primary">
                 {mode === 'signup' ? 'Join the community' : 'Your research space'}
             </p>
 
-            <h2 className="m-0 font-literata text-[34px] font-normal italic leading-[1.08] tracking-[-0.045em] text-[#111] sm:text-[40px]">
+            <h2 className="m-0 font-literata text-[34px] font-normal italic leading-[1.08] tracking-[-0.045em] text-foreground sm:text-[40px]">
                 {mode === 'signup' ? 'Be a researcher' : 'Continue to Entablature'}
             </h2>
 
-            <div className="mt-4 h-px w-16 bg-[#d8b35c]" />
+            <div className="mt-4 h-px w-16 bg-brand-primary" />
         </div>
 
         <GoogleButton mode={mode} onClick={onGoogleAuth} />
@@ -294,11 +294,11 @@ const MainContent = ({ mode, onSwitch, onGoogleAuth }: MainContentProps) => (
         <AccountSwitch mode={mode} onSwitch={onSwitch} />
 
         {/* Small visual reassurance block */}
-        <div className="mt-8 flex items-center gap-3 rounded-2xl border border-[#ececec] bg-white/70 px-4 py-3.5">
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#eef4ff]">
-                <span className="h-2 w-2 rounded-full bg-[#0c45c2]" />
+        <div className="mt-8 flex items-center gap-3 rounded-2xl border border-border bg-card/70 px-4 py-3.5">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent">
+                <span className="h-2 w-2 rounded-full bg-primary" />
             </div>
-            <p className="m-0 text-[11px] leading-[17px] text-[#777]">
+            <p className="m-0 text-[11px] leading-[17px] text-muted-foreground">
                 {mode === 'signup'
                     ? 'One account. A place for your research to belong.'
                     : 'Sign in to return to your research space.'}
@@ -481,7 +481,7 @@ const AuthModal = ({ display, setDisplay, initialMode }: DisplayProps) => {
             className="
                 fixed inset-0 z-50 hidden items-center justify-center
                 overflow-y-auto
-                bg-[#111827]/70
+                bg-brand-dark/70
                 p-4 backdrop-blur-[5px]
                 sm:p-6 md:p-8
             "
@@ -500,12 +500,12 @@ const AuthModal = ({ display, setDisplay, initialMode }: DisplayProps) => {
                     relative my-auto flex w-full max-w-[980px] flex-col
                     overflow-hidden rounded-[28px]
                     border border-white/80
-                    bg-[#f9fafc]
-                    shadow-[0_35px_100px_-25px_rgba(0,0,0,0.55)]
+                    bg-background
+                    shadow-[0_35px_100px_-25px_rgb(16_45_25/0.55)]
                 "
             >
                 {/* Top accent */}
-                <div className="absolute left-0 right-0 top-0 z-20 h-[3px] bg-gradient-to-r from-[#d9ad4d] via-[#2864e8] to-[#d9ad4d]" />
+                <div className="absolute left-0 right-0 top-0 z-20 h-[3px] bg-gradient-to-r from-brand-deep via-brand-dark to-brand-deep" />
 
                 {/* Close */}
                 <button
@@ -515,10 +515,10 @@ const AuthModal = ({ display, setDisplay, initialMode }: DisplayProps) => {
                     className="
                         absolute right-4 top-4 z-30 flex h-10 w-10
                         items-center justify-center rounded-full
-                        border border-black/5 bg-white/80 text-neutral-700
+                        border border-border bg-card/80 text-foreground
                         shadow-sm backdrop-blur
                         transition-all duration-200
-                        hover:rotate-90 hover:bg-white hover:text-black
+                        hover:rotate-90 hover:bg-card hover:text-foreground
                         sm:right-5 sm:top-5
                     "
                 >
@@ -545,7 +545,7 @@ const AuthModal = ({ display, setDisplay, initialMode }: DisplayProps) => {
                     </div>
 
                     {/* Footer */}
-                    <div className="border-t border-[#e9e9e9] bg-white/55 px-6 py-5 text-center sm:px-10">
+                    <div className="border-t border-border bg-card/55 px-6 py-5 text-center sm:px-10">
                         {mode === 'signup' ? <SignupFooter /> : <SigninFooter />}
                     </div>
                 </div>
