@@ -172,7 +172,7 @@ const BrandMark = ({ className = '' }: { className?: string }) => (
     >
         <img
             src={THE_ENTABLATURE_LIGHT_LOGO}
-            alt="Entablature"
+            alt="Entablature by IISPPR"
             draggable={false}
             className="h-full w-full object-contain"
         />
@@ -283,7 +283,7 @@ const MainContent = ({ mode, onSwitch, onGoogleAuth }: MainContentProps) => (
             </p>
 
             <h2 className="m-0 font-literata text-[34px] font-normal italic leading-[1.08] tracking-[-0.045em] text-foreground sm:text-[40px]">
-                {mode === 'signup' ? 'Be a researcher' : 'Continue to Entablature'}
+                {mode === 'signup' ? 'Be a researcher' : 'Continue to Entablature by IISPPR'}
             </h2>
 
             <div className="mt-4 h-px w-16 bg-brand-primary" />

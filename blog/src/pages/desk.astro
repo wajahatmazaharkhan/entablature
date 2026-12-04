@@ -26,7 +26,7 @@ const filterTabs = [
             content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
         />
         <ClientRouter />
-        <title>Entablature - Desk</title>
+        <title>Entablature by IISPPR - Desk</title>
         <style>
             html,
             body {
@@ -68,11 +68,11 @@ const filterTabs = [
                 <a
                     href="/"
                     class="flex md:hidden items-center"
-                    title="Entablature"
+                    title="Entablature by IISPPR"
                 >
                     <img
                         src={THE_ENTABLATURE_LOGO}
-                        alt="Entablature"
+                        alt="Entablature by IISPPR"
                         class="h-7 sm:h-8 w-auto object-contain"
                     />
                 </a>
@@ -149,7 +149,7 @@ const filterTabs = [
                             >
                                 <span>{tab.name}</span>
                                 <span
-                                    class={`filter-count-badge text-[10.5px] sm:text-[11px] ml-1.5 ${idx === 0 ? 'text-white/80' : 'text-muted-foreground'}`}
+                                    class={`filter-count-badge text-[10.5px] sm:text-[11px] ml-1.5 ${idx === 0 ? 'text-primary-foreground/80' : 'text-muted-foreground'}`}
                                 >
                                     0
                                 </span>
@@ -805,7 +805,7 @@ const filterTabs = [
                         filterTabs.forEach((t) => {
                             t.classList.remove(
                                 'bg-primary',
-                                'text-white',
+                                'text-primary-foreground',
                                 'shadow-[0_2px_8px_rgb(47_122_64/0.25)]',
                                 'border-transparent',
                             );
@@ -821,7 +821,7 @@ const filterTabs = [
                             t.querySelector(
                                 '.filter-count-badge',
                             )?.classList.replace(
-                                'text-white/80',
+                                'text-primary-foreground/80',
                                 'text-muted-foreground',
                             );
                         });
@@ -837,13 +837,13 @@ const filterTabs = [
                         );
                         tab.classList.add(
                             'bg-primary',
-                            'text-white',
+                            'text-primary-foreground',
                             'shadow-[0_2px_8px_rgb(47_122_64/0.25)]',
                             'border-transparent',
                         );
                         tab.querySelector(
                             '.filter-count-badge',
-                        )?.classList.replace('text-muted-foreground', 'text-white/80');
+                        )?.classList.replace('text-muted-foreground', 'text-primary-foreground/80');
 
                         renderCards();
                     };

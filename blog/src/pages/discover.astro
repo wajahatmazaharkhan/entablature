@@ -306,12 +306,12 @@ papers.forEach((p) => {
         />
         <meta
             name="description"
-            content="Discover professional research papers and insightful blog posts on Entablature platform."
+            content="Discover professional research papers and insightful blog posts on Entablature by IISPPR platform."
         />
         <ClientRouter />
-        <title>Entablature - Discover Publications</title>
+        <title>Entablature by IISPPR - Discover Publications</title>
         <SEOHead
-            title="Discover Research Papers & Publications | Entablature"
+            title="Discover Research Papers & Publications | Entablature by IISPPR"
             description="Explore verified research papers and scholarly articles on global policy and technology."
         />
         <link
@@ -396,11 +396,11 @@ papers.forEach((p) => {
             <a
                 href="/"
                 class="flex md:hidden items-center shrink-0 mr-1"
-                title="Entablature"
+                title="Entablature by IISPPR"
             >
                 <img
                     src={THE_ENTABLATURE_LOGO}
-                    alt="Entablature"
+                    alt="Entablature by IISPPR"
                     class="h-8 w-auto object-contain"
                 />
             </a>
@@ -1278,7 +1278,7 @@ papers.forEach((p) => {
                             if (tabType === activeDocType) {
                                 tab.classList.add(
                                     'bg-primary',
-                                    'text-white',
+                                    'text-primary-foreground',
                                     'shadow-[0_2px_8px_rgb(47_122_64/0.25)]',
                                 );
                                 tab.classList.remove(
@@ -1288,7 +1288,7 @@ papers.forEach((p) => {
                             } else {
                                 tab.classList.remove(
                                     'bg-primary',
-                                    'text-white',
+                                    'text-primary-foreground',
                                     'shadow-[0_2px_8px_rgb(47_122_64/0.25)]',
                                 );
                                 tab.classList.add('text-muted-foreground');
@@ -1450,7 +1450,7 @@ papers.forEach((p) => {
                         filterTabs.forEach((t) => {
                             t.classList.remove(
                                 'bg-primary',
-                                'text-white',
+                                'text-primary-foreground',
                                 'shadow-[0_2px_8px_rgb(47_122_64/0.25)]',
                                 'border-transparent',
                             );
@@ -1472,7 +1472,7 @@ papers.forEach((p) => {
                         );
                         tab.classList.add(
                             'bg-primary',
-                            'text-white',
+                            'text-primary-foreground',
                             'shadow-[0_2px_8px_rgb(47_122_64/0.25)]',
                             'border-transparent',
                         );
