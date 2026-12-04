@@ -479,7 +479,7 @@ const AuthModal = ({ display, setDisplay, initialMode }: DisplayProps) => {
         <div
             ref={overlayRef}
             className="
-                fixed inset-0 z-50 hidden items-center justify-center
+                fixed inset-0 z-999 hidden items-center justify-center
                 overflow-y-auto
                 bg-brand-dark/70
                 p-4 backdrop-blur-[5px]

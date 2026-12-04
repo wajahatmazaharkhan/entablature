@@ -336,6 +336,7 @@ let user = {
         <script>
             import { apiClient } from '../api/api-client';
             import { useAuthStore } from '../store/authStore';
+            import Swal from 'sweetalert2';
 
             async function initAccount() {
                 const store = useAuthStore.getState();
@@ -349,19 +350,51 @@ let user = {
                         if (refreshRes.data && refreshRes.data.accessToken) {
                             store.setToken(refreshRes.data.accessToken);
                         }
-                    } catch (err) {
-                        store.clear();
-                        if (window.location.pathname !== '/') {
-                            window.location.replace('/');
-                        }
-                        return;
+                    } catch {
+                        Swal.fire({
+                            title: 'Please Sign In to Access This Page!',
+                            text: 'Click on Get Published and Sign In via Google.',
+                            icon: 'warning',
+                            confirmButtonText: 'OK',
+                            confirmButtonColor: '#3085d6',
+                            showCancelButton: false,
+                            allowOutsideClick: false,
+                            allowEscapeKey: false,
+                            backdrop: true,
+                            customClass: {
+                                container: 'auth-blur-backdrop',
+                            },
+                        }).then((result) => {
+                            if (result.isConfirmed) {
+                                store.clear();
+                                window.location.replace('/');
+                            }
+                        });
                     }
                 }
 
                 const token = useAuthStore.getState().token;
                 if (!token) {
                     if (window.location.pathname !== '/') {
-                        window.location.replace('/');
+                        Swal.fire({
+                            title: 'Please Sign In to Access This Page!',
+                            text: 'Click on Get Published and Sign In via Google.',
+                            icon: 'warning',
+                            confirmButtonText: 'OK',
+                            confirmButtonColor: '#3085d6',
+                            showCancelButton: false,
+                            allowOutsideClick: false,
+                            allowEscapeKey: false,
+                            backdrop: true,
+                            customClass: {
+                                container: 'auth-blur-backdrop',
+                            },
+                        }).then((result) => {
+                            if (result.isConfirmed) {
+                                store.clear();
+                                window.location.replace('/');
+                            }
+                        });
                     }
                     return;
                 }

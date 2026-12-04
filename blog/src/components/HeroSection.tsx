@@ -99,13 +99,13 @@ const HeroSection = () => {
                 >
                     <button
                         onClick={() => openAuthModal('signup')}
-                        className="w-full sm:w-auto rounded-full bg-brand-primary px-6 sm:px-8 py-3 sm:py-4 text-sm sm:text-base text-white dark:bg-brand-primary dark:text-white"
+                        className="w-full hover:cursor-pointer sm:w-auto rounded-full bg-brand-primary px-6 sm:px-8 py-3 sm:py-4 text-sm sm:text-base text-white dark:bg-brand-primary dark:text-white"
                     >
                         Get published
                     </button>
                     <button
                         onClick={() => navigate('/discover')}
-                        className="w-full sm:w-auto rounded-full px-6 sm:px-8 py-3 sm:py-4 text-sm sm:text-base border-[1.5px] dark:bg-brand-gray dark:text-white"
+                        className="w-full hover:cursor-pointer sm:w-auto rounded-full px-6 sm:px-8 py-3 sm:py-4 text-sm sm:text-base border-[1.5px] dark:bg-brand-gray dark:text-white"
                     >
                         Browse publications
                     </button>

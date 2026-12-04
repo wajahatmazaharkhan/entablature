@@ -843,7 +843,10 @@ const filterTabs = [
                         );
                         tab.querySelector(
                             '.filter-count-badge',
-                        )?.classList.replace('text-muted-foreground', 'text-primary-foreground/80');
+                        )?.classList.replace(
+                            'text-muted-foreground',
+                            'text-primary-foreground/80',
+                        );
 
                         renderCards();
                     };
@@ -878,7 +881,7 @@ const filterTabs = [
         <script>
             import { useAuthStore } from '../store/authStore';
             import { apiClient } from '../api/api-client';
-
+            import Swal from 'sweetalert2';
             async function quickGuard() {
                 const store = useAuthStore.getState();
                 if (store.token) return;
@@ -890,11 +893,25 @@ const filterTabs = [
                         store.setToken(res.data.accessToken);
                     }
                 } catch {
-                    // If the session is invalid or missing, clear storage and send them to the homepage
-                    store.clear();
-                    if (window.location.pathname !== '/') {
-                        window.location.replace('/');
-                    }
+                    Swal.fire({
+                        title: 'Please Sign In to Access This Page!',
+                        text: 'Click on Get Published and Sign In via Google.',
+                        icon: 'warning',
+                        confirmButtonText: 'OK',
+                        confirmButtonColor: '#3085d6',
+                        showCancelButton: false,
+                        allowOutsideClick: false,
+                        allowEscapeKey: false,
+                        backdrop: true,
+                        customClass: {
+                            container: 'auth-blur-backdrop',
+                        },
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            store.clear();
+                            window.location.replace('/');
+                        }
+                    });
                 }
             }
 
