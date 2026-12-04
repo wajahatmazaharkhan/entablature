@@ -297,7 +297,7 @@ papers.forEach((p) => {
 ---
 
 <!doctype html>
-<html lang="en" class="bg-[#f9f9fb]">
+<html lang="en" class="bg-background">
     <head>
         <meta charset="UTF-8" />
         <meta
@@ -327,7 +327,7 @@ papers.forEach((p) => {
         <style>
             html,
             body {
-                background-color: #f9f9fb !important;
+                background-color: var(--background) !important;
                 -webkit-tap-highlight-color: transparent;
             }
             .no-scroll::-webkit-scrollbar {
@@ -356,14 +356,14 @@ papers.forEach((p) => {
                 bottom: calc(100% + 8px);
                 left: 50%;
                 transform: translateX(-50%);
-                background-color: #0f172a;
+                background-color: var(--brand-dark);
                 color: #ffffff;
                 font-size: 11px;
                 font-weight: 600;
                 padding: 4px 10px;
                 border-radius: 8px;
                 white-space: nowrap;
-                box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.25);
+                box-shadow: 0 10px 25px -5px rgb(16 45 25 / 0.25);
                 z-index: 100;
                 pointer-events: none;
             }
@@ -378,12 +378,12 @@ papers.forEach((p) => {
                 transform: translateX(-50%);
                 border-width: 4px;
                 border-style: solid;
-                border-color: #0f172a transparent transparent transparent;
+                border-color: var(--brand-dark) transparent transparent transparent;
             }
         </style>
     </head>
     <body
-        class="bg-[#f9f9fb] text-[#111] antialiased h-screen w-screen overflow-hidden flex flex-col m-0 p-0 font-sans select-none relative"
+        class="bg-background text-foreground antialiased h-screen w-screen overflow-hidden flex flex-col m-0 p-0 font-sans select-none relative"
         data-total-pages={paginationMeta.totalPages}
         data-current-page={paginationMeta.page}
         data-has-more={paginationMeta.hasMore ? 'true' : 'false'}
@@ -392,7 +392,7 @@ papers.forEach((p) => {
         <Sidebar />
 
         <!-- Top Header -->
-        <header class="h-[68px] sm:h-[76px] px-4 md:pl-[96px] md:pr-8 flex items-center justify-between shrink-0 z-20 bg-[#f9f9fb] gap-3">
+        <header class="h-[68px] sm:h-[76px] px-4 md:pl-[96px] md:pr-8 flex items-center justify-between shrink-0 z-20 bg-background gap-3">
             <a
                 href="/"
                 class="flex md:hidden items-center shrink-0 mr-1"
@@ -411,7 +411,7 @@ papers.forEach((p) => {
             <div class="flex-1 max-w-[560px]">
                 <div class="relative w-full">
                     <svg
-                        class="w-4 h-4 absolute left-3.5 sm:left-4 top-1/2 -translate-y-1/2 text-[#666]"
+                        class="w-4 h-4 absolute left-3.5 sm:left-4 top-1/2 -translate-y-1/2 text-muted-foreground"
                         fill="none"
                         stroke="currentColor"
                         stroke-width="2"
@@ -427,7 +427,7 @@ papers.forEach((p) => {
                         type="text"
                         id="global-search-input"
                         placeholder="Search research paper/researcher..."
-                        class="w-full pl-10 sm:pl-11 pr-4 py-2 sm:py-2.5 text-[12.5px] sm:text-[13px] bg-white text-[#111] placeholder-[#777] rounded-full border border-neutral-200/50 shadow-[0_1px_3px_rgba(0,0,0,0.02)] focus:outline-none focus:ring-1 focus:ring-blue-500 transition-all"
+                        class="w-full pl-10 sm:pl-11 pr-4 py-2 sm:py-2.5 text-[12.5px] sm:text-[13px] bg-card text-foreground placeholder:text-muted-foreground rounded-full border border-border/50 shadow-[0_1px_3px_rgb(16_45_25/0.02)] focus:outline-none focus:ring-1 focus:ring-ring transition-all"
                     />
                 </div>
             </div>
@@ -435,13 +435,13 @@ papers.forEach((p) => {
             <!-- Research / Blog Doc-Type Toggle -->
             <div
                 id="doctype-toggle"
-                class="hidden sm:flex items-center bg-white border border-neutral-200/60 rounded-full p-1 shadow-[0_1px_3px_rgba(0,0,0,0.02)] shrink-0"
+                class="hidden sm:flex items-center bg-card border border-border/60 rounded-full p-1 shadow-[0_1px_3px_rgb(16_45_25/0.02)] shrink-0"
             >
                 <button
                     type="button"
                     id="toggle-research"
                     data-doctype="RESEARCH"
-                    class="doctype-tab px-5 h-9 rounded-full text-[13px] font-semibold transition-all whitespace-nowrap cursor-pointer bg-[#1b62f2] text-white shadow-[0_2px_8px_rgba(27,98,242,0.25)]"
+                    class="doctype-tab px-5 h-9 rounded-full text-[13px] font-semibold transition-all whitespace-nowrap cursor-pointer bg-primary text-primary-foreground shadow-[0_2px_8px_rgb(47_122_64/0.25)]"
                 >
                     Research
                 </button>
@@ -449,7 +449,7 @@ papers.forEach((p) => {
                     type="button"
                     id="toggle-blog"
                     data-doctype="BLOG"
-                    class="doctype-tab px-5 h-9 rounded-full text-[13px] font-semibold transition-all whitespace-nowrap cursor-pointer text-[#555] hover:text-[#1b62f2]"
+                    class="doctype-tab px-5 h-9 rounded-full text-[13px] font-semibold transition-all whitespace-nowrap cursor-pointer text-muted-foreground hover:text-primary"
                 >
                     Blog
                 </button>
@@ -460,19 +460,19 @@ papers.forEach((p) => {
         <div class="flex md:hidden flex-col gap-2 px-4 pb-2 shrink-0">
             <div
                 id="doctype-toggle-mobile"
-                class="flex items-center bg-white border border-neutral-200/60 rounded-full p-1 shadow-sm w-full"
+                class="flex items-center bg-card border border-border/60 rounded-full p-1 shadow-sm w-full"
             >
                 <button
                     type="button"
                     data-doctype="RESEARCH"
-                    class="doctype-tab-mobile flex-1 h-9 rounded-full text-[13px] font-semibold transition-all cursor-pointer bg-[#1b62f2] text-white shadow-[0_2px_8px_rgba(27,98,242,0.25)]"
+                    class="doctype-tab-mobile flex-1 h-9 rounded-full text-[13px] font-semibold transition-all cursor-pointer bg-primary text-primary-foreground shadow-[0_2px_8px_rgb(47_122_64/0.25)]"
                 >
                     Research
                 </button>
                 <button
                     type="button"
                     data-doctype="BLOG"
-                    class="doctype-tab-mobile flex-1 h-9 rounded-full text-[13px] font-semibold transition-all cursor-pointer text-[#555]"
+                    class="doctype-tab-mobile flex-1 h-9 rounded-full text-[13px] font-semibold transition-all cursor-pointer text-muted-foreground"
                 >
                     Blog
                 </button>
@@ -482,9 +482,9 @@ papers.forEach((p) => {
                 <button
                     type="button"
                     id="open-areas-modal"
-                    class="flex-1 py-2 px-3 bg-white border border-neutral-200/60 rounded-full text-xs font-medium text-neutral-800 shadow-sm flex items-center justify-center gap-1.5 active:bg-neutral-50 cursor-pointer"
+                    class="flex-1 py-2 px-3 bg-card border border-border/60 rounded-full text-xs font-medium text-foreground shadow-sm flex items-center justify-center gap-1.5 active:bg-muted cursor-pointer"
                 >
-                    <span class="w-2 h-2 rounded-full bg-blue-600"></span>
+                    <span class="w-2 h-2 rounded-full bg-primary"></span>
                     <span id="mobile-area-btn-label">
                         Specific research area
                     </span>
@@ -493,7 +493,7 @@ papers.forEach((p) => {
                 <button
                     type="button"
                     id="open-researchers-modal"
-                    class="flex-1 py-2 px-3 bg-white border border-neutral-200/60 rounded-full text-xs font-semibold text-neutral-800 shadow-sm flex items-center justify-center gap-1.5 active:bg-neutral-50 cursor-pointer"
+                    class="flex-1 py-2 px-3 bg-card border border-border/60 rounded-full text-xs font-semibold text-foreground shadow-sm flex items-center justify-center gap-1.5 active:bg-muted cursor-pointer"
                 >
                     <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
                     <span>Top Researchers</span>
@@ -510,14 +510,14 @@ papers.forEach((p) => {
                     <div class="w-full flex items-center justify-between mb-3 px-1">
                         <h2
                             id="left-sidebar-heading"
-                            class="text-[14px] font-bold text-[#111] tracking-tight"
+                            class="text-[14px] font-bold text-foreground tracking-tight"
                         >
                             Research Areas
                         </h2>
                         <button
                             type="button"
                             id="btn-clear-area-filter"
-                            class="hidden text-[11px] font-bold text-[#1b62f2] hover:underline cursor-pointer"
+                            class="hidden text-[11px] font-bold text-primary hover:underline cursor-pointer"
                         >
                             Reset
                         </button>
@@ -525,7 +525,7 @@ papers.forEach((p) => {
 
                     <div class="w-full relative mb-3 shrink-0">
                         <svg
-                            class="w-3.5 h-3.5 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#777]"
+                            class="w-3.5 h-3.5 absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground"
                             fill="none"
                             stroke="currentColor"
                             stroke-width="2"
@@ -541,7 +541,7 @@ papers.forEach((p) => {
                             type="text"
                             id="area-search-input"
                             placeholder="Specific research area..."
-                            class="w-full pl-9 pr-3 py-2 text-[12px] bg-white placeholder-[#777] rounded-full border border-neutral-200/50 shadow-[0_1px_2px_rgba(0,0,0,0.02)] focus:outline-none focus:ring-1 focus:ring-blue-500"
+                            class="w-full pl-9 pr-3 py-2 text-[12px] bg-card placeholder:text-muted-foreground rounded-full border border-border/50 shadow-[0_1px_2px_rgb(16_45_25/0.02)] focus:outline-none focus:ring-1 focus:ring-ring"
                         />
                     </div>
 
@@ -552,14 +552,14 @@ papers.forEach((p) => {
                         {categoriesList.map((catName) => (
                             <button
                                 type="button"
-                                class="area-item w-full flex items-center justify-between px-3.5 py-2.5 bg-white hover:bg-[#e8f0fe] hover:text-[#1b62f2] rounded-2xl text-[12px] text-[#222] transition-colors border border-neutral-200/40 shadow-[0_1px_2px_rgba(0,0,0,0.02)] shrink-0 group cursor-pointer text-left"
+                                class="area-item w-full flex items-center justify-between px-3.5 py-2.5 bg-card hover:bg-accent hover:text-primary rounded-2xl text-[12px] text-foreground transition-colors border border-border/40 shadow-[0_1px_2px_rgb(16_45_25/0.02)] shrink-0 group cursor-pointer text-left"
                                 data-category={catName}
                             >
                                 <span class="truncate font-medium">
                                     {catName}
                                 </span>
                                 <span
-                                    class="category-num-badge text-[11px] text-[#888] group-hover:text-[#1b62f2] shrink-0 ml-1.5 font-normal transition-colors"
+                                    class="category-num-badge text-[11px] text-muted-foreground group-hover:text-primary shrink-0 ml-1.5 font-normal transition-colors"
                                     data-category={catName}
                                 >
                                     {categoryCounts[catName] || 0}
@@ -574,11 +574,11 @@ papers.forEach((p) => {
                     <!-- SMOOTH LOADING OVERLAY FOR INSTANT TRANSITION FEEDBACK -->
                     <div
                         id="feed-loading-overlay"
-                        class="absolute inset-0 bg-[#f9f9fb]/80 backdrop-blur-[2px] z-20 hidden items-center justify-center transition-opacity duration-200"
+                        class="absolute inset-0 bg-background/80 backdrop-blur-[2px] z-20 hidden items-center justify-center transition-opacity duration-200"
                     >
                         <div class="flex flex-col items-center gap-2">
                             <svg
-                                class="animate-spin w-8 h-8 text-[#1b62f2]"
+                                class="animate-spin w-8 h-8 text-primary"
                                 viewBox="0 0 24 24"
                                 fill="none"
                                 stroke="currentColor"
@@ -586,18 +586,18 @@ papers.forEach((p) => {
                             >
                                 <path d="M21 12a9 9 0 1 1-6.219-8.56"></path>
                             </svg>
-                            <span class="text-xs font-semibold text-neutral-600">
+                            <span class="text-xs font-semibold text-muted-foreground">
                                 Loading publications...
                             </span>
                         </div>
                     </div>
 
                     <!-- Interactive Filter Tabs -->
-                    <div class="sticky top-0 z-10 pb-2 pt-0.5 bg-[#f9f9fb]/95 backdrop-blur-sm flex items-center overflow-x-auto no-scroll justify-start sm:justify-center gap-2.5 shrink-0 px-1">
+                    <div class="sticky top-0 z-10 pb-2 pt-0.5 bg-background/95 backdrop-blur-sm flex items-center overflow-x-auto no-scroll justify-start sm:justify-center gap-2.5 shrink-0 px-1">
                         <button
                             type="button"
                             data-filter="all"
-                            class="filter-tab px-5 h-[36px] flex items-center justify-center rounded-full text-[13px] font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer bg-[#1b62f2] text-white shadow-[0_2px_8px_rgba(27,98,242,0.25)] border border-transparent"
+                            class="filter-tab px-5 h-[36px] flex items-center justify-center rounded-full text-[13px] font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer bg-primary text-primary-foreground shadow-[0_2px_8px_rgb(47_122_64/0.25)] border border-transparent"
                         >
                             All
                         </button>
@@ -605,7 +605,7 @@ papers.forEach((p) => {
                         <button
                             type="button"
                             data-filter="recent"
-                            class="filter-tab px-5 h-[36px] flex items-center justify-center rounded-full text-[13px] font-medium transition-all whitespace-nowrap shrink-0 cursor-pointer bg-white text-[#1a1a1a] hover:bg-[#e8f0fe] hover:text-[#1b62f2] border border-neutral-200/60 shadow-[0_1px_2px_rgba(0,0,0,0.02)]"
+                            class="filter-tab px-5 h-[36px] flex items-center justify-center rounded-full text-[13px] font-medium transition-all whitespace-nowrap shrink-0 cursor-pointer bg-card text-foreground hover:bg-accent hover:text-primary border border-border/60 shadow-[0_1px_2px_rgb(16_45_25/0.02)]"
                         >
                             Most recent
                         </button>
@@ -613,7 +613,7 @@ papers.forEach((p) => {
                         <button
                             type="button"
                             data-filter="views"
-                            class="filter-tab px-5 h-[36px] flex items-center justify-center rounded-full text-[13px] font-medium transition-all whitespace-nowrap shrink-0 cursor-pointer bg-white text-[#1a1a1a] hover:bg-[#e8f0fe] hover:text-[#1b62f2] border border-neutral-200/60 shadow-[0_1px_2px_rgba(0,0,0,0.02)]"
+                            class="filter-tab px-5 h-[36px] flex items-center justify-center rounded-full text-[13px] font-medium transition-all whitespace-nowrap shrink-0 cursor-pointer bg-card text-foreground hover:bg-accent hover:text-primary border border-border/60 shadow-[0_1px_2px_rgb(16_45_25/0.02)]"
                         >
                             Most viewed
                         </button>
@@ -621,7 +621,7 @@ papers.forEach((p) => {
                         <button
                             type="button"
                             data-filter="readtime"
-                            class="filter-tab px-5 h-[36px] flex items-center justify-center rounded-full text-[13px] font-medium transition-all whitespace-nowrap shrink-0 cursor-pointer bg-white text-[#1a1a1a] hover:bg-[#e8f0fe] hover:text-[#1b62f2] border border-neutral-200/60 shadow-[0_1px_2px_rgba(0,0,0,0.02)]"
+                            class="filter-tab px-5 h-[36px] flex items-center justify-center rounded-full text-[13px] font-medium transition-all whitespace-nowrap shrink-0 cursor-pointer bg-card text-foreground hover:bg-accent hover:text-primary border border-border/60 shadow-[0_1px_2px_rgb(16_45_25/0.02)]"
                         >
                             Least read time
                         </button>
@@ -630,7 +630,7 @@ papers.forEach((p) => {
                     <!-- Active Category Indicator Badge -->
                     <div
                         id="active-category-pill"
-                        class="hidden items-center justify-between px-4 py-2 bg-blue-50 border border-blue-200 rounded-2xl text-xs text-[#1b62f2] shrink-0"
+                        class="hidden items-center justify-between px-4 py-2 bg-accent border border-accent rounded-2xl text-xs text-primary shrink-0"
                     >
                         <div class="flex items-center gap-1.5 font-bold">
                             <span>Category:</span>
@@ -641,7 +641,7 @@ papers.forEach((p) => {
                         <button
                             type="button"
                             id="btn-dismiss-category-pill"
-                            class="font-bold text-neutral-500 hover:text-rose-600 px-1"
+                            class="font-bold text-muted-foreground hover:text-rose-600 px-1"
                         >
                             ✕
                         </button>
@@ -661,7 +661,7 @@ papers.forEach((p) => {
                         <button
                             type="button"
                             id="btn-dismiss-researcher-pill"
-                            class="font-bold text-neutral-500 hover:text-rose-600 px-1"
+                            class="font-bold text-muted-foreground hover:text-rose-600 px-1"
                         >
                             ✕
                         </button>
@@ -671,10 +671,10 @@ papers.forEach((p) => {
                     <div id="papers-feed" class="flex flex-col gap-4 pb-20">
                         {papers.map((item: any, idx: number) => {
                             const gradients = [
-                                'bg-gradient-to-br from-[#e0f2fe]/90 via-[#f0f9ff]/70 to-[#dcfce7]/80',
+                                'bg-gradient-to-br from-accent/90 via-accent/70 to-[#dcfce7]/80',
                                 'bg-gradient-to-br from-[#ecfdf5]/90 via-[#f0fdf4]/70 to-[#fdf4ff]/80',
                                 'bg-gradient-to-br from-[#faf5ff]/95 via-[#fdf4ff]/70 to-[#fff7ed]/80',
-                                'bg-gradient-to-br from-[#fff7ed]/95 via-[#fffbeb]/70 to-[#e0f2fe]/80',
+                                'bg-gradient-to-br from-[#fff7ed]/95 via-[#fffbeb]/70 to-accent/80',
                             ];
                             const cardBg = gradients[idx % gradients.length];
                             const authorNamesString = item.authorsList
@@ -687,7 +687,7 @@ papers.forEach((p) => {
                                 <a
                                     href={`/papers/${item.slug || item.id}`}
                                     data-astro-prefetch="viewport"
-                                    class={`paper-card ${cardBg} rounded-[28px] border border-neutral-200/70 shadow-[0_4px_20px_rgba(0,0,0,0.06)] flex flex-col sm:flex-row overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(0,0,0,0.1)] cursor-pointer group`}
+                                    class={`paper-card ${cardBg} rounded-[28px] border border-border/70 shadow-[0_4px_20px_rgb(16_45_25/0.06)] flex flex-col sm:flex-row overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgb(16_45_25/0.1)] cursor-pointer group`}
                                     data-original-index={idx}
                                     data-timestamp={item.rawTimestamp || 0}
                                     data-views={item.views || 0}
@@ -710,7 +710,7 @@ papers.forEach((p) => {
                                     data-author={authorNamesString}
                                 >
                                     <!-- Thumbnail Banner: Full width on mobile, side banner on desktop -->
-                                    <div class="w-full sm:w-[220px] lg:w-[240px] h-[160px] sm:h-auto shrink-0 bg-neutral-900 relative overflow-hidden isolate rounded-t-[27px] sm:rounded-tr-none sm:rounded-bl-[27px]">
+                                    <div class="w-full sm:w-[220px] lg:w-[240px] h-[160px] sm:h-auto shrink-0 bg-brand-dark relative overflow-hidden isolate rounded-t-[27px] sm:rounded-tr-none sm:rounded-bl-[27px]">
                                         <img
                                             src={item.thumbnail || GLOBE_THUMB}
                                             alt=""
@@ -723,19 +723,19 @@ papers.forEach((p) => {
                                     <!-- Right Content Area -->
                                     <div class="flex-1 p-4 sm:p-7 flex flex-col justify-between min-w-0">
                                         <div class="flex flex-col gap-1.5">
-                                            <span class="inline-block px-3.5 sm:px-4 py-1 bg-[#dbeafe] text-[#1d4ed8] rounded-full text-[10px] sm:text-[11px] font-bold tracking-wider uppercase self-start shadow-sm">
+                                            <span class="inline-block px-3.5 sm:px-4 py-1 bg-accent text-primary rounded-full text-[10px] sm:text-[11px] font-bold tracking-wider uppercase self-start shadow-sm">
                                                 {item.category}
                                             </span>
-                                            <h3 class="text-[16px] sm:text-[19px] font-extrabold text-[#0f172a] group-hover:text-[#1b62f2] leading-[1.3] sm:leading-[1.35] tracking-tight mt-1 line-clamp-2 transition-colors">
+                                            <h3 class="text-[16px] sm:text-[19px] font-extrabold text-foreground group-hover:text-primary leading-[1.3] sm:leading-[1.35] tracking-tight mt-1 line-clamp-2 transition-colors">
                                                 {item.title}
                                             </h3>
                                         </div>
 
-                                        <p class="text-[13px] sm:text-[14px] text-[#475569] leading-[1.45] line-clamp-2 my-2 font-normal">
+                                        <p class="text-[13px] sm:text-[14px] text-muted-foreground leading-[1.45] line-clamp-2 my-2 font-normal">
                                             {item.summary}
                                         </p>
 
-                                        <div class="flex items-center gap-2 sm:gap-3 text-[11px] sm:text-[12px] text-[#64748b] flex-wrap font-medium pt-2 border-t border-neutral-200/60">
+                                        <div class="flex items-center gap-2 sm:gap-3 text-[11px] sm:text-[12px] text-muted-foreground flex-wrap font-medium pt-2 border-t border-border/60">
                                             <!-- Unified Authors Rendering: Stacked Logo Badges for 3+ authors with arrow pointing type tooltip -->
                                             <div class="flex items-center gap-2 max-w-full overflow-visible py-2">
                                                 {item.authorsList &&
@@ -756,7 +756,7 @@ papers.forEach((p) => {
                                                                             class="w-7 h-7 sm:w-8 sm:h-8 rounded-full object-cover shadow-sm border-2 border-white hover:scale-110 hover:z-20 transition-transform"
                                                                         />
                                                                     ) : (
-                                                                        <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs font-extrabold shadow-sm border-2 border-white hover:scale-110 hover:z-20 transition-transform">
+                                                                        <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-xs font-extrabold shadow-sm border-2 border-white hover:scale-110 hover:z-20 transition-transform">
                                                                             {auth.name.charAt(
                                                                                 0,
                                                                             )}
@@ -786,13 +786,13 @@ papers.forEach((p) => {
                                                                         class="w-5 h-5 sm:w-6 sm:h-6 rounded-full object-cover shadow-sm border border-white"
                                                                     />
                                                                 ) : (
-                                                                    <div class="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center text-[10px] sm:text-[11px] font-extrabold shadow-sm border border-white">
+                                                                    <div class="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-accent text-accent-foreground flex items-center justify-center text-[10px] sm:text-[11px] font-extrabold shadow-sm border border-white">
                                                                         {auth.name.charAt(
                                                                             0,
                                                                         )}
                                                                     </div>
                                                                 )}
-                                                                <span class="text-[#0f172a] font-bold truncate max-w-[90px] sm:max-w-none">
+                                                                <span class="text-foreground font-bold truncate max-w-[90px] sm:max-w-none">
                                                                     {auth.name}
                                                                 </span>
                                                             </div>
@@ -810,7 +810,7 @@ papers.forEach((p) => {
                                             <span>•</span>
                                             <span class="flex items-center gap-1">
                                                 <svg
-                                                    class="w-3.5 h-3.5 text-neutral-500"
+                                                    class="w-3.5 h-3.5 text-muted-foreground"
                                                     fill="none"
                                                     stroke="currentColor"
                                                     stroke-width="1.8"
@@ -827,7 +827,7 @@ papers.forEach((p) => {
                                             <span>•</span>
                                             <span class="flex items-center gap-1">
                                                 <svg
-                                                    class="w-3.5 h-3.5 text-neutral-500"
+                                                    class="w-3.5 h-3.5 text-muted-foreground"
                                                     fill="none"
                                                     stroke="currentColor"
                                                     stroke-width="1.8"
@@ -855,16 +855,16 @@ papers.forEach((p) => {
                         <!-- Empty Search / Filter State -->
                         <div
                             id="no-papers-msg"
-                            class="hidden flex-col items-center justify-center p-12 text-center bg-white rounded-3xl border border-neutral-200/50"
+                            class="hidden flex-col items-center justify-center p-12 text-center bg-card rounded-3xl border border-border/50"
                         >
                             <span class="text-3xl mb-2">🔍</span>
                             <h4
                                 id="empty-state-title"
-                                class="font-bold text-neutral-900 text-sm"
+                                class="font-bold text-foreground text-sm"
                             >
                                 No items found
                             </h4>
-                            <p class="text-neutral-500 text-xs mt-1">
+                            <p class="text-muted-foreground text-xs mt-1">
                                 Try selecting another category or clearing your
                                 search keywords.
                             </p>
@@ -876,7 +876,7 @@ papers.forEach((p) => {
                         <button
                             type="button"
                             id="btn-load-more"
-                            class={`px-6 py-2.5 rounded-full bg-white border border-neutral-200/80 text-xs font-bold text-neutral-800 hover:bg-[#e8f0fe] hover:text-[#1b62f2] hover:border-[#1b62f2] shadow-sm transition active:scale-95 cursor-pointer flex items-center gap-2 ${paginationMeta.hasMore ? 'flex' : 'hidden'}`}
+                            class={`px-6 py-2.5 rounded-full bg-card border border-border/80 text-xs font-bold text-foreground hover:bg-accent hover:text-primary hover:border-primary shadow-sm transition active:scale-95 cursor-pointer flex items-center gap-2 ${paginationMeta.hasMore ? 'flex' : 'hidden'}`}
                         >
                             <span id="load-more-text">Load More</span>
                             <svg
@@ -892,7 +892,7 @@ papers.forEach((p) => {
                         </button>
                         <p
                             id="all-loaded-msg"
-                            class={`text-xs text-neutral-400 font-medium mt-2 ${paginationMeta.hasMore ? 'hidden' : 'block'}`}
+                            class={`text-xs text-muted-foreground font-medium mt-2 ${paginationMeta.hasMore ? 'hidden' : 'block'}`}
                         >
                             Showing all available publications.
                         </p>
@@ -903,24 +903,24 @@ papers.forEach((p) => {
                 <aside class="hidden lg:flex w-[250px] xl:w-[270px] shrink-0 h-full flex-col items-center">
                     <h2
                         id="right-sidebar-heading"
-                        class="text-[14px] font-bold text-[#111] mb-3 text-center tracking-tight shrink-0"
+                        class="text-[14px] font-bold text-foreground mb-3 text-center tracking-tight shrink-0"
                     >
                         Top 100 Researchers
                     </h2>
 
-                    <div class="w-full bg-white rounded-[28px] p-4 border border-neutral-200/40 shadow-[0_1px_3px_rgba(0,0,0,0.02)] flex-1 overflow-hidden flex flex-col">
+                    <div class="w-full bg-card rounded-[28px] p-4 border border-border/40 shadow-[0_1px_3px_rgb(16_45_25/0.02)] flex-1 overflow-hidden flex flex-col">
                         <div
                             id="researchers-list"
                             class="flex-1 overflow-y-auto no-scroll flex flex-col gap-2 pr-0.5"
                         >
                             {researchers.map((res: any) => (
                                 <div
-                                    class="researcher-item flex items-center justify-between hover:bg-[#e8f0fe] p-2 rounded-2xl transition-colors cursor-pointer shrink-0 group"
+                                    class="researcher-item flex items-center justify-between hover:bg-accent p-2 rounded-2xl transition-colors cursor-pointer shrink-0 group"
                                     data-author-id={res.authorId || ''}
                                     data-author-name={res.name}
                                 >
                                     <div class="flex items-center gap-2.5 min-w-0">
-                                        <div class="w-9 h-9 rounded-full bg-neutral-200 overflow-hidden flex items-center justify-center text-xs text-neutral-600 font-bold">
+                                        <div class="w-9 h-9 rounded-full bg-border overflow-hidden flex items-center justify-center text-xs text-muted-foreground font-bold">
                                             {res.avatarUrl ? (
                                                 <img
                                                     onerror="this.onerror=null; this.src='https://media.istockphoto.com/id/1300845620/vector/user-icon-flat-isolated-on-white-background-user-symbol-vector-illustration.jpg?s=612x612&w=0&k=20&c=yBeyba0hUkh14_jgv1OKqIH0CCSWU_4ckRkAoy2p73o=';"
@@ -935,10 +935,10 @@ papers.forEach((p) => {
                                             )}
                                         </div>
                                         <div class="flex flex-col min-w-0">
-                                            <span class="text-[12.5px] font-semibold text-[#111] group-hover:text-[#1b62f2] truncate leading-tight transition-colors">
+                                            <span class="text-[12.5px] font-semibold text-foreground group-hover:text-primary truncate leading-tight transition-colors">
                                                 {res.name}
                                             </span>
-                                            <div class="flex items-center gap-1 text-[11px] text-[#64748b] mt-0.5">
+                                            <div class="flex items-center gap-1 text-[11px] text-muted-foreground mt-0.5">
                                                 <svg
                                                     class="w-3.5 h-3.5 shrink-0"
                                                     fill="none"
@@ -964,7 +964,7 @@ papers.forEach((p) => {
                                         </div>
                                     </div>
                                     <svg
-                                        class="w-3.5 h-3.5 text-neutral-400 group-hover:text-[#1b62f2] shrink-0 ml-1 transition-colors"
+                                        class="w-3.5 h-3.5 text-muted-foreground group-hover:text-primary shrink-0 ml-1 transition-colors"
                                         fill="none"
                                         stroke="currentColor"
                                         stroke-width="2"
@@ -989,17 +989,17 @@ papers.forEach((p) => {
         <!-- MOBILE MODAL SHEET: RESEARCH AREAS -->
         <div
             id="modal-areas"
-            class="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm hidden flex-col justify-end transition-opacity duration-200"
+            class="fixed inset-0 z-50 bg-brand-dark/40 backdrop-blur-sm hidden flex-col justify-end transition-opacity duration-200"
         >
-            <div class="bg-[#f9f9fb] w-full max-h-[80vh] rounded-t-[28px] p-5 flex flex-col shadow-2xl animate-in slide-in-from-bottom duration-200">
-                <div class="w-12 h-1.5 bg-neutral-300 rounded-full mx-auto mb-4 shrink-0"></div>
+            <div class="bg-background w-full max-h-[80vh] rounded-t-[28px] p-5 flex flex-col shadow-2xl animate-in slide-in-from-bottom duration-200">
+                <div class="w-12 h-1.5 bg-border rounded-full mx-auto mb-4 shrink-0"></div>
                 <div class="flex items-center justify-between mb-3">
-                    <h3 class="text-base font-bold text-neutral-900">
+                    <h3 class="text-base font-bold text-foreground">
                         Explore Research Areas
                     </h3>
                     <button
                         type="button"
-                        class="close-modal text-xs font-semibold text-neutral-500 p-1 cursor-pointer"
+                        class="close-modal text-xs font-semibold text-muted-foreground p-1 cursor-pointer"
                     >
                         Close
                     </button>
@@ -1008,11 +1008,11 @@ papers.forEach((p) => {
                     {categoriesList.map((catName) => (
                         <button
                             type="button"
-                            class="mobile-area-item flex items-center justify-between px-4 py-3 bg-white hover:bg-[#e8f0fe] hover:text-[#1b62f2] rounded-2xl text-xs font-medium text-neutral-900 border border-neutral-200/50 shadow-sm active:bg-neutral-50 transition-colors text-left cursor-pointer"
+                            class="mobile-area-item flex items-center justify-between px-4 py-3 bg-card hover:bg-accent hover:text-primary rounded-2xl text-xs font-medium text-foreground border border-border/50 shadow-sm active:bg-muted transition-colors text-left cursor-pointer"
                             data-category={catName}
                         >
                             <span>{catName}</span>
-                            <span class="text-neutral-400 font-normal">
+                            <span class="text-muted-foreground font-normal">
                                 {categoryCounts[catName] || 0}
                             </span>
                         </button>
@@ -1024,17 +1024,17 @@ papers.forEach((p) => {
         <!-- MOBILE MODAL SHEET: TOP 100 RESEARCHERS -->
         <div
             id="modal-researchers"
-            class="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm hidden flex-col justify-end transition-opacity duration-200"
+            class="fixed inset-0 z-50 bg-brand-dark/40 backdrop-blur-sm hidden flex-col justify-end transition-opacity duration-200"
         >
-            <div class="bg-[#f9f9fb] w-full max-h-[80vh] rounded-t-[28px] p-5 flex flex-col shadow-2xl animate-in slide-in-from-bottom duration-200">
-                <div class="w-12 h-1.5 bg-neutral-300 rounded-full mx-auto mb-4 shrink-0"></div>
+            <div class="bg-background w-full max-h-[80vh] rounded-t-[28px] p-5 flex flex-col shadow-2xl animate-in slide-in-from-bottom duration-200">
+                <div class="w-12 h-1.5 bg-border rounded-full mx-auto mb-4 shrink-0"></div>
                 <div class="flex items-center justify-between mb-3">
-                    <h3 class="text-base font-bold text-neutral-900">
+                    <h3 class="text-base font-bold text-foreground">
                         Top 100 Researchers
                     </h3>
                     <button
                         type="button"
-                        class="close-modal text-xs font-semibold text-neutral-500 p-1 cursor-pointer"
+                        class="close-modal text-xs font-semibold text-muted-foreground p-1 cursor-pointer"
                     >
                         Close
                     </button>
@@ -1042,12 +1042,12 @@ papers.forEach((p) => {
                 <div class="overflow-y-auto no-scroll flex flex-col gap-2.5 py-2">
                     {researchers.map((res: any) => (
                         <div
-                            class="mobile-researcher-item flex items-center justify-between bg-white hover:bg-[#e8f0fe] p-3 rounded-2xl border border-neutral-200/50 shadow-sm active:bg-neutral-50 transition-colors cursor-pointer group"
+                            class="mobile-researcher-item flex items-center justify-between bg-card hover:bg-accent p-3 rounded-2xl border border-border/50 shadow-sm active:bg-muted transition-colors cursor-pointer group"
                             data-author-id={res.authorId || ''}
                             data-author-name={res.name}
                         >
                             <div class="flex items-center gap-3">
-                                <div class="w-10 h-10 rounded-full bg-neutral-200 overflow-hidden flex items-center justify-center text-xs text-neutral-600 shrink-0 font-bold">
+                                <div class="w-10 h-10 rounded-full bg-border overflow-hidden flex items-center justify-center text-xs text-muted-foreground shrink-0 font-bold">
                                     {res.avatarUrl ? (
                                         <img
                                             src={res.avatarUrl}
@@ -1061,16 +1061,16 @@ papers.forEach((p) => {
                                     )}
                                 </div>
                                 <div>
-                                    <h4 class="text-xs font-semibold text-neutral-900 group-hover:text-[#1b62f2] transition-colors">
+                                    <h4 class="text-xs font-semibold text-foreground group-hover:text-primary transition-colors">
                                         {res.name}
                                     </h4>
-                                    <p class="text-[11px] text-neutral-400 mt-0.5">
+                                    <p class="text-[11px] text-muted-foreground mt-0.5">
                                         {res.viewsLabel}
                                     </p>
                                 </div>
                             </div>
                             <svg
-                                class="w-4 h-4 text-neutral-400 group-hover:text-[#1b62f2] transition-colors"
+                                class="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors"
                                 fill="none"
                                 stroke="currentColor"
                                 stroke-width="2"
@@ -1277,23 +1277,23 @@ papers.forEach((p) => {
 
                             if (tabType === activeDocType) {
                                 tab.classList.add(
-                                    'bg-[#1b62f2]',
+                                    'bg-primary',
                                     'text-white',
-                                    'shadow-[0_2px_8px_rgba(27,98,242,0.25)]',
+                                    'shadow-[0_2px_8px_rgb(47_122_64/0.25)]',
                                 );
                                 tab.classList.remove(
-                                    'text-[#555]',
-                                    'hover:text-[#1b62f2]',
+                                    'text-muted-foreground',
+                                    'hover:text-primary',
                                 );
                             } else {
                                 tab.classList.remove(
-                                    'bg-[#1b62f2]',
+                                    'bg-primary',
                                     'text-white',
-                                    'shadow-[0_2px_8px_rgba(27,98,242,0.25)]',
+                                    'shadow-[0_2px_8px_rgb(47_122_64/0.25)]',
                                 );
-                                tab.classList.add('text-[#555]');
+                                tab.classList.add('text-muted-foreground');
                                 if (!isMobile)
-                                    tab.classList.add('hover:text-[#1b62f2]');
+                                    tab.classList.add('hover:text-primary');
                             }
                         });
 
@@ -1322,15 +1322,15 @@ papers.forEach((p) => {
                                 activeCategory.toLowerCase()
                         ) {
                             btn.classList.add(
-                                'bg-[#e8f0fe]',
-                                'text-[#1b62f2]',
-                                'border-[#1b62f2]',
+                                'bg-accent',
+                                'text-primary',
+                                'border-primary',
                             );
                         } else {
                             btn.classList.remove(
-                                'bg-[#e8f0fe]',
-                                'text-[#1b62f2]',
-                                'border-[#1b62f2]',
+                                'bg-accent',
+                                'text-primary',
+                                'border-primary',
                             );
                         }
                     });
@@ -1400,9 +1400,9 @@ papers.forEach((p) => {
                                     itemAuthorName === itemAuthorName);
 
                             if (matches) {
-                                item.classList.add('bg-[#e8f0fe]');
+                                item.classList.add('bg-accent');
                             } else {
-                                item.classList.remove('bg-[#e8f0fe]');
+                                item.classList.remove('bg-accent');
                             }
                         });
 
@@ -1449,31 +1449,31 @@ papers.forEach((p) => {
 
                         filterTabs.forEach((t) => {
                             t.classList.remove(
-                                'bg-[#1b62f2]',
+                                'bg-primary',
                                 'text-white',
-                                'shadow-[0_2px_8px_rgba(27,98,242,0.25)]',
+                                'shadow-[0_2px_8px_rgb(47_122_64/0.25)]',
                                 'border-transparent',
                             );
                             t.classList.add(
-                                'bg-white',
-                                'text-[#1a1a1a]',
-                                'hover:bg-[#e8f0fe]',
-                                'hover:text-[#1b62f2]',
-                                'border-neutral-200/60',
+                                'bg-card',
+                                'text-foreground',
+                                'hover:bg-accent',
+                                'hover:text-primary',
+                                'border-border/60',
                             );
                         });
 
                         tab.classList.remove(
-                            'bg-white',
-                            'text-[#1a1a1a]',
-                            'hover:bg-[#e8f0fe]',
-                            'hover:text-[#1b62f2]',
-                            'border-neutral-200/60',
+                            'bg-card',
+                            'text-foreground',
+                            'hover:bg-accent',
+                            'hover:text-primary',
+                            'border-border/60',
                         );
                         tab.classList.add(
-                            'bg-[#1b62f2]',
+                            'bg-primary',
                             'text-white',
-                            'shadow-[0_2px_8px_rgba(27,98,242,0.25)]',
+                            'shadow-[0_2px_8px_rgb(47_122_64/0.25)]',
                             'border-transparent',
                         );
 
@@ -1638,10 +1638,10 @@ papers.forEach((p) => {
                                         .join(',');
 
                                     const gradients = [
-                                        'bg-gradient-to-br from-[#e0f2fe]/90 via-[#f0f9ff]/70 to-[#dcfce7]/80',
+                                        'bg-gradient-to-br from-accent/90 via-accent/70 to-[#dcfce7]/80',
                                         'bg-gradient-to-br from-[#ecfdf5]/90 via-[#f0fdf4]/70 to-[#fdf4ff]/80',
                                         'bg-gradient-to-br from-[#faf5ff]/95 via-[#fdf4ff]/70 to-[#fff7ed]/80',
-                                        'bg-gradient-to-br from-[#fff7ed]/95 via-[#fffbeb]/70 to-[#e0f2fe]/80',
+                                        'bg-gradient-to-br from-[#fff7ed]/95 via-[#fffbeb]/70 to-accent/80',
                                     ];
                                     const cardBg =
                                         gradients[
@@ -1655,7 +1655,7 @@ papers.forEach((p) => {
                                         'data-astro-prefetch',
                                         'viewport',
                                     );
-                                    card.className = `paper-card ${cardBg} rounded-[28px] border border-neutral-200/70 shadow-[0_4px_20px_rgba(0,0,0,0.06)] flex flex-col sm:flex-row overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(0,0,0,0.1)] cursor-pointer group`;
+                                    card.className = `paper-card ${cardBg} rounded-[28px] border border-border/70 shadow-[0_4px_20px_rgb(16_45_25/0.06)] flex flex-col sm:flex-row overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgb(16_45_25/0.1)] cursor-pointer group`;
 
                                     card.dataset.originalIndex = String(
                                         baseIndex + index,
@@ -1692,7 +1692,7 @@ papers.forEach((p) => {
                             .map(
                                 (auth: any) => `
                           <div class="author-avatar-group shrink-0 cursor-pointer">
-                            ${auth.avatar ? `<img src="${auth.avatar}" alt="${auth.name}" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full object-cover shadow-sm border-2 border-white hover:scale-110 transition-transform" />` : `<div class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs font-extrabold shadow-sm border-2 border-white hover:scale-110 transition-transform">${auth.name.charAt(0)}</div>`}
+                            ${auth.avatar ? `<img src="${auth.avatar}" alt="${auth.name}" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full object-cover shadow-sm border-2 border-white hover:scale-110 transition-transform" />` : `<div class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-xs font-extrabold shadow-sm border-2 border-white hover:scale-110 transition-transform">${auth.name.charAt(0)}</div>`}
                             <span class="author-tooltip-box">${auth.name}</span>
                           </div>
                         `,
@@ -1703,30 +1703,30 @@ papers.forEach((p) => {
                                                   .map(
                                                       (auth: any) => `
                         <div class="flex items-center gap-1.5 shrink-0">
-                          ${auth.avatar ? `<img src="${auth.avatar}" alt="" class="w-5 h-5 sm:w-6 sm:h-6 rounded-full object-cover shadow-sm border border-white" />` : `<div class="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center text-[10px] sm:text-[11px] font-extrabold shadow-sm border border-white">${auth.name.charAt(0)}</div>`}
-                          <span class="text-[#0f172a] font-bold truncate max-w-[90px] sm:max-w-none">${auth.name}</span>
+                          ${auth.avatar ? `<img src="${auth.avatar}" alt="" class="w-5 h-5 sm:w-6 sm:h-6 rounded-full object-cover shadow-sm border border-white" />` : `<div class="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-accent text-accent-foreground flex items-center justify-center text-[10px] sm:text-[11px] font-extrabold shadow-sm border border-white">${auth.name.charAt(0)}</div>`}
+                          <span class="text-foreground font-bold truncate max-w-[90px] sm:max-w-none">${auth.name}</span>
                         </div>
                       `,
                                                   )
                                                   .join('');
 
                                     card.innerHTML = `
-                   <div class="w-full sm:w-[220px] lg:w-[240px] h-[160px] sm:h-auto shrink-0 bg-neutral-900 relative overflow-hidden isolate rounded-t-[27px] sm:rounded-tr-none sm:rounded-bl-[27px]">
+                   <div class="w-full sm:w-[220px] lg:w-[240px] h-[160px] sm:h-auto shrink-0 bg-brand-dark relative overflow-hidden isolate rounded-t-[27px] sm:rounded-tr-none sm:rounded-bl-[27px]">
                    <img src="${thumb}" alt="" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
                     </div>
                     <div class="flex-1 p-4 sm:p-7 flex flex-col justify-between min-w-0">
                       <div class="flex flex-col gap-1.5">
-                        <span class="inline-block px-3.5 sm:px-4 py-1 bg-[#dbeafe] text-[#1d4ed8] rounded-full text-[10px] sm:text-[11px] font-bold tracking-wider uppercase self-start shadow-sm">
+                        <span class="inline-block px-3.5 sm:px-4 py-1 bg-accent text-primary rounded-full text-[10px] sm:text-[11px] font-bold tracking-wider uppercase self-start shadow-sm">
                           ${b.category || 'General'}
                         </span>
-                        <h3 class="text-[16px] sm:text-[19px] font-extrabold text-[#0f172a] group-hover:text-[#1b62f2] leading-[1.35] tracking-tight mt-1 line-clamp-2 transition-colors">
+                        <h3 class="text-[16px] sm:text-[19px] font-extrabold text-foreground group-hover:text-primary leading-[1.35] tracking-tight mt-1 line-clamp-2 transition-colors">
                           ${b.title}
                         </h3>
                       </div>
-                      <p class="text-[13px] sm:text-[14px] text-[#475569] leading-[1.5] line-clamp-2 my-2.5 font-normal">
+                      <p class="text-[13px] sm:text-[14px] text-muted-foreground leading-[1.5] line-clamp-2 my-2.5 font-normal">
                         ${finalExcerpt}
                       </p>
-                      <div class="flex items-center gap-2 sm:gap-3 text-[11px] sm:text-[12px] text-[#64748b] flex-wrap font-medium pt-2 border-t border-neutral-200/60">
+                      <div class="flex items-center gap-2 sm:gap-3 text-[11px] sm:text-[12px] text-muted-foreground flex-wrap font-medium pt-2 border-t border-border/60">
                         <div class="flex items-center gap-2.5 max-w-full overflow-x-auto no-scroll py-0.5">
                           ${authorsHtml}
                         </div>
@@ -1734,12 +1734,12 @@ papers.forEach((p) => {
                         <span>${pubDate}</span>
                         <span>•</span>
                         <span class="flex items-center gap-1">
-                          <svg class="w-3.5 h-3.5 text-neutral-500" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                          <svg class="w-3.5 h-3.5 text-muted-foreground" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                           ${readMinutes} min read
                         </span>
                         <span>•</span>
                         <span class="flex items-center gap-1">
-                          <svg class="w-3.5 h-3.5 text-neutral-500" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                          <svg class="w-3.5 h-3.5 text-muted-foreground" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
                           ${vLabel}
                         </span>
                       </div>

@@ -44,7 +44,7 @@ const items = navItems.map((item) => ({
 ---
 
 <!-- Desktop: hover / keyboard-focus rail -->
-<aside class="hidden md:flex group fixed inset-y-0 left-0 z-50 w-[80px] hover:w-[220px] focus-within:w-[220px] flex-col items-start px-3.5 py-6 overflow-hidden bg-[#f9f9fb] border-r border-neutral-200/60 hover:shadow-[10px_0_30px_rgba(0,0,0,0.06)] transition-all duration-300 ease-in-out">
+<aside class="hidden md:flex group fixed inset-y-0 left-0 z-50 w-[80px] hover:w-[220px] focus-within:w-[220px] flex-col items-start px-3.5 py-6 overflow-hidden bg-background border-r border-border/60 hover:shadow-[10px_0_30px_rgb(16_45_25/0.06)] transition-all duration-300 ease-in-out">
     <a
         href="/"
         class="flex items-center gap-2 h-[56px] px-1 mb-6 w-full shrink-0 overflow-hidden"
@@ -52,10 +52,10 @@ const items = navItems.map((item) => ({
     >
         <img src={logoSrc} alt="" class="w-11 h-12 object-contain shrink-0" />
         <span class="flex flex-col items-end gap-0.5 shrink-0 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 group-focus-within:opacity-100 group-focus-within:translate-x-0 transition-all duration-300">
-            <span class="signature-logo text-[22px] leading-none whitespace-nowrap text-[#0d0d0c]">
+            <span class="signature-logo text-[22px] leading-none whitespace-nowrap text-foreground">
                 Entablature
             </span>
-            <span class="font-sans font-medium text-[10px] leading-none whitespace-nowrap text-neutral-500">
+            <span class="font-sans font-medium text-[10px] leading-none whitespace-nowrap text-muted-foreground">
                 by{' '}
                 <span class="uppercase tracking-[0.08em] -mr-[0.08em]">
                     IISPPR
@@ -72,8 +72,8 @@ const items = navItems.map((item) => ({
                 aria-current={item.active ? 'page' : undefined}
                 title={item.label}
                 class:list={[
-                    'flex items-center h-11 w-11 group-hover:w-full group-focus-within:w-full shrink-0 overflow-hidden rounded-full text-[#0d0d0c] transition-all duration-300',
-                    item.active ? 'bg-[#e8f0fe]' : 'hover:bg-[#e8f0fe]',
+                    'flex items-center h-11 w-11 group-hover:w-full group-focus-within:w-full shrink-0 overflow-hidden rounded-full text-foreground transition-all duration-300',
+                    item.active ? 'bg-accent' : 'hover:bg-accent',
                 ]}
             >
                 <span class="w-11 h-11 shrink-0 flex items-center justify-center">
@@ -102,7 +102,7 @@ const items = navItems.map((item) => ({
 
 <!-- Mobile: bottom dock -->
 <nav
-    class="md:hidden fixed inset-x-0 bottom-0 z-40 flex items-center justify-around h-[calc(56px+env(safe-area-inset-bottom))] px-4 pb-[env(safe-area-inset-bottom)] bg-[#f9f9fb]/95 backdrop-blur-lg border-t border-neutral-200/60 shadow-[0_-2px_10px_rgba(0,0,0,0.03)]"
+    class="md:hidden fixed inset-x-0 bottom-0 z-40 flex items-center justify-around h-[calc(56px+env(safe-area-inset-bottom))] px-4 pb-[env(safe-area-inset-bottom)] bg-background/95 backdrop-blur-lg border-t border-border/60 shadow-[0_-2px_10px_rgb(16_45_25/0.03)]"
     aria-label="Primary"
 >
     {items.map((item) => (
@@ -112,13 +112,13 @@ const items = navItems.map((item) => ({
             aria-current={item.active ? 'page' : undefined}
             class:list={[
                 'flex flex-1 flex-col items-center justify-center gap-0.5 py-1',
-                item.active ? 'text-[#1b62f2]' : 'text-neutral-500',
+                item.active ? 'text-primary' : 'text-muted-foreground',
             ]}
         >
             <span
                 class:list={[
                     'w-8 h-6 flex items-center justify-center rounded-full',
-                    item.active && 'bg-[#e8f0fe]',
+                    item.active && 'bg-accent',
                 ]}
             >
                 <svg

@@ -59,7 +59,7 @@ const GOVERNING_JURISDICTION = '[INSERT GOVERNING JURISDICTION]'; // TODO: set b
         />
     </head>
 
-    <body class="bg-[#fcfcfd] text-[#111] antialiased min-h-screen">
+    <body class="bg-background text-foreground antialiased min-h-screen">
         <AuthGate client:load />
 
         <SmoothScrollInit client:load />
@@ -76,20 +76,20 @@ const GOVERNING_JURISDICTION = '[INSERT GOVERNING JURISDICTION]'; // TODO: set b
             <article class="w-full max-w-3xl mx-auto pt-16 sm:pt-24">
                 <header class="text-center mb-14">
                     <h1
-                        class="text-4xl sm:text-5xl font-bold tracking-tight text-neutral-900"
+                        class="text-4xl sm:text-5xl font-bold tracking-tight text-foreground"
                     >
                         Terms of <span class="font-literata italic font-normal"
                             >service</span
                         >
                     </h1>
 
-                    <p class="mt-4 text-sm text-neutral-400">
+                    <p class="mt-4 text-sm text-muted-foreground">
                         Last updated: September 15, 2026
                     </p>
                 </header>
 
                 <div
-                    class="prose-legal flex flex-col gap-10 text-[15px] leading-relaxed text-neutral-600"
+                    class="prose-legal flex flex-col gap-10 text-[15px] leading-relaxed text-muted-foreground"
                 >
                     <p>Welcome to Entablature.</p>
 
@@ -107,7 +107,7 @@ const GOVERNING_JURISDICTION = '[INSERT GOVERNING JURISDICTION]'; // TODO: set b
                     </p>
 
                     <section>
-                        <h2 class="text-lg font-semibold text-neutral-900 mb-3">
+                        <h2 class="text-lg font-semibold text-foreground mb-3">
                             1. Description of Entablature
                         </h2>
 
@@ -156,7 +156,7 @@ const GOVERNING_JURISDICTION = '[INSERT GOVERNING JURISDICTION]'; // TODO: set b
                     </section>
 
                     <section>
-                        <h2 class="text-lg font-semibold text-neutral-900 mb-3">
+                        <h2 class="text-lg font-semibold text-foreground mb-3">
                             2. Account and Authentication
                         </h2>
 
@@ -203,7 +203,7 @@ const GOVERNING_JURISDICTION = '[INSERT GOVERNING JURISDICTION]'; // TODO: set b
                     </section>
 
                     <section>
-                        <h2 class="text-lg font-semibold text-neutral-900 mb-3">
+                        <h2 class="text-lg font-semibold text-foreground mb-3">
                             3. Research and Blog Submissions
                         </h2>
 
@@ -256,7 +256,7 @@ const GOVERNING_JURISDICTION = '[INSERT GOVERNING JURISDICTION]'; // TODO: set b
                     </section>
 
                     <section>
-                        <h2 class="text-lg font-semibold text-neutral-900 mb-3">
+                        <h2 class="text-lg font-semibold text-foreground mb-3">
                             4. User Content and Ownership
                         </h2>
 
@@ -312,7 +312,7 @@ const GOVERNING_JURISDICTION = '[INSERT GOVERNING JURISDICTION]'; // TODO: set b
                     </section>
 
                     <section>
-                        <h2 class="text-lg font-semibold text-neutral-900 mb-3">
+                        <h2 class="text-lg font-semibold text-foreground mb-3">
                             5. Your Responsibilities
                         </h2>
 
@@ -366,7 +366,7 @@ const GOVERNING_JURISDICTION = '[INSERT GOVERNING JURISDICTION]'; // TODO: set b
                     </section>
 
                     <section>
-                        <h2 class="text-lg font-semibold text-neutral-900 mb-3">
+                        <h2 class="text-lg font-semibold text-foreground mb-3">
                             6. Editorial Review and Publication
                         </h2>
 
@@ -403,7 +403,7 @@ const GOVERNING_JURISDICTION = '[INSERT GOVERNING JURISDICTION]'; // TODO: set b
                     </section>
 
                     <section>
-                        <h2 class="text-lg font-semibold text-neutral-900 mb-3">
+                        <h2 class="text-lg font-semibold text-foreground mb-3">
                             7. Blogs
                         </h2>
 
@@ -435,7 +435,7 @@ const GOVERNING_JURISDICTION = '[INSERT GOVERNING JURISDICTION]'; // TODO: set b
                     </section>
 
                     <section>
-                        <h2 class="text-lg font-semibold text-neutral-900 mb-3">
+                        <h2 class="text-lg font-semibold text-foreground mb-3">
                             8. Published Content
                         </h2>
 
@@ -464,7 +464,7 @@ const GOVERNING_JURISDICTION = '[INSERT GOVERNING JURISDICTION]'; // TODO: set b
                     </section>
 
                     <section>
-                        <h2 class="text-lg font-semibold text-neutral-900 mb-3">
+                        <h2 class="text-lg font-semibold text-foreground mb-3">
                             9. Attachments and Graphs
                         </h2>
 
@@ -493,7 +493,7 @@ const GOVERNING_JURISDICTION = '[INSERT GOVERNING JURISDICTION]'; // TODO: set b
                     </section>
 
                     <section>
-                        <h2 class="text-lg font-semibold text-neutral-900 mb-3">
+                        <h2 class="text-lg font-semibold text-foreground mb-3">
                             10. Account Suspension and Termination
                         </h2>
 
@@ -527,7 +527,7 @@ const GOVERNING_JURISDICTION = '[INSERT GOVERNING JURISDICTION]'; // TODO: set b
                     </section>
 
                     <section>
-                        <h2 class="text-lg font-semibold text-neutral-900 mb-3">
+                        <h2 class="text-lg font-semibold text-foreground mb-3">
                             11. Intellectual Property of Entablature
                         </h2>
 
@@ -548,7 +548,7 @@ const GOVERNING_JURISDICTION = '[INSERT GOVERNING JURISDICTION]'; // TODO: set b
                     </section>
 
                     <section>
-                        <h2 class="text-lg font-semibold text-neutral-900 mb-3">
+                        <h2 class="text-lg font-semibold text-foreground mb-3">
                             12. Privacy
                         </h2>
 
@@ -556,7 +556,7 @@ const GOVERNING_JURISDICTION = '[INSERT GOVERNING JURISDICTION]'; // TODO: set b
                             Your use of Entablature is also subject to our
                             <a
                                 href="/privacy"
-                                class="text-blue-600 hover:underline ml-1"
+                                class="text-primary hover:underline ml-1"
                                 >Privacy Policy</a
                             >, which explains how we collect, use, store, and
                             protect personal information.
@@ -569,7 +569,7 @@ const GOVERNING_JURISDICTION = '[INSERT GOVERNING JURISDICTION]'; // TODO: set b
                     </section>
 
                     <section>
-                        <h2 class="text-lg font-semibold text-neutral-900 mb-3">
+                        <h2 class="text-lg font-semibold text-foreground mb-3">
                             13. Availability and Changes to the Service
                         </h2>
 
@@ -594,7 +594,7 @@ const GOVERNING_JURISDICTION = '[INSERT GOVERNING JURISDICTION]'; // TODO: set b
                     </section>
 
                     <section>
-                        <h2 class="text-lg font-semibold text-neutral-900 mb-3">
+                        <h2 class="text-lg font-semibold text-foreground mb-3">
                             14. Disclaimer
                         </h2>
 
@@ -625,7 +625,7 @@ const GOVERNING_JURISDICTION = '[INSERT GOVERNING JURISDICTION]'; // TODO: set b
                     </section>
 
                     <section>
-                        <h2 class="text-lg font-semibold text-neutral-900 mb-3">
+                        <h2 class="text-lg font-semibold text-foreground mb-3">
                             15. Limitation of Liability
                         </h2>
 
@@ -646,14 +646,14 @@ const GOVERNING_JURISDICTION = '[INSERT GOVERNING JURISDICTION]'; // TODO: set b
                     </section>
 
                     <section>
-                        <h2 class="text-lg font-semibold text-neutral-900 mb-3">
+                        <h2 class="text-lg font-semibold text-foreground mb-3">
                             16. Governing Law
                         </h2>
 
                         <p>
                             These Terms are governed by the laws of
 
-                            <span class="italic text-neutral-400"
+                            <span class="italic text-muted-foreground"
                                 >{GOVERNING_JURISDICTION}</span
                             >, without regard to its conflict-of-law principles,
                             except where applicable law requires otherwise.
@@ -661,7 +661,7 @@ const GOVERNING_JURISDICTION = '[INSERT GOVERNING JURISDICTION]'; // TODO: set b
                     </section>
 
                     <section>
-                        <h2 class="text-lg font-semibold text-neutral-900 mb-3">
+                        <h2 class="text-lg font-semibold text-foreground mb-3">
                             17. Changes to These Terms
                         </h2>
 
@@ -682,7 +682,7 @@ const GOVERNING_JURISDICTION = '[INSERT GOVERNING JURISDICTION]'; // TODO: set b
                     </section>
 
                     <section>
-                        <h2 class="text-lg font-semibold text-neutral-900 mb-3">
+                        <h2 class="text-lg font-semibold text-foreground mb-3">
                             18. Contact
                         </h2>
 
@@ -693,7 +693,7 @@ const GOVERNING_JURISDICTION = '[INSERT GOVERNING JURISDICTION]'; // TODO: set b
 
                             <a
                                 href={`mailto:${CONTACT_EMAIL}`}
-                                class="text-blue-600 hover:underline"
+                                class="text-primary hover:underline"
                                 >{CONTACT_EMAIL}</a
                             >
                         </p>

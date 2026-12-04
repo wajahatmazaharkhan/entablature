@@ -96,11 +96,11 @@ const AboutPage = () => {
         <div className="w-full flex flex-col items-center">
             {/* Hero */}
             <section className="w-full max-w-3xl mx-auto px-4 pt-16 sm:pt-24 lg:pt-28 text-center">
-                <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[52px] font-bold tracking-tight leading-[1.15] text-neutral-900 dark:text-neutral-100">
+                <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[52px] font-bold tracking-tight leading-[1.15] text-foreground">
                     A global home for research{' '}
                     <span className="font-normal italic font-literata">worth</span> reading
                 </h1>
-                <p className="mt-6 text-sm sm:text-base text-neutral-500 dark:text-neutral-400 max-w-2xl mx-auto leading-relaxed">
+                <p className="mt-6 text-sm sm:text-base text-muted-foreground dark:text-muted-foreground max-w-2xl mx-auto leading-relaxed">
                     Entablature is a publishing platform built for research, not for
                     engagement. Researchers write and submit their work, editors review it
                     on its merits, and what's approved is published for anyone, anywhere,
@@ -110,12 +110,12 @@ const AboutPage = () => {
 
             {/* Global reach */}
             <section className="w-full max-w-5xl mx-auto px-4 sm:px-6 mt-20 sm:mt-28">
-                <div className="relative rounded-3xl border border-neutral-200/70 dark:border-neutral-800 bg-neutral-50/60 dark:bg-neutral-900/40 overflow-hidden">
+                <div className="relative rounded-3xl border border-border bg-muted/60 dark:bg-brand-dark/40 overflow-hidden">
                     <div className="px-6 sm:px-12 pt-12 sm:pt-16 text-center max-w-xl mx-auto">
-                        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100">
+                        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
                             Research doesn't belong to one place
                         </h2>
-                        <p className="mt-3 text-sm sm:text-base text-neutral-500 dark:text-neutral-400">
+                        <p className="mt-3 text-sm sm:text-base text-muted-foreground dark:text-muted-foreground">
                             Entablature isn't tied to a single university, publisher, or
                             region. A submission is read on what it argues and how well it
                             argues it — not on where it was written.
@@ -133,7 +133,7 @@ const AboutPage = () => {
 
             {/* Mission statement */}
             <section className="w-full max-w-3xl mx-auto px-4 sm:px-6 mt-24 sm:mt-32 text-center">
-                <p className="text-2xl sm:text-3xl md:text-[34px] leading-snug font-semibold text-neutral-900 dark:text-neutral-100">
+                <p className="text-2xl sm:text-3xl md:text-[34px] leading-snug font-semibold text-foreground">
                     We built Entablature around one idea:{' '}
                     <span className="italic font-literata font-normal">
                         good research should travel as far as it deserves to
@@ -145,10 +145,10 @@ const AboutPage = () => {
             {/* Values */}
             <section className="w-full max-w-5xl mx-auto px-4 sm:px-6 mt-24 sm:mt-32">
                 <div className="text-center max-w-2xl mx-auto">
-                    <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100">
+                    <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
                         What we stand for
                     </h2>
-                    <p className="mt-3 text-sm sm:text-base text-neutral-500 dark:text-neutral-400">
+                    <p className="mt-3 text-sm sm:text-base text-muted-foreground dark:text-muted-foreground">
                         A short list of the things we won't compromise on as the platform
                         grows.
                     </p>
@@ -160,10 +160,10 @@ const AboutPage = () => {
                             <div className="w-10 h-10 rounded-full bg-brand-primary/10 dark:bg-brand-primary/15 flex items-center justify-center text-brand-primary">
                                 <Icon className="w-5 h-5" strokeWidth={1.75} />
                             </div>
-                            <h3 className="font-semibold text-neutral-900 dark:text-neutral-100 text-[15px]">
+                            <h3 className="font-semibold text-foreground text-[15px]">
                                 {title}
                             </h3>
-                            <p className="text-sm leading-relaxed text-neutral-500 dark:text-neutral-400">
+                            <p className="text-sm leading-relaxed text-muted-foreground dark:text-muted-foreground">
                                 {body}
                             </p>
                         </div>
@@ -174,10 +174,10 @@ const AboutPage = () => {
             {/* How it works */}
             <section className="w-full max-w-5xl mx-auto px-4 sm:px-6 mt-24 sm:mt-32">
                 <div className="text-center max-w-2xl mx-auto">
-                    <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100">
+                    <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
                         From draft to published
                     </h2>
-                    <p className="mt-3 text-sm sm:text-base text-neutral-500 dark:text-neutral-400">
+                    <p className="mt-3 text-sm sm:text-base text-muted-foreground dark:text-muted-foreground">
                         The same four steps, every time — no shortcuts, no exceptions.
                     </p>
                 </div>
@@ -188,10 +188,10 @@ const AboutPage = () => {
                             <span className="text-sm font-semibold text-brand-primary tabular-nums">
                                 {String(i + 1).padStart(2, '0')}
                             </span>
-                            <h3 className="font-semibold text-neutral-900 dark:text-neutral-100 text-[15px]">
+                            <h3 className="font-semibold text-foreground text-[15px]">
                                 {step.title}
                             </h3>
-                            <p className="text-sm leading-relaxed text-neutral-500 dark:text-neutral-400">
+                            <p className="text-sm leading-relaxed text-muted-foreground dark:text-muted-foreground">
                                 {step.body}
                             </p>
                         </li>
@@ -201,10 +201,10 @@ const AboutPage = () => {
 
             {/* Community */}
             <section className="w-full max-w-4xl mx-auto px-4 sm:px-6 mt-24 sm:mt-32 text-center">
-                <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100">
+                <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
                     Who it's for
                 </h2>
-                <p className="mt-4 text-sm sm:text-base leading-relaxed text-neutral-500 dark:text-neutral-400 max-w-2xl mx-auto">
+                <p className="mt-4 text-sm sm:text-base leading-relaxed text-muted-foreground dark:text-muted-foreground max-w-2xl mx-auto">
                     Entablature is for independent researchers working without an
                     institutional platform, for students publishing their first serious
                     work, and for academics who want a faster, more direct place to reach
@@ -217,7 +217,7 @@ const AboutPage = () => {
             {/* FAQ */}
             <section className="w-full max-w-3xl mx-auto px-4 sm:px-6 mt-24 sm:mt-32 pb-4">
                 <div className="text-center">
-                    <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100">
+                    <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
                         Common questions
                     </h2>
                 </div>
@@ -225,14 +225,14 @@ const AboutPage = () => {
                 <div className="mt-12 divide-y divide-neutral-200 dark:divide-neutral-800">
                     {FAQS.map(({ q, a }) => (
                         <details key={q} className="group py-5">
-                            <summary className="flex items-center justify-between gap-4 cursor-pointer list-none font-medium text-neutral-900 dark:text-neutral-100 text-[15px] sm:text-base [&::-webkit-details-marker]:hidden">
+                            <summary className="flex items-center justify-between gap-4 cursor-pointer list-none font-medium text-foreground text-[15px] sm:text-base [&::-webkit-details-marker]:hidden">
                                 {q}
                                 <ChevronDown
-                                    className="w-4 h-4 shrink-0 text-neutral-400 transition-transform duration-200 group-open:rotate-180"
+                                    className="w-4 h-4 shrink-0 text-muted-foreground transition-transform duration-200 group-open:rotate-180"
                                     strokeWidth={1.75}
                                 />
                             </summary>
-                            <p className="mt-3 text-sm leading-relaxed text-neutral-500 dark:text-neutral-400 pr-8">
+                            <p className="mt-3 text-sm leading-relaxed text-muted-foreground dark:text-muted-foreground pr-8">
                                 {a}
                             </p>
                         </details>

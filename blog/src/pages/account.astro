@@ -22,7 +22,7 @@ let user = {
 ---
 
 <!doctype html>
-<html lang="en" class="bg-[#f9f9fb]">
+<html lang="en" class="bg-background">
     <head>
         <meta charset="UTF-8" />
         <meta
@@ -38,7 +38,7 @@ let user = {
         <style>
             html,
             body {
-                background-color: #f9f9fb !important;
+                background-color: var(--background) !important;
                 -webkit-tap-highlight-color: transparent;
             }
             .no-scroll::-webkit-scrollbar {
@@ -53,12 +53,12 @@ let user = {
             }
         </style>
     </head>
-    <body class="bg-[#f9f9fb] text-[#111] antialiased h-screen w-screen overflow-hidden flex flex-col m-0 p-0 font-sans select-none relative">
+    <body class="bg-background text-foreground antialiased h-screen w-screen overflow-hidden flex flex-col m-0 p-0 font-sans select-none relative">
         <!-- DESKTOP HOVER DRAWER SIDEBAR -->
         <Sidebar />
 
         <!-- Top Header -->
-        <header class="h-[68px] sm:h-[76px] px-4 md:pl-[96px] md:pr-8 flex items-center justify-between shrink-0 z-20 bg-[#f9f9fb] gap-3">
+        <header class="h-[68px] sm:h-[76px] px-4 md:pl-[96px] md:pr-8 flex items-center justify-between shrink-0 z-20 bg-background gap-3">
             <div class="flex items-center gap-2.5 sm:gap-4 shrink-0 mr-1">
                 <a
                     href="/"
@@ -71,7 +71,7 @@ let user = {
                         class="h-7 sm:h-8 w-auto object-contain"
                     />
                 </a>
-                <span class="text-[14px] sm:text-[17px] font-extrabold text-[#111] tracking-tight">
+                <span class="text-[14px] sm:text-[17px] font-extrabold text-foreground tracking-tight">
                     Account Settings
                 </span>
             </div>
@@ -79,7 +79,7 @@ let user = {
             <div class="flex-1 max-w-[560px]">
                 <div class="relative w-full">
                     <svg
-                        class="w-3.5 h-3.5 sm:w-4 sm:h-4 absolute left-3.5 sm:left-4 top-1/2 -translate-y-1/2 text-[#666]"
+                        class="w-3.5 h-3.5 sm:w-4 sm:h-4 absolute left-3.5 sm:left-4 top-1/2 -translate-y-1/2 text-muted-foreground"
                         fill="none"
                         stroke="currentColor"
                         stroke-width="2"
@@ -94,7 +94,7 @@ let user = {
                     <input
                         type="text"
                         placeholder="Search account settings..."
-                        class="w-full pl-9 sm:pl-11 pr-3.5 py-2 sm:py-2.5 text-[12px] sm:text-[13px] bg-white text-[#111] placeholder-[#777] rounded-full border border-neutral-200/50 shadow-[0_1px_3px_rgba(0,0,0,0.02)] focus:outline-none focus:ring-1 focus:ring-blue-500 transition-all"
+                        class="w-full pl-9 sm:pl-11 pr-3.5 py-2 sm:py-2.5 text-[12px] sm:text-[13px] bg-card text-foreground placeholder:text-muted-foreground rounded-full border border-border/50 shadow-[0_1px_3px_rgb(16_45_25/0.02)] focus:outline-none focus:ring-1 focus:ring-ring transition-all"
                     />
                 </div>
             </div>
@@ -107,10 +107,10 @@ let user = {
                 <div class="w-full max-w-[680px] flex flex-col pt-1 pb-16">
                     <form id="account-form" class="flex flex-col gap-4">
                         <!-- SECTION 1: Avatar & Identity Header -->
-                        <div class="bg-white rounded-[28px] sm:rounded-[32px] p-5 sm:p-6 border border-neutral-200/60 shadow-[0_4px_20px_rgba(0,0,0,0.04)] flex items-center justify-between gap-4">
+                        <div class="bg-card rounded-[28px] sm:rounded-[32px] p-5 sm:p-6 border border-border/60 shadow-[0_4px_20px_rgb(16_45_25/0.04)] flex items-center justify-between gap-4">
                             <div class="flex items-center gap-4 sm:gap-5 min-w-0">
                                 <div class="relative group">
-                                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-neutral-200 overflow-hidden flex items-center justify-center shrink-0 border border-neutral-200 shadow-sm">
+                                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-border overflow-hidden flex items-center justify-center shrink-0 border border-border shadow-sm">
                                         <img
                                             onerror="this.onerror=null; this.src='https://media.istockphoto.com/id/1300845620/vector/user-icon-flat-isolated-on-white-background-user-symbol-vector-illustration.jpg?s=612x612&w=0&k=20&c=yBeyba0hUkh14_jgv1OKqIH0CCSWU_4ckRkAoy2p73o=';"
                                             id="avatar-preview"
@@ -121,7 +121,7 @@ let user = {
                                     </div>
                                     <label
                                         for="avatar-file"
-                                        class="absolute inset-0 bg-black/40 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 cursor-pointer transition text-white text-[11px] font-bold"
+                                        class="absolute inset-0 bg-brand-dark/40 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 cursor-pointer transition text-white text-[11px] font-bold"
                                     >
                                         Change
                                     </label>
@@ -137,32 +137,32 @@ let user = {
                                     <div class="flex items-center gap-2 flex-wrap">
                                         <h3
                                             id="ui-name"
-                                            class="text-[15px] sm:text-[17px] font-extrabold text-[#0f172a] leading-tight truncate"
+                                            class="text-[15px] sm:text-[17px] font-extrabold text-foreground leading-tight truncate"
                                         >
                                             Loading...
                                         </h3>
                                         <span
                                             id="ui-verified"
-                                            class="hidden items-center px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-blue-50 text-blue-700 border border-blue-200 shadow-sm"
+                                            class="hidden items-center px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-accent text-accent-foreground border border-accent shadow-sm"
                                         >
                                             Verified
                                         </span>
                                         <span
                                             id="ui-role"
-                                            class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-neutral-100 text-neutral-800"
+                                            class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-muted text-foreground"
                                         >
                                             USER
                                         </span>
                                     </div>
                                     <p
                                         id="ui-email"
-                                        class="text-[12px] sm:text-[13px] text-neutral-500 mt-1 truncate"
+                                        class="text-[12px] sm:text-[13px] text-muted-foreground mt-1 truncate"
                                     >
                                         Loading...
                                     </p>
                                     <span
                                         id="ui-member"
-                                        class="text-[10.5px] sm:text-[11px] text-neutral-400 mt-0.5"
+                                        class="text-[10.5px] sm:text-[11px] text-muted-foreground mt-0.5"
                                     >
                                         Member since...
                                     </span>
@@ -194,8 +194,8 @@ let user = {
                         </div>
 
                         <!-- SECTION 2: Editable Personal Details -->
-                        <div class="bg-white rounded-[28px] sm:rounded-[32px] p-5 sm:p-6 border border-neutral-200/60 shadow-[0_4px_20px_rgba(0,0,0,0.04)] flex flex-col gap-4">
-                            <h4 class="text-[13.5px] sm:text-[14.5px] font-extrabold text-[#0f172a]">
+                        <div class="bg-card rounded-[28px] sm:rounded-[32px] p-5 sm:p-6 border border-border/60 shadow-[0_4px_20px_rgb(16_45_25/0.04)] flex flex-col gap-4">
+                            <h4 class="text-[13.5px] sm:text-[14.5px] font-extrabold text-foreground">
                                 Personal Details
                             </h4>
 
@@ -203,7 +203,7 @@ let user = {
                                 <div class="flex flex-col gap-1.5">
                                     <label
                                         for="name"
-                                        class="text-[11px] sm:text-[11.5px] text-neutral-500 font-bold"
+                                        class="text-[11px] sm:text-[11.5px] text-muted-foreground font-bold"
                                     >
                                         Full Name
                                     </label>
@@ -211,7 +211,7 @@ let user = {
                                         type="text"
                                         id="name"
                                         name="name"
-                                        class="w-full px-4 py-2.5 text-[12.5px] sm:text-[13px] bg-[#f9f9fb] text-[#111] rounded-2xl border border-neutral-200/70 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                                        class="w-full px-4 py-2.5 text-[12.5px] sm:text-[13px] bg-background text-foreground rounded-2xl border border-border/70 focus:outline-none focus:ring-1 focus:ring-ring"
                                         required
                                     />
                                 </div>
@@ -219,7 +219,7 @@ let user = {
                                 <div class="flex flex-col gap-1.5">
                                     <label
                                         for="email"
-                                        class="text-[11px] sm:text-[11.5px] text-neutral-500 font-bold"
+                                        class="text-[11px] sm:text-[11.5px] text-muted-foreground font-bold"
                                     >
                                         Email Address
                                     </label>
@@ -227,7 +227,7 @@ let user = {
                                         type="email"
                                         id="email"
                                         name="email"
-                                        class="w-full px-4 py-2.5 text-[12.5px] sm:text-[13px] bg-neutral-100 text-neutral-500 rounded-2xl border border-neutral-200/50 cursor-not-allowed focus:outline-none"
+                                        class="w-full px-4 py-2.5 text-[12.5px] sm:text-[13px] bg-muted text-muted-foreground rounded-2xl border border-border/50 cursor-not-allowed focus:outline-none"
                                         readonly
                                     />
                                 </div>
@@ -235,7 +235,7 @@ let user = {
                                 <div class="flex flex-col gap-1.5">
                                     <label
                                         for="phone_number"
-                                        class="text-[11px] sm:text-[11.5px] text-neutral-500 font-bold"
+                                        class="text-[11px] sm:text-[11.5px] text-muted-foreground font-bold"
                                     >
                                         Phone Number
                                     </label>
@@ -244,14 +244,14 @@ let user = {
                                         id="phone_number"
                                         name="phone_number"
                                         placeholder="+1 (555) 000-0000"
-                                        class="w-full px-4 py-2.5 text-[12.5px] sm:text-[13px] bg-[#f9f9fb] text-[#111] rounded-2xl border border-neutral-200/70 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                                        class="w-full px-4 py-2.5 text-[12.5px] sm:text-[13px] bg-background text-foreground rounded-2xl border border-border/70 focus:outline-none focus:ring-1 focus:ring-ring"
                                     />
                                 </div>
 
                                 <div class="flex flex-col gap-1.5">
                                     <label
                                         for="dob"
-                                        class="text-[11px] sm:text-[11.5px] text-neutral-500 font-bold"
+                                        class="text-[11px] sm:text-[11.5px] text-muted-foreground font-bold"
                                     >
                                         Date of Birth
                                     </label>
@@ -259,44 +259,44 @@ let user = {
                                         type="date"
                                         id="dob"
                                         name="dob"
-                                        class="w-full px-4 py-2.5 text-[12.5px] sm:text-[13px] bg-[#f9f9fb] text-[#111] rounded-2xl border border-neutral-200/70 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                                        class="w-full px-4 py-2.5 text-[12.5px] sm:text-[13px] bg-background text-foreground rounded-2xl border border-border/70 focus:outline-none focus:ring-1 focus:ring-ring"
                                     />
                                 </div>
                             </div>
                         </div>
 
                         <!-- SECTION 3: System Role & Status (Read-Only) -->
-                        <div class="bg-white rounded-[28px] sm:rounded-[32px] p-5 sm:p-6 border border-neutral-200/60 shadow-[0_4px_20px_rgba(0,0,0,0.04)] flex flex-col gap-4">
-                            <h4 class="text-[13.5px] sm:text-[14.5px] font-extrabold text-[#0f172a]">
+                        <div class="bg-card rounded-[28px] sm:rounded-[32px] p-5 sm:p-6 border border-border/60 shadow-[0_4px_20px_rgb(16_45_25/0.04)] flex flex-col gap-4">
+                            <h4 class="text-[13.5px] sm:text-[14.5px] font-extrabold text-foreground">
                                 Account Status & Role
                             </h4>
 
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                                 <div class="flex flex-col gap-1.5">
-                                    <label class="text-[11px] sm:text-[11.5px] text-neutral-500 font-bold">
+                                    <label class="text-[11px] sm:text-[11.5px] text-muted-foreground font-bold">
                                         Assigned Role
                                     </label>
-                                    <div class="flex items-center h-[42px] px-4 bg-neutral-100 rounded-2xl border border-neutral-200/50 justify-between">
+                                    <div class="flex items-center h-[42px] px-4 bg-muted rounded-2xl border border-border/50 justify-between">
                                         <span
                                             id="ui-role-box"
-                                            class="text-[12.5px] sm:text-[13px] text-neutral-800 font-bold"
+                                            class="text-[12.5px] sm:text-[13px] text-foreground font-bold"
                                         >
                                             USER
                                         </span>
-                                        <span class="text-[10px] text-neutral-400 font-semibold">
+                                        <span class="text-[10px] text-muted-foreground font-semibold">
                                             Managed
                                         </span>
                                     </div>
                                 </div>
 
                                 <div class="flex flex-col gap-1.5">
-                                    <label class="text-[11px] sm:text-[11.5px] text-neutral-500 font-bold">
+                                    <label class="text-[11px] sm:text-[11.5px] text-muted-foreground font-bold">
                                         Account Status
                                     </label>
-                                    <div class="flex items-center h-[42px] px-4 bg-neutral-100 rounded-2xl border border-neutral-200/50 justify-between">
+                                    <div class="flex items-center h-[42px] px-4 bg-muted rounded-2xl border border-border/50 justify-between">
                                         <span
                                             id="ui-status-box"
-                                            class="text-[12.5px] sm:text-[13px] text-neutral-800 font-bold"
+                                            class="text-[12.5px] sm:text-[13px] text-foreground font-bold"
                                         >
                                             Active
                                         </span>
@@ -313,14 +313,14 @@ let user = {
                         <div class="flex items-center justify-end gap-3 pt-2">
                             <button
                                 type="reset"
-                                class="px-5 h-[40px] flex items-center justify-center rounded-full text-xs font-bold text-neutral-600 hover:text-black hover:bg-neutral-100 transition cursor-pointer"
+                                class="px-5 h-[40px] flex items-center justify-center rounded-full text-xs font-bold text-muted-foreground hover:text-foreground hover:bg-muted transition cursor-pointer"
                             >
                                 Cancel
                             </button>
                             <button
                                 type="submit"
                                 id="save-btn"
-                                class="w-[150px] h-[40px] flex items-center justify-center rounded-full text-xs font-extrabold bg-[#1b62f2] text-white hover:bg-[#1855d4] shadow-[0_2px_8px_rgba(27,98,242,0.3)] transition-all active:scale-95 cursor-pointer"
+                                class="w-[150px] h-[40px] flex items-center justify-center rounded-full text-xs font-extrabold bg-primary text-primary-foreground hover:bg-primary/90 shadow-[0_2px_8px_rgb(47_122_64/0.3)] transition-all active:scale-95 cursor-pointer"
                             >
                                 <span>Save Changes</span>
                             </button>

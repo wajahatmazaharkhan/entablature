@@ -75,16 +75,16 @@ const HeroSection = () => {
                         ref={headingRef}
                         className="flex flex-col sm:flex-row flex-wrap justify-center items-center gap-1 sm:gap-2"
                     >
-                        <h1 className="font-semibold text-3xl sm:text-4xl md:text-5xl lg:text-[64px] leading-tight text-black dark:text-white">
+                        <h1 className="font-semibold text-3xl sm:text-4xl md:text-5xl lg:text-[64px] leading-tight text-foreground dark:text-white">
                             Research, thoughtfully brought to
                         </h1>
-                        <span className="font-extralight text-3xl sm:text-4xl md:text-5xl lg:text-[64px] italic font-literata text-black dark:text-white">
+                        <span className="font-extralight text-3xl sm:text-4xl md:text-5xl lg:text-[64px] italic font-literata text-foreground dark:text-white">
                             light
                         </span>
                     </div>
                     <div
                         ref={subTextRef}
-                        className="text-sm sm:text-base md:text-lg lg:text-[20px] font-normal font-extralight text-black/70 dark:text-white/70 max-w-xl md:max-w-2xl mx-auto"
+                        className="text-sm sm:text-base md:text-lg lg:text-[20px] font-normal font-extralight text-foreground/70 dark:text-white/70 max-w-xl md:max-w-2xl mx-auto"
                     >
                         A considered home for research—written with care,
                         reviewed with rigor,

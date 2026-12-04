@@ -18,7 +18,7 @@ const filterTabs = [
 ---
 
 <!doctype html>
-<html lang="en" class="bg-[#f9f9fb]">
+<html lang="en" class="bg-background">
     <head>
         <meta charset="UTF-8" />
         <meta
@@ -30,7 +30,7 @@ const filterTabs = [
         <style>
             html,
             body {
-                background-color: #f9f9fb !important;
+                background-color: var(--background) !important;
                 -webkit-tap-highlight-color: transparent;
             }
             .no-scroll::-webkit-scrollbar {
@@ -58,12 +58,12 @@ const filterTabs = [
             }
         </style>
     </head>
-    <body class="bg-[#f9f9fb] text-[#111] antialiased h-screen w-screen overflow-hidden flex flex-col m-0 p-0 font-sans select-none relative">
+    <body class="bg-background text-foreground antialiased h-screen w-screen overflow-hidden flex flex-col m-0 p-0 font-sans select-none relative">
         <!-- DESKTOP SIDEBAR -->
         <Sidebar />
 
         <!-- TOP HEADER -->
-        <header class="h-[64px] sm:h-[76px] px-3.5 sm:px-4 md:pl-[96px] md:pr-8 flex items-center justify-between shrink-0 z-20 bg-[#f9f9fb] gap-3">
+        <header class="h-[64px] sm:h-[76px] px-3.5 sm:px-4 md:pl-[96px] md:pr-8 flex items-center justify-between shrink-0 z-20 bg-background gap-3">
             <div class="flex items-center gap-2.5 sm:gap-4 shrink-0 mr-1">
                 <a
                     href="/"
@@ -76,7 +76,7 @@ const filterTabs = [
                         class="h-7 sm:h-8 w-auto object-contain"
                     />
                 </a>
-                <span class="text-[14px] sm:text-[17px] font-bold text-[#111] tracking-tight whitespace-nowrap">
+                <span class="text-[14px] sm:text-[17px] font-bold text-foreground tracking-tight whitespace-nowrap">
                     Researcher Desk
                 </span>
             </div>
@@ -84,7 +84,7 @@ const filterTabs = [
             <div class="flex-1 max-w-[560px]">
                 <div class="relative w-full">
                     <svg
-                        class="w-3.5 h-3.5 sm:w-4 sm:h-4 absolute left-3.5 sm:left-4 top-1/2 -translate-y-1/2 text-[#666]"
+                        class="w-3.5 h-3.5 sm:w-4 sm:h-4 absolute left-3.5 sm:left-4 top-1/2 -translate-y-1/2 text-muted-foreground"
                         fill="none"
                         stroke="currentColor"
                         stroke-width="2"
@@ -100,7 +100,7 @@ const filterTabs = [
                         type="text"
                         id="desk-search-input"
                         placeholder="Search papers/blogs..."
-                        class="w-full pl-9 sm:pl-11 pr-3.5 py-2 sm:py-2.5 text-[12px] sm:text-[13px] bg-white text-[#111] placeholder-[#777] rounded-full border border-neutral-200/60 shadow-[0_1px_3px_rgba(0,0,0,0.02)] focus:outline-none focus:ring-1 focus:ring-blue-500 transition-all"
+                        class="w-full pl-9 sm:pl-11 pr-3.5 py-2 sm:py-2.5 text-[12px] sm:text-[13px] bg-card text-foreground placeholder:text-muted-foreground rounded-full border border-border/60 shadow-[0_1px_3px_rgb(16_45_25/0.02)] focus:outline-none focus:ring-1 focus:ring-ring transition-all"
                     />
                 </div>
             </div>
@@ -109,19 +109,19 @@ const filterTabs = [
         </header>
 
         <!-- MOBILE QUICK ACTIONS -->
-        <div class="flex md:hidden items-center gap-2 px-3.5 pb-2.5 pt-1 shrink-0 bg-[#f9f9fb]">
+        <div class="flex md:hidden items-center gap-2 px-3.5 pb-2.5 pt-1 shrink-0 bg-background">
             <button
                 type="button"
-                class="btn-trigger-new-creation flex-1 py-2 px-3 bg-[#1b62f2] rounded-full text-xs font-semibold text-white shadow-sm flex items-center justify-center gap-1.5 active:scale-95 cursor-pointer"
+                class="btn-trigger-new-creation flex-1 py-2 px-3 bg-primary rounded-full text-xs font-semibold text-primary-foreground shadow-sm flex items-center justify-center gap-1.5 active:scale-95 cursor-pointer"
             >
-                <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-card"></span>
                 <span>New Creation</span>
             </button>
 
             <button
                 type="button"
                 id="open-drafts-modal"
-                class="py-2 px-3.5 bg-white border border-neutral-200/60 rounded-full text-xs font-semibold text-neutral-800 shadow-sm flex items-center justify-center gap-1 active:bg-neutral-50 cursor-pointer"
+                class="py-2 px-3.5 bg-card border border-border/60 rounded-full text-xs font-semibold text-foreground shadow-sm flex items-center justify-center gap-1 active:bg-muted cursor-pointer"
             >
                 <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
                 <span>
@@ -136,20 +136,20 @@ const filterTabs = [
                 <!-- LEFT: FEED CONTAINER -->
                 <main class="flex-1 h-full overflow-y-auto no-scroll pr-0.5 sm:pr-1 flex flex-col gap-3.5 pb-16 md:pb-4">
                     <!-- Status Tabs Filter -->
-                    <div class="sticky top-0 z-10 pb-2 pt-0.5 bg-[#f9f9fb]/95 backdrop-blur-sm flex items-center overflow-x-auto no-scroll gap-2 shrink-0 px-0.5">
+                    <div class="sticky top-0 z-10 pb-2 pt-0.5 bg-background/95 backdrop-blur-sm flex items-center overflow-x-auto no-scroll gap-2 shrink-0 px-0.5">
                         {filterTabs.map((tab, idx) => (
                             <button
                                 type="button"
                                 data-status={tab.key}
                                 class={`desk-filter-tab px-3.5 sm:px-5 h-[34px] sm:h-[36px] flex items-center justify-center rounded-full text-[12px] sm:text-[13px] transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                                     idx === 0
-                                        ? 'bg-[#1b62f2] text-white shadow-[0_2px_8px_rgba(27,98,242,0.25)] border border-transparent font-semibold'
-                                        : 'bg-white text-[#1a1a1a] hover:bg-[#e8f0fe] hover:text-[#1b62f2] border border-neutral-200/60 shadow-[0_1px_2px_rgba(0,0,0,0.02)]'
+                                        ? 'bg-primary text-primary-foreground shadow-[0_2px_8px_rgb(47_122_64/0.25)] border border-transparent font-semibold'
+                                        : 'bg-card text-foreground hover:bg-accent hover:text-primary border border-border/60 shadow-[0_1px_2px_rgb(16_45_25/0.02)]'
                                 }`}
                             >
                                 <span>{tab.name}</span>
                                 <span
-                                    class={`filter-count-badge text-[10.5px] sm:text-[11px] ml-1.5 ${idx === 0 ? 'text-white/80' : 'text-[#888]'}`}
+                                    class={`filter-count-badge text-[10.5px] sm:text-[11px] ml-1.5 ${idx === 0 ? 'text-white/80' : 'text-muted-foreground'}`}
                                 >
                                     0
                                 </span>
@@ -162,32 +162,32 @@ const filterTabs = [
                         id="desk-loading-skeleton"
                         class="flex flex-col gap-3.5"
                     >
-                        <div class="bg-white rounded-[24px] p-5 h-36 shadow-sm border border-neutral-200/50 flex flex-col justify-between skeleton-pulse">
+                        <div class="bg-card rounded-[24px] p-5 h-36 shadow-sm border border-border/50 flex flex-col justify-between skeleton-pulse">
                             <div class="flex items-center justify-between">
-                                <div class="w-20 h-5 bg-neutral-200 rounded-full"></div>
-                                <div class="w-14 h-4 bg-neutral-200 rounded-full"></div>
+                                <div class="w-20 h-5 bg-border rounded-full"></div>
+                                <div class="w-14 h-4 bg-border rounded-full"></div>
                             </div>
                             <div class="space-y-2">
-                                <div class="w-4/5 h-4 bg-neutral-200 rounded-lg"></div>
-                                <div class="w-2/3 h-3 bg-neutral-200 rounded-lg"></div>
+                                <div class="w-4/5 h-4 bg-border rounded-lg"></div>
+                                <div class="w-2/3 h-3 bg-border rounded-lg"></div>
                             </div>
-                            <div class="flex items-center justify-between pt-2 border-t border-neutral-100">
-                                <div class="w-28 h-3 bg-neutral-200 rounded-md"></div>
-                                <div class="w-16 h-3 bg-neutral-200 rounded-md"></div>
+                            <div class="flex items-center justify-between pt-2 border-t border-border">
+                                <div class="w-28 h-3 bg-border rounded-md"></div>
+                                <div class="w-16 h-3 bg-border rounded-md"></div>
                             </div>
                         </div>
-                        <div class="bg-white rounded-[24px] p-5 h-36 shadow-sm border border-neutral-200/50 flex flex-col justify-between skeleton-pulse">
+                        <div class="bg-card rounded-[24px] p-5 h-36 shadow-sm border border-border/50 flex flex-col justify-between skeleton-pulse">
                             <div class="flex items-center justify-between">
-                                <div class="w-20 h-5 bg-neutral-200 rounded-full"></div>
-                                <div class="w-14 h-4 bg-neutral-200 rounded-full"></div>
+                                <div class="w-20 h-5 bg-border rounded-full"></div>
+                                <div class="w-14 h-4 bg-border rounded-full"></div>
                             </div>
                             <div class="space-y-2">
-                                <div class="w-4/5 h-4 bg-neutral-200 rounded-lg"></div>
-                                <div class="w-2/3 h-3 bg-neutral-200 rounded-lg"></div>
+                                <div class="w-4/5 h-4 bg-border rounded-lg"></div>
+                                <div class="w-2/3 h-3 bg-border rounded-lg"></div>
                             </div>
-                            <div class="flex items-center justify-between pt-2 border-t border-neutral-100">
-                                <div class="w-28 h-3 bg-neutral-200 rounded-md"></div>
-                                <div class="w-16 h-3 bg-neutral-200 rounded-md"></div>
+                            <div class="flex items-center justify-between pt-2 border-t border-border">
+                                <div class="w-28 h-3 bg-border rounded-md"></div>
+                                <div class="w-16 h-3 bg-border rounded-md"></div>
                             </div>
                         </div>
                     </div>
@@ -201,13 +201,13 @@ const filterTabs = [
                     <!-- Empty State -->
                     <div
                         id="no-desk-papers-msg"
-                        class="hidden flex-col items-center justify-center p-10 text-center bg-white rounded-3xl border border-neutral-200/50"
+                        class="hidden flex-col items-center justify-center p-10 text-center bg-card rounded-3xl border border-border/50"
                     >
                         <span class="text-3xl mb-2">📄</span>
-                        <h4 class="font-bold text-neutral-900 text-sm">
+                        <h4 class="font-bold text-foreground text-sm">
                             No creations found
                         </h4>
-                        <p class="text-neutral-500 text-xs mt-1">
+                        <p class="text-muted-foreground text-xs mt-1">
                             Start by choosing to publish a Research Paper or a
                             Blog.
                         </p>
@@ -218,10 +218,10 @@ const filterTabs = [
                 <aside class="hidden md:flex w-[250px] xl:w-[270px] shrink-0 h-full flex-col gap-3.5 overflow-hidden">
                     <button
                         type="button"
-                        class="btn-trigger-new-creation w-full h-[50px] bg-white rounded-2xl shadow-[0_1px_3px_rgba(0,0,0,0.02)] flex items-center justify-center gap-2 text-[13.5px] font-bold text-[#111] hover:bg-[#e8f0fe] hover:text-[#1b62f2] border border-neutral-200/40 transition-colors shrink-0 cursor-pointer"
+                        class="btn-trigger-new-creation w-full h-[50px] bg-card rounded-2xl shadow-[0_1px_3px_rgb(16_45_25/0.02)] flex items-center justify-center gap-2 text-[13.5px] font-bold text-foreground hover:bg-accent hover:text-primary border border-border/40 transition-colors shrink-0 cursor-pointer"
                     >
                         <svg
-                            class="w-4 h-4 text-[#1b62f2]"
+                            class="w-4 h-4 text-primary"
                             fill="none"
                             stroke="currentColor"
                             stroke-width="2.5"
@@ -238,7 +238,7 @@ const filterTabs = [
 
                     <div class="w-full relative shrink-0">
                         <svg
-                            class="w-3.5 h-3.5 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#777]"
+                            class="w-3.5 h-3.5 absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground"
                             fill="none"
                             stroke="currentColor"
                             stroke-width="2"
@@ -254,7 +254,7 @@ const filterTabs = [
                             type="text"
                             id="draft-search-input"
                             placeholder="Search drafts..."
-                            class="w-full pl-9 pr-3 py-2 text-[12px] bg-white placeholder-[#777] rounded-full border border-neutral-200/50 shadow-[0_1px_2px_rgba(0,0,0,0.02)] focus:outline-none focus:ring-1 focus:ring-blue-500"
+                            class="w-full pl-9 pr-3 py-2 text-[12px] bg-card placeholder:text-muted-foreground rounded-full border border-border/50 shadow-[0_1px_2px_rgb(16_45_25/0.02)] focus:outline-none focus:ring-1 focus:ring-ring"
                         />
                     </div>
 
@@ -262,7 +262,7 @@ const filterTabs = [
                         id="desktop-drafts-list"
                         class="flex-1 overflow-y-auto no-scroll flex flex-col gap-2.5 pr-0.5 pb-8"
                     >
-                        <div class="text-xs text-neutral-400 text-center py-6">
+                        <div class="text-xs text-muted-foreground text-center py-6">
                             Loading drafts...
                         </div>
                     </div>
@@ -275,18 +275,18 @@ const filterTabs = [
         <!-- MODAL: CHOOSE BETWEEN WRITING RESEARCH PAPER OR BLOG -->
         <div
             id="modal-choose-creation"
-            class="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm hidden flex-col justify-end sm:items-center sm:justify-center p-0 sm:p-4 transition-opacity duration-200"
+            class="fixed inset-0 z-50 bg-brand-dark/40 backdrop-blur-sm hidden flex-col justify-end sm:items-center sm:justify-center p-0 sm:p-4 transition-opacity duration-200"
         >
-            <div class="bg-[#f9f9fb] sm:bg-white w-full sm:max-w-md rounded-t-[28px] sm:rounded-[28px] p-5 flex flex-col shadow-2xl safe-bottom animate-in slide-in-from-bottom duration-200">
-                <div class="w-12 h-1.5 bg-neutral-300 rounded-full mx-auto mb-4 sm:hidden shrink-0"></div>
+            <div class="bg-background sm:bg-card w-full sm:max-w-md rounded-t-[28px] sm:rounded-[28px] p-5 flex flex-col shadow-2xl safe-bottom animate-in slide-in-from-bottom duration-200">
+                <div class="w-12 h-1.5 bg-border rounded-full mx-auto mb-4 sm:hidden shrink-0"></div>
                 <div class="flex items-center justify-between mb-3">
-                    <h3 class="text-base font-bold text-neutral-900">
+                    <h3 class="text-base font-bold text-foreground">
                         What would you like to create?
                     </h3>
                     <button
                         type="button"
                         id="btn-close-choose-modal"
-                        class="text-xs font-semibold text-neutral-500 p-1 cursor-pointer"
+                        class="text-xs font-semibold text-muted-foreground p-1 cursor-pointer"
                     >
                         Close
                     </button>
@@ -295,23 +295,23 @@ const filterTabs = [
                     <button
                         type="button"
                         id="btn-create-blog"
-                        class="flex items-center justify-between px-4 py-3.5 bg-white hover:bg-[#e8f0fe] hover:text-[#1b62f2] rounded-2xl text-xs font-semibold text-neutral-900 border border-neutral-200/50 shadow-sm transition-colors text-left cursor-pointer group"
+                        class="flex items-center justify-between px-4 py-3.5 bg-card hover:bg-accent hover:text-primary rounded-2xl text-xs font-semibold text-foreground border border-border/50 shadow-sm transition-colors text-left cursor-pointer group"
                     >
                         <div class="flex items-center gap-3">
                             <span class="w-8 h-8 rounded-full bg-purple-100 text-purple-600 flex items-center justify-center text-sm font-bold">
                                 ✍️
                             </span>
                             <div>
-                                <span class="block text-sm font-bold text-neutral-900 group-hover:text-[#1b62f2]">
+                                <span class="block text-sm font-bold text-foreground group-hover:text-primary">
                                     Write Blog
                                 </span>
-                                <span class="block text-[11px] font-normal text-neutral-500 mt-0.5">
+                                <span class="block text-[11px] font-normal text-muted-foreground mt-0.5">
                                     Quick thought-driven editor without
                                     mandatory research PDFs.
                                 </span>
                             </div>
                         </div>
-                        <span class="text-neutral-400 group-hover:text-[#1b62f2]">
+                        <span class="text-muted-foreground group-hover:text-primary">
                             →
                         </span>
                     </button>
@@ -319,23 +319,23 @@ const filterTabs = [
                     <button
                         type="button"
                         id="btn-create-research"
-                        class="flex items-center justify-between px-4 py-3.5 bg-white hover:bg-[#e8f0fe] hover:text-[#1b62f2] rounded-2xl text-xs font-semibold text-neutral-900 border border-neutral-200/50 shadow-sm transition-colors text-left cursor-pointer group"
+                        class="flex items-center justify-between px-4 py-3.5 bg-card hover:bg-accent hover:text-primary rounded-2xl text-xs font-semibold text-foreground border border-border/50 shadow-sm transition-colors text-left cursor-pointer group"
                     >
                         <div class="flex items-center gap-3">
-                            <span class="w-8 h-8 rounded-full bg-blue-100 text-[#1b62f2] flex items-center justify-center text-sm font-bold">
+                            <span class="w-8 h-8 rounded-full bg-accent text-primary flex items-center justify-center text-sm font-bold">
                                 🔬
                             </span>
                             <div>
-                                <span class="block text-sm font-bold text-neutral-900 group-hover:text-[#1b62f2]">
+                                <span class="block text-sm font-bold text-foreground group-hover:text-primary">
                                     Research Paper
                                 </span>
-                                <span class="block text-[11px] font-normal text-neutral-500 mt-0.5">
+                                <span class="block text-[11px] font-normal text-muted-foreground mt-0.5">
                                     Structured academic paper with abstract and
                                     attachments.
                                 </span>
                             </div>
                         </div>
-                        <span class="text-neutral-400 group-hover:text-[#1b62f2]">
+                        <span class="text-muted-foreground group-hover:text-primary">
                             →
                         </span>
                     </button>
@@ -346,18 +346,18 @@ const filterTabs = [
         <!-- MOBILE DRAFTS SHEET -->
         <div
             id="modal-drafts"
-            class="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm hidden flex-col justify-end transition-opacity duration-200"
+            class="fixed inset-0 z-50 bg-brand-dark/40 backdrop-blur-sm hidden flex-col justify-end transition-opacity duration-200"
         >
-            <div class="bg-[#f9f9fb] w-full max-h-[80vh] rounded-t-[28px] p-5 flex flex-col shadow-2xl safe-bottom">
-                <div class="w-12 h-1.5 bg-neutral-300 rounded-full mx-auto mb-4 shrink-0"></div>
+            <div class="bg-background w-full max-h-[80vh] rounded-t-[28px] p-5 flex flex-col shadow-2xl safe-bottom">
+                <div class="w-12 h-1.5 bg-border rounded-full mx-auto mb-4 shrink-0"></div>
                 <div class="flex items-center justify-between mb-3">
-                    <h3 class="text-base font-bold text-neutral-900">
+                    <h3 class="text-base font-bold text-foreground">
                         Your Drafts
                     </h3>
                     <button
                         type="button"
                         id="btn-close-drafts-modal"
-                        class="text-xs font-semibold text-neutral-500 p-1 cursor-pointer"
+                        class="text-xs font-semibold text-muted-foreground p-1 cursor-pointer"
                     >
                         Close
                     </button>
@@ -366,7 +366,7 @@ const filterTabs = [
                     id="mobile-drafts-container"
                     class="overflow-y-auto no-scroll flex flex-col gap-2 py-2"
                 >
-                    <div class="text-xs text-neutral-400 text-center py-4">
+                    <div class="text-xs text-muted-foreground text-center py-4">
                         Loading drafts...
                     </div>
                 </div>
@@ -572,10 +572,10 @@ const filterTabs = [
                             const thumb = item.coverImage?.url || GLOBE_THUMB;
 
                             const gradients = [
-                                'bg-gradient-to-br from-[#e0f2fe]/90 via-[#f0f9ff]/70 to-[#dcfce7]/80',
+                                'bg-gradient-to-br from-accent/90 via-accent/70 to-[#dcfce7]/80',
                                 'bg-gradient-to-br from-[#ecfdf5]/90 via-[#f0fdf4]/70 to-[#fdf4ff]/80',
                                 'bg-gradient-to-br from-[#faf5ff]/95 via-[#fdf4ff]/70 to-[#fff7ed]/80',
-                                'bg-gradient-to-br from-[#fff7ed]/95 via-[#fffbeb]/70 to-[#e0f2fe]/80',
+                                'bg-gradient-to-br from-[#fff7ed]/95 via-[#fffbeb]/70 to-accent/80',
                             ];
                             const cardBg = gradients[idx % gradients.length];
 
@@ -594,16 +594,16 @@ const filterTabs = [
                                 'No abstract or description provided.';
 
                             const article = document.createElement('article');
-                            article.className = `paper-card ${cardBg} rounded-[24px] sm:rounded-[28px] border border-neutral-200/70 shadow-[0_4px_20px_rgba(0,0,0,0.06)] flex flex-row overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(0,0,0,0.1)] cursor-pointer group`;
+                            article.className = `paper-card ${cardBg} rounded-[24px] sm:rounded-[28px] border border-border/70 shadow-[0_4px_20px_rgb(16_45_25/0.06)] flex flex-row overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgb(16_45_25/0.1)] cursor-pointer group`;
 
                             article.innerHTML = `
-                <div class="w-[130px] sm:w-[240px] shrink-0 bg-neutral-900 relative overflow-hidden">
+                <div class="w-[130px] sm:w-[240px] shrink-0 bg-brand-dark relative overflow-hidden">
                   <img src="${thumb}" alt="" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
                 </div>
                 <div class="flex-1 p-3.5 sm:p-7 flex flex-col justify-between min-w-0">
                   <div class="flex flex-col gap-1">
                     <div class="flex items-center justify-between gap-1.5">
-                      <span class="inline-block px-2.5 py-0.5 sm:px-3.5 sm:py-1 bg-[#dbeafe] text-[#1d4ed8] rounded-full text-[9.5px] sm:text-[11px] font-bold tracking-wider uppercase shadow-sm">
+                      <span class="inline-block px-2.5 py-0.5 sm:px-3.5 sm:py-1 bg-accent text-primary rounded-full text-[9.5px] sm:text-[11px] font-bold tracking-wider uppercase shadow-sm">
                         ${item.category || 'General'}
                       </span>
                       <span class="text-[9px] sm:text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider ${
@@ -613,29 +613,29 @@ const filterTabs = [
                                 ? 'bg-amber-50 text-amber-600 border border-amber-200/60'
                                 : status === 'REJECTED'
                                   ? 'bg-rose-50 text-rose-600 border border-rose-200/60'
-                                  : 'bg-blue-50 text-blue-600 border border-blue-200/60'
+                                  : 'bg-accent text-primary border border-accent/60'
                       }">
                         ${status}
                       </span>
                     </div>
-                    <a href="/papers/${item.slug || item._id}" class="hover:text-[#1b62f2] transition-colors mt-0.5 sm:mt-1">
-                      <h3 class="text-[14px] sm:text-[19px] font-extrabold text-[#0f172a] group-hover:text-[#1b62f2] leading-[1.3] sm:leading-[1.35] tracking-tight line-clamp-2 transition-colors">
+                    <a href="/papers/${item.slug || item._id}" class="hover:text-primary transition-colors mt-0.5 sm:mt-1">
+                      <h3 class="text-[14px] sm:text-[19px] font-extrabold text-foreground group-hover:text-primary leading-[1.3] sm:leading-[1.35] tracking-tight line-clamp-2 transition-colors">
                         ${item.title || 'Untitled Creation'}
                       </h3>
                     </a>
                   </div>
 
-                  <p class="text-[12px] sm:text-[14px] text-[#475569] leading-[1.4] line-clamp-2 my-1.5 sm:my-2.5 font-normal">
+                  <p class="text-[12px] sm:text-[14px] text-muted-foreground leading-[1.4] line-clamp-2 my-1.5 sm:my-2.5 font-normal">
                     ${finalExcerpt}
                   </p>
 
-                  <div class="flex items-center justify-between text-[11px] sm:text-[12px] text-[#64748b] pt-1.5 sm:pt-2 border-t border-neutral-200/60 flex-wrap font-medium">
+                  <div class="flex items-center justify-between text-[11px] sm:text-[12px] text-muted-foreground pt-1.5 sm:pt-2 border-t border-border/60 flex-wrap font-medium">
                     <div class="flex items-center gap-1.5">
-                      <span class="text-[#0f172a] font-bold">${pubDate}</span>
+                      <span class="text-foreground font-bold">${pubDate}</span>
                       <span>•</span>
                       <span>${item.views || 0} views</span>
                     </div>
-                    <a href="/papers/${item.slug || item._id}" class="text-[#1b62f2] hover:underline font-bold text-xs flex items-center gap-0.5">
+                    <a href="/papers/${item.slug || item._id}" class="text-primary hover:underline font-bold text-xs flex items-center gap-0.5">
                       View →
                     </a>
                   </div>
@@ -652,7 +652,7 @@ const filterTabs = [
                         mobileDraftsContainer.innerHTML = '';
 
                     if (drafts.length === 0) {
-                        const emptyMsg = `<div class="text-xs text-neutral-400 text-center py-6">No saved drafts.</div>`;
+                        const emptyMsg = `<div class="text-xs text-muted-foreground text-center py-6">No saved drafts.</div>`;
                         if (desktopDraftsList)
                             desktopDraftsList.innerHTML = emptyMsg;
                         if (mobileDraftsContainer)
@@ -678,21 +678,21 @@ const filterTabs = [
                         if (desktopDraftsList) {
                             const div = document.createElement('div');
                             div.className =
-                                'draft-item bg-white rounded-2xl p-3.5 shadow-[0_1px_3px_rgba(0,0,0,0.02)] border border-neutral-200/40 flex flex-col gap-2 shrink-0 hover:bg-[#e8f0fe] transition-colors cursor-pointer group';
+                                'draft-item bg-card rounded-2xl p-3.5 shadow-[0_1px_3px_rgb(16_45_25/0.02)] border border-border/40 flex flex-col gap-2 shrink-0 hover:bg-accent transition-colors cursor-pointer group';
                             div.innerHTML = `
                 <div class="flex items-start gap-3">
-                  <img src="${draft.coverImage?.url || GLOBE_THUMB}" alt="" class="w-10 h-10 rounded-xl object-cover shrink-0 bg-[#0f172a]" />
+                  <img src="${draft.coverImage?.url || GLOBE_THUMB}" alt="" class="w-10 h-10 rounded-xl object-cover shrink-0 bg-brand-dark" />
                   <div class="flex flex-col min-w-0 flex-1">
                     <div class="flex items-center gap-1.5 mb-0.5">
-                      <span class="text-[9px] font-extrabold px-1.5 py-0.5 rounded ${isBlog ? 'bg-purple-100 text-purple-700' : 'bg-blue-100 text-blue-700'}">${isBlog ? 'BLOG' : 'RESEARCH'}</span>
-                      <span class="text-[10px] text-[#888] font-medium leading-tight truncate">${draft.category || 'General'}</span>
+                      <span class="text-[9px] font-extrabold px-1.5 py-0.5 rounded ${isBlog ? 'bg-purple-100 text-purple-700' : 'bg-accent text-accent-foreground'}">${isBlog ? 'BLOG' : 'RESEARCH'}</span>
+                      <span class="text-[10px] text-muted-foreground font-medium leading-tight truncate">${draft.category || 'General'}</span>
                     </div>
-                    <h4 class="text-[12.5px] font-semibold text-[#111] group-hover:text-[#1b62f2] leading-tight line-clamp-1 transition-colors">${draft.title || (isBlog ? 'Untitled Blog' : 'Untitled Manuscript')}</h4>
+                    <h4 class="text-[12.5px] font-semibold text-foreground group-hover:text-primary leading-tight line-clamp-1 transition-colors">${draft.title || (isBlog ? 'Untitled Blog' : 'Untitled Manuscript')}</h4>
                   </div>
                 </div>
-                <div class="flex items-center justify-between text-[11px] pt-1.5 border-t border-neutral-100">
-                  <span class="text-[#1b62f2] font-bold group-hover:underline">Continue writing →</span>
-                  <span class="text-[#999] text-[10px]">${edited}</span>
+                <div class="flex items-center justify-between text-[11px] pt-1.5 border-t border-border">
+                  <span class="text-primary font-bold group-hover:underline">Continue writing →</span>
+                  <span class="text-muted-foreground text-[10px]">${edited}</span>
                 </div>
               `;
                             div.onclick = () => {
@@ -722,16 +722,16 @@ const filterTabs = [
                         if (mobileDraftsContainer) {
                             const mDiv = document.createElement('div');
                             mDiv.className =
-                                'bg-white rounded-2xl p-3 shadow-sm border border-neutral-200/60 flex flex-col gap-1.5 cursor-pointer active:bg-neutral-50';
+                                'bg-card rounded-2xl p-3 shadow-sm border border-border/60 flex flex-col gap-1.5 cursor-pointer active:bg-muted';
                             mDiv.innerHTML = `
                 <div class="flex items-center gap-1.5">
-                  <span class="text-[9px] font-extrabold px-1.5 py-0.5 rounded ${isBlog ? 'bg-purple-100 text-purple-700' : 'bg-blue-100 text-blue-700'}">${isBlog ? 'BLOG' : 'RESEARCH'}</span>
-                  <span class="text-[10px] font-bold text-neutral-500">${draft.category || 'General'}</span>
+                  <span class="text-[9px] font-extrabold px-1.5 py-0.5 rounded ${isBlog ? 'bg-purple-100 text-purple-700' : 'bg-accent text-accent-foreground'}">${isBlog ? 'BLOG' : 'RESEARCH'}</span>
+                  <span class="text-[10px] font-bold text-muted-foreground">${draft.category || 'General'}</span>
                 </div>
-                <h4 class="text-xs font-bold text-neutral-900 line-clamp-1">${draft.title || 'Untitled Creation'}</h4>
-                <div class="flex items-center justify-between pt-1.5 border-t border-neutral-100 text-xs">
-                  <span class="text-[10px] text-neutral-400">${edited}</span>
-                  <span class="text-[#1b62f2] font-bold text-xs">Edit Draft →</span>
+                <h4 class="text-xs font-bold text-foreground line-clamp-1">${draft.title || 'Untitled Creation'}</h4>
+                <div class="flex items-center justify-between pt-1.5 border-t border-border text-xs">
+                  <span class="text-[10px] text-muted-foreground">${edited}</span>
+                  <span class="text-primary font-bold text-xs">Edit Draft →</span>
                 </div>
               `;
                             mDiv.onclick = () => {
@@ -804,46 +804,46 @@ const filterTabs = [
                         activeStatus = tab.getAttribute('data-status') || 'ALL';
                         filterTabs.forEach((t) => {
                             t.classList.remove(
-                                'bg-[#1b62f2]',
+                                'bg-primary',
                                 'text-white',
-                                'shadow-[0_2px_8px_rgba(27,98,242,0.25)]',
+                                'shadow-[0_2px_8px_rgb(47_122_64/0.25)]',
                                 'border-transparent',
                             );
                             t.classList.add(
-                                'bg-white',
-                                'text-[#1a1a1a]',
-                                'hover:bg-[#e8f0fe]',
-                                'hover:text-[#1b62f2]',
+                                'bg-card',
+                                'text-foreground',
+                                'hover:bg-accent',
+                                'hover:text-primary',
                                 'border',
-                                'border-neutral-200/60',
-                                'shadow-[0_1px_2px_rgba(0,0,0,0.02)]',
+                                'border-border/60',
+                                'shadow-[0_1px_2px_rgb(16_45_25/0.02)]',
                             );
                             t.querySelector(
                                 '.filter-count-badge',
                             )?.classList.replace(
                                 'text-white/80',
-                                'text-[#888]',
+                                'text-muted-foreground',
                             );
                         });
 
                         tab.classList.remove(
-                            'bg-white',
-                            'text-[#1a1a1a]',
-                            'hover:bg-[#e8f0fe]',
-                            'hover:text-[#1b62f2]',
+                            'bg-card',
+                            'text-foreground',
+                            'hover:bg-accent',
+                            'hover:text-primary',
                             'border',
-                            'border-neutral-200/60',
-                            'shadow-[0_1px_2px_rgba(0,0,0,0.02)]',
+                            'border-border/60',
+                            'shadow-[0_1px_2px_rgb(16_45_25/0.02)]',
                         );
                         tab.classList.add(
-                            'bg-[#1b62f2]',
+                            'bg-primary',
                             'text-white',
-                            'shadow-[0_2px_8px_rgba(27,98,242,0.25)]',
+                            'shadow-[0_2px_8px_rgb(47_122_64/0.25)]',
                             'border-transparent',
                         );
                         tab.querySelector(
                             '.filter-count-badge',
-                        )?.classList.replace('text-[#888]', 'text-white/80');
+                        )?.classList.replace('text-muted-foreground', 'text-white/80');
 
                         renderCards();
                     };

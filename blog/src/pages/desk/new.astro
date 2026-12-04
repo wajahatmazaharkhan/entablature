@@ -34,7 +34,7 @@ const categories = [
 ---
 
 <!doctype html>
-<html lang="en" class="bg-[#eceef1]">
+<html lang="en" class="bg-background">
   <head>
     <meta charset="UTF-8" />
     <meta
@@ -65,7 +65,7 @@ const categories = [
       }
       html,
       body {
-        background-color: #eceef1 !important;
+        background-color: var(--background) !important;
         margin: 0;
         padding: 0;
         -webkit-tap-highlight-color: transparent;
@@ -86,13 +86,13 @@ const categories = [
           system-ui,
           -apple-system,
           sans-serif;
-        color: #111827;
+        color: var(--brand-dark);
         outline: none !important;
       }
 
       .canvas-editor[contenteditable]:empty:before {
         content: attr(data-placeholder);
-        color: #9ca3af;
+        color: var(--muted-foreground);
         pointer-events: none;
         display: block;
       }
@@ -115,7 +115,7 @@ const categories = [
         min-height: 380px !important;
         font-size: 15px !important;
         line-height: 1.65 !important;
-        color: #1f2937 !important;
+        color: var(--brand-dark) !important;
         outline: none !important;
       }
       @media (min-width: 640px) {
@@ -127,14 +127,14 @@ const categories = [
       }
       .ql-editor.ql-blank::before {
         left: 0 !important;
-        color: #9ca3af !important;
+        color: var(--muted-foreground) !important;
         font-style: normal !important;
       }
 
       .ql-editor strong,
       .ql-editor b {
         font-weight: 800 !important;
-        color: #000000 !important;
+        color: var(--brand-dark) !important;
       }
       .ql-editor em,
       .ql-editor i {
@@ -191,7 +191,7 @@ const categories = [
         margin: 8px 0;
         max-width: 100%;
         display: block;
-        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+        box-shadow: 0 4px 18px rgb(16 45 25 / 0.06);
         cursor: pointer;
         transition:
           transform 0.15s ease,
@@ -199,19 +199,19 @@ const categories = [
       }
       .ql-editor img:hover {
         box-shadow:
-          0 0 0 2px #1b62f2,
-          0 4px 20px rgba(0, 0, 0, 0.1);
+          0 0 0 2px var(--primary),
+          0 4px 20px rgb(16 45 25 / 0.1);
       }
       .ql-editor blockquote {
-        border-left: 3px solid #1b62f2 !important;
+        border-left: 3px solid var(--primary) !important;
         padding-left: 0.85rem !important;
-        color: #4b5563 !important;
+        color: var(--muted-foreground) !important;
         font-style: italic !important;
         margin: 0.8em 0 !important;
         display: block !important;
       }
       .ql-editor a {
-        color: #1b62f2 !important;
+        color: var(--primary) !important;
         text-decoration: underline !important;
       }
       .ql-editor ol {
@@ -298,7 +298,7 @@ const categories = [
     </style>
   </head>
   <body
-    class="bg-[#eceef1] text-[#111] antialiased min-h-screen flex flex-col font-sans select-none relative"
+    class="bg-background text-foreground antialiased min-h-screen flex flex-col font-sans select-none relative"
     data-api-url={API_URL}
     data-author-id={authorId}
   >
@@ -308,10 +308,10 @@ const categories = [
       class="flex-1 w-full flex flex-col items-center justify-start px-2 sm:px-4 pb-48 pt-1 sm:pt-2"
     >
       <div
-        class="bg-white rounded-[22px] sm:rounded-[36px] overflow-hidden shadow-[0_2px_14px_rgba(0,0,0,0.03)] border border-neutral-200/80 w-full max-w-[800px] flex flex-col relative min-h-[600px] sm:min-h-[720px]"
+        class="bg-card rounded-[22px] sm:rounded-[36px] overflow-hidden shadow-[0_2px_14px_rgb(16_45_25/0.03)] border border-border/80 w-full max-w-[800px] flex flex-col relative min-h-[600px] sm:min-h-[720px]"
       >
         <div
-          class="relative w-full h-[170px] sm:h-[300px] bg-neutral-900 overflow-hidden group"
+          class="relative w-full h-[170px] sm:h-[300px] bg-brand-dark overflow-hidden group"
         >
           <img
             id="cover-avatar-preview"
@@ -329,7 +329,7 @@ const categories = [
             >
             <label
               for="cover-file-input"
-              class="px-3 py-1.5 sm:px-4 sm:py-2 bg-white/90 hover:bg-white text-neutral-900 rounded-full text-xs font-bold shadow-md cursor-pointer transition active:scale-95 backdrop-blur-sm flex items-center gap-1.5 z-20"
+              class="px-3 py-1.5 sm:px-4 sm:py-2 bg-card/90 hover:bg-card text-foreground rounded-full text-xs font-bold shadow-md cursor-pointer transition active:scale-95 backdrop-blur-sm flex items-center gap-1.5 z-20"
             >
               <svg
                 class="w-3.5 h-3.5"
@@ -364,7 +364,7 @@ const categories = [
           >
             <h2
               id="heading-title"
-              class="text-xl sm:text-4xl font-extrabold text-black tracking-tight leading-tight transition-all duration-200"
+              class="text-xl sm:text-4xl font-extrabold text-foreground tracking-tight leading-tight transition-all duration-200"
             >
               Title
             </h2>
@@ -372,7 +372,7 @@ const categories = [
               id="field-title"
               contenteditable="true"
               data-placeholder="Give your research a clear, compelling title..."
-              class="canvas-editor text-base sm:text-lg text-neutral-800 font-medium py-1 select-text"
+              class="canvas-editor text-base sm:text-lg text-foreground font-medium py-1 select-text"
             >
             </div>
           </section>
@@ -380,11 +380,11 @@ const categories = [
           <!-- GITHUB-STYLE STACKED LINE-BY-LINE CONTRIBUTORS SECTION WITH AUTO-FILL AND SELECTION -->
           <section
             id="section-co-authors"
-            class="flex flex-col gap-2.5 pt-3 pb-3 border-y border-neutral-100 relative"
+            class="flex flex-col gap-2.5 pt-3 pb-3 border-y border-border relative"
           >
             <div class="flex items-center justify-between">
-              <label class="text-xs font-bold text-neutral-900 flex items-center gap-2">
-                <div class="w-6 h-6 rounded-lg bg-blue-50 text-[#1b62f2] flex items-center justify-center shrink-0">
+              <label class="text-xs font-bold text-foreground flex items-center gap-2">
+                <div class="w-6 h-6 rounded-lg bg-accent text-primary flex items-center justify-center shrink-0">
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
                 </div>
                 <span>Co-Authors / Contributors</span>
@@ -393,7 +393,7 @@ const categories = [
 
             <div
               id="co-authors-wrapper"
-              class="flex flex-col gap-2 p-2.5 bg-neutral-50 hover:bg-neutral-100/60 focus-within:bg-white focus-within:border-[#1b62f2] focus-within:ring-4 focus-within:ring-blue-500/10 rounded-2xl border border-neutral-200/90 transition-all duration-200 min-h-[56px] cursor-text relative"
+              class="flex flex-col gap-2 p-2.5 bg-muted hover:bg-muted/60 focus-within:bg-card focus-within:border-primary focus-within:ring-4 focus-within:ring-primary/10 rounded-2xl border border-border/90 transition-all duration-200 min-h-[56px] cursor-text relative"
             >
               <div id="selected-authors-container" class="flex flex-col gap-1.5 w-full">
                 <!-- Stacked contributor rows injected here dynamically -->
@@ -403,7 +403,7 @@ const categories = [
                   type="text"
                   id="author-search-input"
                   placeholder="Search database by username or email (or press Enter)..."
-                  class="bg-transparent text-xs sm:text-sm text-neutral-800 placeholder-neutral-400 focus:outline-none w-full py-1"
+                  class="bg-transparent text-xs sm:text-sm text-foreground placeholder:text-muted-foreground focus:outline-none w-full py-1"
                   autocomplete="off"
                 />
               </div>
@@ -412,15 +412,15 @@ const categories = [
             <!-- Suggestions Dropdown Box -->
             <div
               id="author-suggestions-dropdown"
-              class="hidden absolute left-0 right-0 top-[calc(100%+4px)] bg-white rounded-2xl shadow-[0_10px_30px_rgba(0,0,0,0.08)] border border-neutral-200 max-h-56 overflow-y-auto z-50 divide-y divide-neutral-100 p-1"
+              class="hidden absolute left-0 right-0 top-[calc(100%+4px)] bg-card rounded-2xl shadow-[0_10px_30px_rgb(16_45_25/0.08)] border border-border max-h-56 overflow-y-auto z-50 divide-y divide-neutral-100 p-1"
             >
             </div>
           </section>
 
           <!-- SIR'S REQUIREMENT: KEYWORD-DRIVEN SEO META TAG INPUT FIELD -->
           <section id="section-seo-keywords" class="flex flex-col gap-1.5 pt-1 pb-1">
-            <label for="field-seo-keywords" class="text-xs font-bold text-neutral-900 flex items-center gap-2">
-              <div class="w-6 h-6 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+            <label for="field-seo-keywords" class="text-xs font-bold text-foreground flex items-center gap-2">
+              <div class="w-6 h-6 rounded-lg bg-accent text-primary flex items-center justify-center shrink-0">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/></svg>
               </div>
               <span>Keywords</span>
@@ -429,10 +429,10 @@ const categories = [
               type="text"
               id="field-seo-keywords"
               placeholder="e.g., diplomacy, cyber governance, policy simulation (comma separated)"
-              class="px-3.5 py-2.5 bg-neutral-50 hover:bg-neutral-100/60 focus:bg-white text-xs sm:text-sm text-neutral-800 placeholder-neutral-400 rounded-2xl border border-neutral-200/90 focus:outline-none focus:ring-4 focus:ring-blue-500/10 focus:border-[#1b62f2] transition-all"
+              class="px-3.5 py-2.5 bg-muted hover:bg-muted/60 focus:bg-card text-xs sm:text-sm text-foreground placeholder:text-muted-foreground rounded-2xl border border-border/90 focus:outline-none focus:ring-4 focus:ring-primary/10 focus:border-primary transition-all"
               autocomplete="off"
             />
-            <span class="text-[11px] text-neutral-400 font-medium pl-1">These keywords generate custom meta tags to optimize search engine ranking.</span>
+            <span class="text-[11px] text-muted-foreground font-medium pl-1">These keywords generate custom meta tags to optimize search engine ranking.</span>
           </section>
 
           <section
@@ -441,7 +441,7 @@ const categories = [
           >
             <h2
               id="heading-abstract"
-              class="text-xl sm:text-4xl font-extrabold text-black tracking-tight leading-tight transition-all duration-200"
+              class="text-xl sm:text-4xl font-extrabold text-foreground tracking-tight leading-tight transition-all duration-200"
             >
               Abstract
             </h2>
@@ -449,7 +449,7 @@ const categories = [
               id="field-excerpt"
               contenteditable="true"
               data-placeholder="Summarize your research in a few sentences..."
-              class="canvas-editor text-sm sm:text-[15px] text-neutral-600 leading-relaxed py-1 select-text"
+              class="canvas-editor text-sm sm:text-[15px] text-muted-foreground leading-relaxed py-1 select-text"
             >
             </div>
           </section>
@@ -459,13 +459,13 @@ const categories = [
               <div class="flex items-center gap-2 sm:gap-3">
                 <h2
                   id="content-heading-text"
-                  class="text-xl sm:text-4xl font-extrabold text-black tracking-tight leading-tight transition-all duration-200"
+                  class="text-xl sm:text-4xl font-extrabold text-foreground tracking-tight leading-tight transition-all duration-200"
                 >
                   Content
                 </h2>
                 <span
                   id="blog-word-counter"
-                  class="text-[11px] sm:text-xs font-semibold px-2 py-0.5 rounded-full bg-neutral-100 text-neutral-500 hidden"
+                  class="text-[11px] sm:text-xs font-semibold px-2 py-0.5 rounded-full bg-muted text-muted-foreground hidden"
                   >0 / 3,000 words</span
                 >
               </div>
@@ -473,7 +473,7 @@ const categories = [
               <div class="flex items-center gap-1.5 sm:gap-2">
                 <label
                   for="inline-img-file"
-                  class="flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-[#f0f3fa] hover:bg-[#e4ebfa] text-xs font-semibold text-[#1b62f2] cursor-pointer transition active:scale-95"
+                  class="flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-accent hover:bg-accent text-xs font-semibold text-primary cursor-pointer transition active:scale-95"
                 >
                   <svg
                     class="w-3.5 h-3.5"
@@ -527,13 +527,13 @@ const categories = [
 
               <div
                 id="media-action-bar"
-                class="hidden absolute z-30 items-center gap-1.5 bg-white/95 backdrop-blur-md px-2.5 py-1 rounded-full shadow-[0_4px_20px_rgba(0,0,0,0.14)] border border-neutral-200/80 transition-all duration-150 select-none pointer-events-auto"
+                class="hidden absolute z-30 items-center gap-1.5 bg-card/95 backdrop-blur-md px-2.5 py-1 rounded-full shadow-[0_4px_20px_rgb(16_45_25/0.14)] border border-border/80 transition-all duration-150 select-none pointer-events-auto"
               >
                 <div
-                  class="flex items-center gap-1.5 text-[11px] font-semibold text-neutral-500 border-r border-neutral-200/80 pr-2"
+                  class="flex items-center gap-1.5 text-[11px] font-semibold text-muted-foreground border-r border-border/80 pr-2"
                 >
                   <svg
-                    class="w-3.5 h-3.5 text-neutral-400"
+                    class="w-3.5 h-3.5 text-muted-foreground"
                     fill="none"
                     stroke="currentColor"
                     stroke-width="2"
@@ -550,7 +550,7 @@ const categories = [
                 <button
                   type="button"
                   id="btn-delete-active-media"
-                  class="flex items-center gap-1 px-2 py-0.5 rounded-full hover:bg-rose-50 text-neutral-600 hover:text-rose-600 text-xs font-semibold transition active:scale-95 cursor-pointer"
+                  class="flex items-center gap-1 px-2 py-0.5 rounded-full hover:bg-rose-50 text-muted-foreground hover:text-rose-600 text-xs font-semibold transition active:scale-95 cursor-pointer"
                   title="Remove Image"
                 >
                   <svg
@@ -574,11 +574,11 @@ const categories = [
 
           <section
             id="section-research-pdfs"
-            class="flex flex-col gap-3 pt-5 border-t border-neutral-100"
+            class="flex flex-col gap-3 pt-5 border-t border-border"
           >
             <div class="flex items-center justify-between">
               <h3
-                class="text-sm font-bold text-neutral-900 flex items-center gap-2"
+                class="text-sm font-bold text-foreground flex items-center gap-2"
               >
                 <svg
                   class="w-4 h-4 text-rose-500"
@@ -592,7 +592,7 @@ const categories = [
               </h3>
               <span
                 id="pdf-count-badge"
-                class="text-[11px] font-bold text-neutral-400">0 / 3 PDFs</span
+                class="text-[11px] font-bold text-muted-foreground">0 / 3 PDFs</span
               >
             </div>
 
@@ -600,7 +600,7 @@ const categories = [
               <label
                 id="pdf-upload-btn"
                 for="pdf-input"
-                class="px-3.5 py-2 rounded-xl bg-neutral-50 hover:bg-neutral-100 border border-neutral-200 text-xs font-semibold text-neutral-700 flex items-center gap-1.5 cursor-pointer transition active:scale-95"
+                class="px-3.5 py-2 rounded-xl bg-muted hover:bg-muted border border-border text-xs font-semibold text-foreground flex items-center gap-1.5 cursor-pointer transition active:scale-95"
               >
                 <svg
                   class="w-3.5 h-3.5 text-rose-600"
@@ -626,13 +626,13 @@ const categories = [
           </section>
 
           <div
-            class="flex items-center justify-between pt-5 border-t border-gray-100 mt-1"
+            class="flex items-center justify-between pt-5 border-t border-border mt-1"
           >
 
             <button
               type="button"
               id="publish-btn"
-              class="flex items-center gap-2 bg-[#111] hover:bg-black text-white text-xs font-bold px-5 sm:px-6 py-2.5 sm:py-3 rounded-full transition-colors shadow-sm disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer active:scale-95"
+              class="flex items-center gap-2 bg-brand-dark hover:bg-brand-deep text-white text-xs font-bold px-5 sm:px-6 py-2.5 sm:py-3 rounded-full transition-colors shadow-sm disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer active:scale-95"
             >
               <span id="publish-btn-text">Submit for Review</span>
               <svg
@@ -654,12 +654,12 @@ const categories = [
 
     <div
       id="quick-scroll-nav"
-      class="fixed right-3 sm:right-6 bottom-24 sm:bottom-6 z-40 flex flex-col items-center gap-1.5 bg-white/90 hover:bg-white backdrop-blur-lg p-1.5 rounded-full shadow-[0_6px_22px_rgba(0,0,0,0.12)] border border-neutral-200/90 transition-all duration-200"
+      class="fixed right-3 sm:right-6 bottom-24 sm:bottom-6 z-40 flex flex-col items-center gap-1.5 bg-card/90 hover:bg-card backdrop-blur-lg p-1.5 rounded-full shadow-[0_6px_22px_rgb(16_45_25/0.12)] border border-border/90 transition-all duration-200"
     >
       <button
         type="button"
         id="btn-scroll-top"
-        class="w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-neutral-600 hover:text-[#1b62f2] hover:bg-blue-50/70 transition-all active:scale-90 cursor-pointer"
+        class="w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-muted-foreground hover:text-primary hover:bg-accent/70 transition-all active:scale-90 cursor-pointer"
         title="Scroll to Top"
         aria-label="Scroll to Top"
       >
@@ -675,12 +675,12 @@ const categories = [
         </svg>
       </button>
 
-      <div class="w-3.5 h-px bg-neutral-200"></div>
+      <div class="w-3.5 h-px bg-border"></div>
 
       <button
         type="button"
         id="btn-scroll-bottom"
-        class="w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-neutral-600 hover:text-[#1b62f2] hover:bg-blue-50/70 transition-all active:scale-90 cursor-pointer"
+        class="w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-muted-foreground hover:text-primary hover:bg-accent/70 transition-all active:scale-90 cursor-pointer"
         title="Scroll to Bottom"
         aria-label="Scroll to Bottom"
       >
@@ -858,17 +858,17 @@ const categories = [
                 "w-2 h-2 rounded-full bg-amber-500 animate-pulse shrink-0";
             }
             if (catBtn) {
-              catBtn.classList.remove("border-neutral-200/80");
+              catBtn.classList.remove("border-border/80");
               catBtn.classList.add("border-amber-400", "bg-amber-50/50");
             }
           } else {
             if (catLabel) {
               catLabel.textContent = cat;
               catLabel.className =
-                "text-neutral-900 font-semibold text-[11px] sm:text-xs";
+                "text-foreground font-semibold text-[11px] sm:text-xs";
             }
             if (catDot) {
-              catDot.className = "w-2 h-2 rounded-full bg-[#1b62f2] shrink-0";
+              catDot.className = "w-2 h-2 rounded-full bg-primary shrink-0";
             }
             if (catBtn) {
               catBtn.classList.remove(
@@ -876,7 +876,7 @@ const categories = [
                 "bg-amber-50/50",
                 "animate-shake",
               );
-              catBtn.classList.add("border-neutral-200/80");
+              catBtn.classList.add("border-border/80");
             }
           }
         }
@@ -973,13 +973,13 @@ const categories = [
 
           selectedCoAuthors.forEach((authorObj, idx) => {
             const rowItem = document.createElement("div");
-            rowItem.className = "author-chip group flex items-center justify-between w-full bg-white hover:bg-blue-50/50 px-3 py-2 rounded-xl text-xs font-semibold text-neutral-800 border border-neutral-200/80 shadow-xs transition-all";
+            rowItem.className = "author-chip group flex items-center justify-between w-full bg-card hover:bg-accent/50 px-3 py-2 rounded-xl text-xs font-semibold text-foreground border border-border/80 shadow-xs transition-all";
             rowItem.innerHTML = `
               <div class="flex items-center gap-2.5 min-w-0">
-                <div class="w-6 h-6 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center font-extrabold text-[11px] shrink-0">${authorObj.name.charAt(0).toUpperCase()}</div>
+                <div class="w-6 h-6 rounded-full bg-accent text-accent-foreground flex items-center justify-center font-extrabold text-[11px] shrink-0">${authorObj.name.charAt(0).toUpperCase()}</div>
                 <span class="truncate">${authorObj.name}</span>
               </div>
-              <button type="button" class="remove-author-btn text-neutral-400 hover:text-rose-600 font-bold p-1 cursor-pointer transition-colors" data-idx="${idx}" title="Remove contributor">
+              <button type="button" class="remove-author-btn text-muted-foreground hover:text-rose-600 font-bold p-1 cursor-pointer transition-colors" data-idx="${idx}" title="Remove contributor">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
               </button>
             `;
@@ -1023,7 +1023,7 @@ const categories = [
 
                 authorSuggestionsDropdown.innerHTML = "";
                 if (!Array.isArray(users) || users.length === 0) {
-                  authorSuggestionsDropdown.innerHTML = `<div class="p-3 text-xs text-neutral-400 text-center font-medium">Press enter to add contributor</div>`;
+                  authorSuggestionsDropdown.innerHTML = `<div class="p-3 text-xs text-muted-foreground text-center font-medium">Press enter to add contributor</div>`;
                 } else {
                   users.forEach((u: any) => {
                     const identifier = u.name || u.email || "Contributor";
@@ -1032,16 +1032,16 @@ const categories = [
                     if (selectedCoAuthors.some(a => a.id === userId || a.name === identifier)) return;
 
                     const item = document.createElement("div");
-                    item.className = "p-2.5 hover:bg-blue-50 cursor-pointer flex items-center justify-between text-xs transition rounded-xl";
+                    item.className = "p-2.5 hover:bg-accent cursor-pointer flex items-center justify-between text-xs transition rounded-xl";
                     item.innerHTML = `
                       <div class="flex items-center gap-2.5 min-w-0">
-                        <div class="w-7 h-7 rounded-full bg-neutral-900 text-white flex items-center justify-center font-bold text-xs shrink-0">${identifier.charAt(0).toUpperCase()}</div>
+                        <div class="w-7 h-7 rounded-full bg-brand-dark text-white flex items-center justify-center font-bold text-xs shrink-0">${identifier.charAt(0).toUpperCase()}</div>
                         <div class="flex flex-col min-w-0">
-                          <span class="font-bold text-neutral-900 truncate">${identifier}</span>
-                          <span class="text-neutral-400 text-[11px] truncate">${emailDisplay}</span>
+                          <span class="font-bold text-foreground truncate">${identifier}</span>
+                          <span class="text-muted-foreground text-[11px] truncate">${emailDisplay}</span>
                         </div>
                       </div>
-                      <span class="text-[11px] font-bold text-white bg-[#1b62f2] px-2.5 py-1 rounded-lg shrink-0">Add +</span>
+                      <span class="text-[11px] font-bold text-white bg-primary px-2.5 py-1 rounded-lg shrink-0">Add +</span>
                     `;
                     item.onclick = (ev) => {
                       ev.stopPropagation();
@@ -1157,7 +1157,7 @@ const categories = [
                       "text-xs font-bold px-2 py-0.5 rounded-full bg-rose-50 text-rose-600 border border-rose-200";
                   } else {
                     counter.className =
-                      "text-xs font-semibold px-2 py-0.5 rounded-full bg-neutral-100 text-neutral-500";
+                      "text-xs font-semibold px-2 py-0.5 rounded-full bg-muted text-muted-foreground";
                   }
                 }
 
@@ -1499,16 +1499,16 @@ const categories = [
           canvas.height = 380;
 
           const palette = [
-            "rgba(27, 98, 242, 0.85)",
-            "rgba(16, 185, 129, 0.85)",
-            "rgba(245, 158, 11, 0.85)",
-            "rgba(239, 68, 68, 0.85)",
-            "rgba(139, 92, 246, 0.85)",
-            "rgba(236, 72, 153, 0.85)",
-            "rgba(14, 165, 233, 0.85)",
-            "rgba(100, 116, 139, 0.85)",
-            "rgba(99, 102, 241, 0.85)",
-            "rgba(20, 184, 166, 0.85)"
+            "rgb(47 122 64 / 0.85)",
+            "rgb(16 185 129 / 0.85)",
+            "rgb(245 158 11 / 0.85)",
+            "rgb(239 68 68 / 0.85)",
+            "rgb(139 92 246 / 0.85)",
+            "rgb(236 72 153 / 0.85)",
+            "rgb(14 165 233 / 0.85)",
+            "rgb(100 116 139 / 0.85)",
+            "rgb(47 122 64 / 0.85)",
+            "rgb(20 184 166 / 0.85)"
           ];
 
           const rowCategoryName = headerRow[labelColIdx] || "Row / Category";
@@ -1525,8 +1525,8 @@ const categories = [
                 {
                   label: columnMetricName,
                   data: data,
-                  backgroundColor: isRadialChart ? palette : (chartType === "bar" ? "rgba(27, 98, 242, 0.85)" : palette),
-                  borderColor: chartType === "line" || chartType === "radar" ? "rgba(27, 98, 242, 1)" : "#ffffff",
+                  backgroundColor: isRadialChart ? palette : (chartType === "bar" ? "rgb(47 122 64 / 0.85)" : palette),
+                  borderColor: chartType === "line" || chartType === "radar" ? "rgb(47 122 64 / 1)" : "#ffffff",
                   borderWidth: chartType === "line" || chartType === "radar" ? 3 : 1.5,
                   borderRadius: chartType === "bar" ? 6 : 0,
                   fill: chartType === "line" || chartType === "radar",
@@ -1546,7 +1546,7 @@ const categories = [
                     weight: "bold",
                     family: "'Plus Jakarta Sans', sans-serif",
                   },
-                  color: "#0f172a",
+                  color: "#17211b",
                   padding: { top: 14, bottom: 14 },
                 },
                 legend: {
@@ -1558,14 +1558,14 @@ const categories = [
               scales: !isRadialChart
                 ? {
                     x: {
-                      title: { display: true, text: rowCategoryName, color: "#334155", font: { weight: "bold", size: 11 } },
+                      title: { display: true, text: rowCategoryName, color: "#4b5a50", font: { weight: "bold", size: 11 } },
                       grid: { display: false },
-                      ticks: { color: "#475569", font: { size: 10 }, maxRotation: 40, minRotation: 0 },
+                      ticks: { color: "#4b5a50", font: { size: 10 }, maxRotation: 40, minRotation: 0 },
                     },
                     y: {
-                      title: { display: true, text: columnMetricName, color: "#334155", font: { weight: "bold", size: 11 } },
-                      grid: { color: "#f1f5f9" },
-                      ticks: { color: "#64748b", font: { size: 11 } },
+                      title: { display: true, text: columnMetricName, color: "#4b5a50", font: { weight: "bold", size: 11 } },
+                      grid: { color: "#dce5de" },
+                      ticks: { color: "#4b5a50", font: { size: 11 } },
                     },
                   }
                 : {},
@@ -1835,14 +1835,14 @@ const categories = [
           pdfAttachments.forEach((file, index) => {
             const item = document.createElement("div");
             item.className =
-              "flex items-center justify-between p-3 rounded-2xl bg-white border border-neutral-200/80 text-xs shadow-sm";
+              "flex items-center justify-between p-3 rounded-2xl bg-card border border-border/80 text-xs shadow-sm";
             item.innerHTML = `
               <div class="flex items-center gap-2.5 min-w-0 pr-2">
                 <svg class="w-4 h-4 text-rose-500 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.49 2 2 6.49 2 12s4.49 10 10 10 10-4.49 10-10S17.51 2 12 2zm-1 15v-4H8l4-5 4 5h-3v4h-2z"/></svg>
-                <span class="truncate font-semibold text-neutral-800">${file.name}</span>
-                <span class="text-[11px] text-neutral-400 font-normal shrink-0">(${(file.size / 1024).toFixed(0)} KB)</span>
+                <span class="truncate font-semibold text-foreground">${file.name}</span>
+                <span class="text-[11px] text-muted-foreground font-normal shrink-0">(${(file.size / 1024).toFixed(0)} KB)</span>
               </div>
-              <button type="button" class="remove-pdf-btn text-neutral-400 hover:text-rose-600 font-bold p-1 cursor-pointer" data-idx="${index}">✕</button>
+              <button type="button" class="remove-pdf-btn text-muted-foreground hover:text-rose-600 font-bold p-1 cursor-pointer" data-idx="${index}">✕</button>
             `;
             filesListContainer.appendChild(item);
           });

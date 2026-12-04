@@ -27,25 +27,25 @@ const crossTile = (stroke: string) => {
 // Accent colours — swap these RGB triplets to match your brand
 const themes = {
     light: {
-        fine: fineTile('rgba(76,76,76,0.13)'),
-        cross: crossTile('rgba(76,76,76,0.16)'),
-        fineBright: fineTile('rgba(99,102,241,0.40)'),
-        crossBright: crossTile('rgba(99,102,241,0.85)'),
+        fine: fineTile('rgba(47,122,64,0.13)'),
+        cross: crossTile('rgba(47,122,64,0.16)'),
+        fineBright: fineTile('rgb(47 122 64 / 0.40)'),
+        crossBright: crossTile('rgb(47 122 64 / 0.85)'),
         glow: [
-            'radial-gradient(60% 55% at 50% 0%, rgba(99,102,241,0.22) 0%, transparent 70%)',
-            'radial-gradient(35% 40% at 10% 6%, rgba(56,189,248,0.16) 0%, transparent 70%)',
-            'radial-gradient(35% 40% at 90% 6%, rgba(217,70,239,0.14) 0%, transparent 70%)',
+            'radial-gradient(60% 55% at 50% 0%, rgb(47 122 64 / 0.22) 0%, transparent 70%)',
+            'radial-gradient(35% 40% at 10% 6%, rgb(29 74 41 / 0.16) 0%, transparent 70%)',
+            'radial-gradient(35% 40% at 90% 6%, rgb(47 122 64 / 0.14) 0%, transparent 70%)',
         ].join(', '),
     },
     dark: {
-        fine: fineTile('rgba(255,255,255,0.14)'),
-        cross: crossTile('rgba(255,255,255,0.16)'),
-        fineBright: fineTile('rgba(165,180,252,0.45)'),
-        crossBright: crossTile('rgba(199,210,254,0.95)'),
+        fine: fineTile('rgba(111,207,131,0.14)'),
+        cross: crossTile('rgba(111,207,131,0.16)'),
+        fineBright: fineTile('rgba(111,207,131,0.45)'),
+        crossBright: crossTile('rgba(111,207,131,0.95)'),
         glow: [
-            'radial-gradient(60% 55% at 50% 0%, rgba(129,140,248,0.30) 0%, transparent 70%)',
-            'radial-gradient(35% 40% at 10% 6%, rgba(56,189,248,0.20) 0%, transparent 70%)',
-            'radial-gradient(35% 40% at 90% 6%, rgba(217,70,239,0.18) 0%, transparent 70%)',
+            'radial-gradient(60% 55% at 50% 0%, rgb(111 207 131 / 0.30) 0%, transparent 70%)',
+            'radial-gradient(35% 40% at 10% 6%, rgb(111 207 131 / 0.20) 0%, transparent 70%)',
+            'radial-gradient(35% 40% at 90% 6%, rgb(111 207 131 / 0.18) 0%, transparent 70%)',
         ].join(', '),
     },
 };
