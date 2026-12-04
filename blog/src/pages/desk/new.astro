@@ -42,7 +42,7 @@ const categories = [
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
     <ClientRouter />
-    <title>Entablature - Editor Studio</title>
+    <title>Entablature by IISPPR - Editor Studio</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" />
@@ -1041,7 +1041,7 @@ const categories = [
                           <span class="text-muted-foreground text-[11px] truncate">${emailDisplay}</span>
                         </div>
                       </div>
-                      <span class="text-[11px] font-bold text-white bg-primary px-2.5 py-1 rounded-lg shrink-0">Add +</span>
+                      <span class="text-[11px] font-bold text-primary-foreground bg-primary px-2.5 py-1 rounded-lg shrink-0">Add +</span>
                     `;
                     item.onclick = (ev) => {
                       ev.stopPropagation();
@@ -2082,7 +2082,7 @@ const categories = [
             } else {
               alert(result?.message || "Failed to submit.");
               if (autosaveLabel)
-                autosaveLabel.textContent = "Entablature autosaves the work!";
+                autosaveLabel.textContent = "Entablature by IISPPR autosaves the work!";
             }
           } catch (err: any) {
             console.error("❌ Submission error:", err);
@@ -2095,7 +2095,7 @@ const categories = [
               window.location.replace("/?auth=login");
             }
             if (autosaveLabel)
-              autosaveLabel.textContent = "Entablature autosaves the work!";
+              autosaveLabel.textContent = "Entablature by IISPPR autosaves the work!";
           } finally {
             isSubmitting = false;
             if (publishBtn) publishBtn.disabled = false;

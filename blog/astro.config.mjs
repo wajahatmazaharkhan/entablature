@@ -5,8 +5,6 @@ import tailwindcss from '@tailwindcss/vite';
 import node from '@astrojs/node';
 import sitemap from '@astrojs/sitemap';
 
-import sitemap from '@astrojs/sitemap';
-
 export default defineConfig({
     vite: {
         plugins: [tailwindcss()],

@@ -35,7 +35,7 @@ const Navbar = () => {
                         onClick={() => navigate('/')}
                         src={logoUrl}
                         draggable="false"
-                        alt="entablature"
+                        alt="Entablature by IISPPR"
                         className="object-contain block dark:hidden"
                         style={{ width: '48px', height: '48px', cursor: 'pointer' }}
                     />
