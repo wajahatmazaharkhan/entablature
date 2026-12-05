@@ -5,6 +5,7 @@ import "../../styles/globals.css";
 import EditorHeader from "../../components/editor/EditorHeader.astro";
 import EditorToolbar from "../../components/editor/EditorToolbar.astro";
 import EditorModals from "../../components/editor/EditorModals.astro";
+import CookieNotice from "../../components/CookieNotice";
 
 const DEFAULT_COVER = "https://pub-4288b22fbd4c41f8ae1e48c844c96685.r2.dev/pexels-codioful-7130491.jpg";
 
@@ -2149,5 +2150,6 @@ const categories = [
       document.addEventListener("astro:page-load", quickGuard);
       quickGuard();
     </script>
+    <CookieNotice client:load />
   </body>
 </html>

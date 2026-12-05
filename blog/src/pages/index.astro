@@ -12,6 +12,7 @@ import EditorialProcess from '../components/EditorialProcess.astro';
 import CtaSection from '../components/CtaSection.astro';
 import Footer from '../components/Footer.astro';
 import AuthModalController from '../components/modals/AuthModalController.tsx';
+import CookieNotice from '../components/CookieNotice';
 import { ClientRouter } from 'astro:transitions';
 import ExchangeAccessToken from '../components/token/ExchangeAccessToken';
 import AuthGate from '../components/token/AuthGate';
@@ -69,5 +70,6 @@ import Ideasgrid from '@/components/home/Ideasgrid';
         </main>
         <Footer />
         <AuthModalController client:load />
+        <CookieNotice client:load />
     </body>
 </html>

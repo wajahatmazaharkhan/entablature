@@ -78,7 +78,7 @@ const FAQS = [
         a: 'Every submission is read by an editor before publication. Editors evaluate for rigor, clarity, and whether the work has something genuine to contribute, and can send it back for revision rather than a flat rejection.',
     },
     {
-        q: "What kind of research do you accept?",
+        q: 'What kind of research do you accept?',
         a: "We're deliberately broad on subject matter and narrow on quality: original research, structured analysis, and well-argued findings across fields. What we don't accept is unreviewed opinion dressed up as research.",
     },
     {
@@ -106,13 +106,16 @@ const AboutPage = () => {
             <section className="w-full max-w-3xl mx-auto px-4 pt-16 sm:pt-24 lg:pt-28 text-center">
                 <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[52px] font-bold tracking-tight leading-[1.15] text-foreground">
                     Entablature{' '}
-                    <span className="font-normal italic font-literata">by IISPPR</span>
+                    <span className="font-normal italic font-literata">
+                        by IISPPR
+                    </span>
                 </h1>
                 <p className="mt-6 text-sm sm:text-base text-muted-foreground dark:text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-                    Entablature by IISPPR is the publishing platform of the International
-                    Institute of SDGs and Public Policy Research (IISPPR), carrying its
-                    mission — Democratizing Public Policy Education, Advocating for the SDGs
-                    — and its motto: Edify, Execute, Effectuate.
+                    Entablature by IISPPR is the publishing platform of the
+                    International Institute of SDGs and Public Policy Research
+                    (IISPPR), carrying its mission — Democratizing Public Policy
+                    Education, Advocating for the SDGs — and its motto: Edify,
+                    Execute, Effectuate.
                 </p>
             </section>
 
@@ -124,14 +127,15 @@ const AboutPage = () => {
                             A research community built around the SDGs
                         </h2>
                         <p className="mt-3 text-sm sm:text-base text-muted-foreground dark:text-muted-foreground">
-                            IISPPR’s experts include researchers, policy analysts,
-                            educationists and professionals from varied backgrounds. The
-                            institute specialises in research and development, including
-                            baseline studies of education and development, and promotes
-                            quality education, gender equality and sustainability. In
-                            2024-25 it trained 6,173 researchers — 87% women, 94%
-                            satisfaction, 91% engaged in grassroots problems and 8%
-                            international candidates.
+                            IISPPR’s experts include researchers, policy
+                            analysts, educationists and professionals from
+                            varied backgrounds. The institute specialises in
+                            research and development, including baseline studies
+                            of education and development, and promotes quality
+                            education, gender equality and sustainability. In
+                            2024-25 it trained 6,173 researchers — 87% women,
+                            94% satisfaction, 91% engaged in grassroots problems
+                            and 8% international candidates.
                         </p>
                     </div>
                     <div className="mt-8 sm:mt-10 flex justify-center px-4 pb-4">
@@ -151,10 +155,11 @@ const AboutPage = () => {
                     <span className="italic font-literata font-normal">
                         a nation where no one is left behind
                     </span>{' '}
-                    — through evidence-based recommendations to governments, NGOs and
-                    other stakeholders, and a network of change agents for sustainable
-                    development. Our work spans Education, Health, Research, Ethnography,
-                    Mentorship and Impact Evaluation.
+                    — through evidence-based recommendations to governments,
+                    NGOs and other stakeholders, and a network of change agents
+                    for sustainable development. Our work spans Education,
+                    Health, Research, Ethnography, Mentorship and Impact
+                    Evaluation.
                 </p>
             </section>
 
@@ -165,15 +170,18 @@ const AboutPage = () => {
                         What we stand for
                     </h2>
                     <p className="mt-3 text-sm sm:text-base text-muted-foreground dark:text-muted-foreground">
-                        Inclusivity, sustainability, capacity building, knowledge sharing,
-                        collaboration and quality — the values IISPPR works by, in
-                        research and in publishing.
+                        Inclusivity, sustainability, capacity building,
+                        knowledge sharing, collaboration and quality — the
+                        values IISPPR works by, in research and in publishing.
                     </p>
                 </div>
 
                 <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-12">
                     {VALUES.map(({ icon: Icon, title, body }) => (
-                        <div key={title} className="flex flex-col items-start gap-3">
+                        <div
+                            key={title}
+                            className="flex flex-col items-start gap-3"
+                        >
                             <div className="w-10 h-10 rounded-full bg-brand-primary/10 dark:bg-brand-primary/15 flex items-center justify-center text-brand-primary">
                                 <Icon className="w-5 h-5" strokeWidth={1.75} />
                             </div>
@@ -195,7 +203,8 @@ const AboutPage = () => {
                         From draft to published
                     </h2>
                     <p className="mt-3 text-sm sm:text-base text-muted-foreground dark:text-muted-foreground">
-                        The same four steps, every time — no shortcuts, no exceptions.
+                        The same four steps, every time — no shortcuts, no
+                        exceptions.
                     </p>
                 </div>
 
@@ -222,11 +231,12 @@ const AboutPage = () => {
                     Who it's for
                 </h2>
                 <p className="mt-4 text-sm sm:text-base leading-relaxed text-muted-foreground dark:text-muted-foreground max-w-2xl mx-auto">
-                    Entablature by IISPPR is for researchers, students and professionals
-                    interested in the SDGs and public policy. Its pages carry the work of
-                    IISPPR’s researchers, policy analysts, educationists and other
-                    professionals, give students a place to publish their first serious
-                    work, and give readers evidence-based writing without a feed to wade
+                    Entablature by IISPPR is for researchers, students and
+                    professionals interested in the SDGs and public policy. Its
+                    pages carry the work of IISPPR’s researchers, policy
+                    analysts, educationists and other professionals, give
+                    students a place to publish their first serious work, and
+                    give readers evidence-based writing without a feed to wade
                     through to find it.
                 </p>
             </section>

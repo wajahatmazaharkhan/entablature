@@ -11,6 +11,7 @@ import {
   getMe,
   searchUsers,
   refreshAccessToken,
+  deleteUser
 } from "../controllers/auth.controller.js";
 import config from "../controllers/config/config.js";
 import passport from "../controllers/config/passport-config.js";
@@ -23,6 +24,7 @@ const isProd = config.NODE_ENV === "production";
 userRouter.route("/signup").post(createUser);
 userRouter.get("/getuser/:id", authenticate, getUser);
 userRouter.put("/update/:id", authenticate, upload.single("avatar"), updateUser);
+userRouter.delete("/", authenticate, deleteUser);
 userRouter.get("/me", authenticate, getMe);
 
 userRouter.get("/auth/google", authenticateWithPassport);
@@ -36,7 +38,7 @@ userRouter.get(
   googleCallback,
 );
 
-userRouter.get("/search",authenticate, searchUsers);
+userRouter.get("/search", authenticate, searchUsers);
 userRouter.post("/logout", (req, res) => {
   res.clearCookie("refreshToken", {
     httpOnly: true,

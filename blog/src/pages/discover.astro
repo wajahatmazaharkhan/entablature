@@ -2,6 +2,7 @@
 import { ClientRouter } from 'astro:transitions';
 import '../styles/globals.css';
 import Sidebar from '../components/Sidebar.astro';
+import CookieNotice from '../components/CookieNotice';
 import SEOHead from '@/components/SEOHead.astro';
 import { apiClient } from '../api/api-client';
 import { LOGO_URL } from '@/constants';
@@ -1906,5 +1907,6 @@ papers
 
             document.addEventListener('astro:page-load', initDiscover);
         </script>
+        <CookieNotice client:load />
     </body>
 </html>

@@ -6,8 +6,12 @@ import { ApiError } from "../utils/ApiError.js";
 import jwt from "jsonwebtoken";
 import emailService from "../services/email.service.js";
 import { loginNotificationTemplate } from "../email-templates/login-notification.template.js";
+import { accountDeletedTemplate } from "../email-templates/account-deleted.template.js";
 import fs from "fs/promises";
 import { uploadoncloudinary } from "../services/cloudinary.service.js";
+import mongoose from "mongoose";
+import Blog from "../models/blog.model.js";
+import BlogView from "../models/blogView.model.js";
 
 const isProd = config.NODE_ENV === "development";
 
@@ -95,6 +99,138 @@ export const searchUsers = async (req: Request, res: Response) => {
     return res.status(200).json({ success: true, users });
   } catch (error: any) {
     return res.status(500).json({ success: false, message: "Failed to search users" });
+  }
+};
+
+export const deleteUser = async (
+  req: Request,
+  res: Response
+): Promise<Response> => {
+  const session = await mongoose.startSession();
+
+  try {
+    // 1. Get the authenticated user's ID from middleware.
+    const userId = (req as any).user?._id;
+
+    if (!userId || !mongoose.isValidObjectId(userId)) {
+      return res.status(401).json({
+        success: false,
+        message: "Unauthorized. Please sign in again.",
+      });
+    }
+
+    const objectUserId = new mongoose.Types.ObjectId(userId);
+
+    let accountDeleted = false;
+
+    // Retain the user's name and email before the document is deleted,
+    // so the confirmation email can be sent after the transaction commits.
+    let deletedUserName = "";
+    let deletedUserEmail = "";
+
+    // 2. Execute all database operations transactionally.
+    await session.withTransaction(async () => {
+      const user = await User.findById(objectUserId).session(session);
+
+      if (!user) {
+        throw new Error("ACCOUNT_NOT_FOUND");
+      }
+
+      deletedUserName = user.name ?? "";
+      deletedUserEmail = user.email ?? "";
+
+      // 3. Find all blogs authored by this user.
+      const authoredBlogs = await Blog.find({
+        author: objectUserId,
+      })
+        .select("_id")
+        .session(session);
+
+      const blogIds = authoredBlogs.map((blog) => blog._id);
+
+      // 4. Delete views associated with the user's authored blogs.
+      if (blogIds.length > 0) {
+        await BlogView.deleteMany({
+          blog: { $in: blogIds },
+        }).session(session);
+      }
+
+      // 5. Delete all blogs authored by this user.
+      await Blog.deleteMany({
+        author: objectUserId,
+      }).session(session);
+
+      // 6. Remove this user from other users' co-authored blogs.
+      await Blog.updateMany(
+        {
+          coAuthors: objectUserId,
+        },
+        {
+          $pull: {
+            coAuthors: objectUserId,
+          },
+        },
+        { session }
+      );
+
+      // 7. Finally, delete the user account.
+      await User.deleteOne({
+        _id: objectUserId,
+      }).session(session);
+
+      accountDeleted = true;
+    });
+
+    if (!accountDeleted) {
+      return res.status(500).json({
+        success: false,
+        message: "Account deletion could not be completed.",
+      });
+    }
+
+    // 8. The transaction committed successfully — send the confirmation
+    // email to the deleted user's original registered address. A delivery
+    // failure must not undo or misrepresent the completed deletion.
+    if (deletedUserEmail) {
+      const html = accountDeletedTemplate({
+        name: deletedUserName || "there",
+        email: deletedUserEmail,
+      });
+
+      emailService
+        .sendEmail(
+          deletedUserEmail,
+          "Your Entablature account has been deleted",
+          html,
+        )
+        .catch((err: unknown) => {
+          console.error(
+            `Failed to send account deletion confirmation email to ${deletedUserEmail}:`,
+            err,
+          );
+        });
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: "Account and associated data deleted successfully.",
+    });
+  } catch (error: unknown) {
+    console.error("Account deletion error:", error);
+
+    if (error instanceof Error && error.message === "ACCOUNT_NOT_FOUND") {
+      return res.status(404).json({
+        success: false,
+        message: "Account does not exist.",
+      });
+    }
+
+    return res.status(500).json({
+      success: false,
+      message: "An error occurred while deleting your account.",
+    });
+  } finally {
+    await session.endSession();
   }
 };
 
@@ -251,28 +387,28 @@ export const googleCallback = async (
       userExists.accessToken = accessToken;
     }
 
-    if(!userExists.isActive){
+    if (!userExists.isActive) {
       return res.status(500).json(new ApiError(500, "Account disabled by Administrator"));
     }
 
     await userExists.save();
 
-    const loginTime = new Date().toLocaleString("en-US", {
-      dateStyle: "full",
-      timeStyle: "long",
-    });
-    const ipAddress =
-      (req.headers["x-forwarded-for"] as string)?.split(",")[0]?.trim() ||
-      req.ip ||
-      "Unknown";
-    const userAgent = req.headers["user-agent"] || "Unknown device";
-      emailService
-        .sendEmail(
-          userExists.email,
-          "New Sign In to Your Account",
-          loginNotificationTemplate({ loginTime, ipAddress, userAgent }),
-        )
-        .catch((err) => console.error("Failed to send login email:", err));
+    // const loginTime = new Date().toLocaleString("en-US", {
+    //   dateStyle: "full",
+    //   timeStyle: "long",
+    // });
+    // const ipAddress =
+    //   (req.headers["x-forwarded-for"] as string)?.split(",")[0]?.trim() ||
+    //   req.ip ||
+    //   "Unknown";
+    // const userAgent = req.headers["user-agent"] || "Unknown device";
+    // emailService
+    //   .sendEmail(
+    //     userExists.email,
+    //     "New Sign In to Your Account",
+    //     loginNotificationTemplate({ loginTime, ipAddress, userAgent }),
+    //   )
+    //   .catch((err) => console.error("Failed to send login email:", err));
 
     res.cookie("refreshToken", refreshToken, {
       httpOnly: true,

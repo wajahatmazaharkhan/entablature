@@ -5,7 +5,7 @@ import { stopLenis, startLenis } from '../../lib/lenis';
 
 import illus from '../../assets/illus.png';
 import { LOGO_URL } from '../../constants';
-import IISPPR_Logo from "../../assets/IISPPR_logo.png"
+import IISPPR_Logo from '../../assets/IISPPR_logo.png';
 const THE_ENTABLATURE_LIGHT_LOGO = String(IISPPR_Logo.src);
 
 interface DisplayProps {
@@ -199,7 +199,10 @@ const ModalHeader = ({ mode }: { mode: AuthMode }) => (
                         Entablature
                     </span>
                     <span className="font-sans font-medium text-[11px] leading-none whitespace-nowrap text-muted-foreground sm:text-[13px]">
-                        by <span className="uppercase tracking-[0.08em] -mr-[0.08em]">IISPPR</span>
+                        by{' '}
+                        <span className="uppercase tracking-[0.08em] -mr-[0.08em]">
+                            IISPPR
+                        </span>
                     </span>
                 </span>
             </div>
@@ -259,7 +262,9 @@ const IllustrationPanel = ({ mode }: { mode: AuthMode }) => (
         <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between text-[10px] text-muted-foreground sm:bottom-6 sm:left-7 sm:right-7">
             <span>Research belongs here.</span>
             <span className="hidden sm:inline">
-                {mode === 'signup' ? 'Start contributing' : 'Continue researching'}
+                {mode === 'signup'
+                    ? 'Start contributing'
+                    : 'Continue researching'}
             </span>
         </div>
     </div>
@@ -279,11 +284,15 @@ const MainContent = ({ mode, onSwitch, onGoogleAuth }: MainContentProps) => (
     <div className="flex w-full flex-col justify-center">
         <div className="mb-8">
             <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.22em] text-primary">
-                {mode === 'signup' ? 'Join the community' : 'Your research space'}
+                {mode === 'signup'
+                    ? 'Join the community'
+                    : 'Your research space'}
             </p>
 
             <h2 className="m-0 font-literata text-[34px] font-normal italic leading-[1.08] tracking-[-0.045em] text-foreground sm:text-[40px]">
-                {mode === 'signup' ? 'Be a researcher' : 'Continue to Entablature by IISPPR'}
+                {mode === 'signup'
+                    ? 'Be a researcher'
+                    : 'Continue to Entablature by IISPPR'}
             </h2>
 
             <div className="mt-4 h-px w-16 bg-brand-primary" />
@@ -546,7 +555,11 @@ const AuthModal = ({ display, setDisplay, initialMode }: DisplayProps) => {
 
                     {/* Footer */}
                     <div className="border-t border-border bg-card/55 px-6 py-5 text-center sm:px-10">
-                        {mode === 'signup' ? <SignupFooter /> : <SigninFooter />}
+                        {mode === 'signup' ? (
+                            <SignupFooter />
+                        ) : (
+                            <SigninFooter />
+                        )}
                     </div>
                 </div>
             </div>
