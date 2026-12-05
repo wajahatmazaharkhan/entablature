@@ -285,15 +285,21 @@ if (researchers.length === 0) {
     ];
 }
 
-// Count categories
 const categoryCounts: Record<string, number> = {};
-categoriesList.forEach((c) => {
-    categoryCounts[c] = 0;
+
+categoriesList.forEach((category) => {
+    categoryCounts[category] = 0;
 });
-papers.forEach((p) => {
-    const cat = categoriesList.includes(p.category) ? p.category : 'General';
-    categoryCounts[cat] = (categoryCounts[cat] || 0) + 1;
-});
+
+papers
+    .filter((paper) => paper.docType === 'RESEARCH')
+    .forEach((paper) => {
+        const category = categoriesList.includes(paper.category)
+            ? paper.category
+            : 'General';
+
+        categoryCounts[category]++;
+    });
 ---
 
 <!doctype html>
@@ -378,7 +384,8 @@ papers.forEach((p) => {
                 transform: translateX(-50%);
                 border-width: 4px;
                 border-style: solid;
-                border-color: var(--brand-dark) transparent transparent transparent;
+                border-color: var(--brand-dark) transparent transparent
+                    transparent;
             }
         </style>
     </head>
@@ -1012,7 +1019,10 @@ papers.forEach((p) => {
                             data-category={catName}
                         >
                             <span>{catName}</span>
-                            <span class="text-muted-foreground font-normal">
+                            <span
+                                class="category-num-badge text-muted-foreground font-normal"
+                                data-category={catName}
+                            >
                                 {categoryCounts[catName] || 0}
                             </span>
                         </button>
@@ -1229,6 +1239,61 @@ papers.forEach((p) => {
                     }
                 }
 
+                function updateCategoryCounts() {
+                    // Initialize counts using all available category elements
+                    const counts = new Map<string, number>();
+
+                    document
+                        .querySelectorAll('.category-num-badge')
+                        .forEach((element) => {
+                            const category =
+                                element.getAttribute('data-category');
+
+                            if (category) {
+                                counts.set(category, 0);
+                            }
+                        });
+
+                    // Count documents matching the currently selected document type
+                    document
+                        .querySelectorAll('.paper-card')
+                        .forEach((element) => {
+                            const card = element as HTMLElement;
+
+                            const docType = (
+                                card.dataset.doctype || 'RESEARCH'
+                            ).toUpperCase();
+
+                            if (docType !== activeDocType) return;
+
+                            const rawCategory =
+                                card.dataset.category || 'General';
+
+                            const category = counts.has(rawCategory)
+                                ? rawCategory
+                                : 'General';
+
+                            counts.set(
+                                category,
+                                (counts.get(category) || 0) + 1,
+                            );
+                        });
+
+                    // Update desktop and mobile category counters simultaneously
+                    document
+                        .querySelectorAll('.category-num-badge')
+                        .forEach((element) => {
+                            const category =
+                                element.getAttribute('data-category');
+
+                            if (category) {
+                                element.textContent = String(
+                                    counts.get(category) || 0,
+                                );
+                            }
+                        });
+                }
+
                 function applySort() {
                     if (!papersFeed) return;
                     const cards = Array.from(
@@ -1299,6 +1364,8 @@ papers.forEach((p) => {
 
                         applyFilters();
                         applySort();
+                        // Recalculate category counts for the selected document type
+                        updateCategoryCounts();
                         hideLoadingOverlay();
                     }, 150);
                 }
@@ -1751,6 +1818,7 @@ papers.forEach((p) => {
 
                                 applyFilters();
                                 applySort();
+                                updateCategoryCounts();
                             }
                         }
                     } catch (err) {
