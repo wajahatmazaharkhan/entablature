@@ -6,7 +6,10 @@ import {
   deleteCloudnery,
 } from "../services/cloudinary.service.js";
 import mongoose from "mongoose";
-import { blogStatusUpdateTemplate } from "../email-templates/document-notification.template.js";
+import {
+  blogStatusUpdateTemplate,
+  blogStatusUpdateSubject,
+} from "../email-templates/document-notification.template.js";
 import emailService from "../services/email.service.js";
 import BlogView from "../models/blogView.model.js";
 
@@ -618,17 +621,20 @@ export const updateBlogStatus = async (req: Request, res: Response) => {
         recipientName,
         blogTitle: populatedBlog.title,
         status,
+        docType: populatedBlog.docType,
         feedbackNotes: feedbackNotes || "",
+      });
+
+      const subject = blogStatusUpdateSubject({
+        blogTitle: populatedBlog.title,
+        status,
+        docType: populatedBlog.docType,
       });
 
       console.log(`Log email sent to: ${recipientEmail}`);
 
       emailService
-        .sendEmail(
-          recipientEmail,
-          `Document status update: ${populatedBlog.title}`,
-          html,
-        )
+        .sendEmail(recipientEmail, subject, html)
         .catch((err: unknown) => {
           console.error(
             `Failed to send status update email to ${recipientEmail}:`,

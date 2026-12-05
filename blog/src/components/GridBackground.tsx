@@ -9,8 +9,8 @@ const ARM = 16.9; // half-length of each cross arm
 const fineTile = (stroke: string) =>
     encodeURIComponent(
         `<svg xmlns="http://www.w3.org/2000/svg" width="${FINE}" height="${FINE}" viewBox="0 0 ${FINE} ${FINE}" shape-rendering="geometricPrecision">` +
-        `<path d="M0 0H${FINE}M0 0V${FINE}" stroke="${stroke}" stroke-width="0.85" vector-effect="non-scaling-stroke"/>` +
-        `</svg>`,
+            `<path d="M0 0H${FINE}M0 0V${FINE}" stroke="${stroke}" stroke-width="0.85" vector-effect="non-scaling-stroke"/>` +
+            `</svg>`,
     );
 
 // Cross now has a tiny centre dot so each intersection reads as a glint
@@ -18,9 +18,9 @@ const crossTile = (stroke: string) => {
     const c = CROSS_TILE / 2;
     return encodeURIComponent(
         `<svg xmlns="http://www.w3.org/2000/svg" width="${CROSS_TILE}" height="${CROSS_TILE}" viewBox="0 0 ${CROSS_TILE} ${CROSS_TILE}" shape-rendering="geometricPrecision">` +
-        `<path d="M${c} ${c - ARM}V${c + ARM}M${c - ARM} ${c}H${c + ARM}" stroke="${stroke}" stroke-width="1.1" stroke-linecap="round" vector-effect="non-scaling-stroke"/>` +
-        `<circle cx="${c}" cy="${c}" r="1.6" fill="${stroke}"/>` +
-        `</svg>`,
+            `<path d="M${c} ${c - ARM}V${c + ARM}M${c - ARM} ${c}H${c + ARM}" stroke="${stroke}" stroke-width="1.1" stroke-linecap="round" vector-effect="non-scaling-stroke"/>` +
+            `<circle cx="${c}" cy="${c}" r="1.6" fill="${stroke}"/>` +
+            `</svg>`,
     );
 };
 

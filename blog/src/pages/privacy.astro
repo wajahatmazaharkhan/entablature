@@ -17,6 +17,8 @@ import SEOHead from '../components/SEOHead.astro';
 
 import AuthModalController from '../components/modals/AuthModalController.tsx';
 
+import CookieNotice from '../components/CookieNotice';
+
 import { ClientRouter } from 'astro:transitions';
 
 import ExchangeAccessToken from '../components/token/ExchangeAccessToken';
@@ -389,6 +391,64 @@ const CONTACT_EMAIL = 'contact@entablature.in';
                         necessary to provide authentication, maintain secure
                         sessions, operate the Service, understand basic usage,
                         and improve the user experience.
+                    </p>
+
+                    <h3
+                        class="text-sm font-semibold text-foreground mt-5 mb-2"
+                    >
+                        Cookie Preferences
+                    </h3>
+
+                    <p class="mb-2">
+                        When you first visit Entablature by IISPPR, a cookie
+                        notice lets you choose how optional cookie categories
+                        are handled. You can accept all cookies, reject
+                        optional cookies, or customize your choices by
+                        category:
+                    </p>
+
+                    <ul class="list-disc pl-5 flex flex-col gap-1 mb-2">
+                        <li>
+                            <strong class="text-foreground">Necessary</strong> —
+                            required for authentication, session security, and
+                            essential platform functionality. These are always
+                            enabled.
+                        </li>
+
+                        <li>
+                            <strong class="text-foreground">Functional</strong> —
+                            optional; remembers your preferences and
+                            convenience features.
+                        </li>
+
+                        <li>
+                            <strong class="text-foreground">Analytics</strong> —
+                            optional; would support understanding platform
+                            usage. No analytics service is currently active on
+                            the Service.
+                        </li>
+
+                        <li>
+                            <strong class="text-foreground">Marketing</strong> —
+                            optional; would support advertising or
+                            marketing-related technologies. No marketing
+                            service is currently active on the Service.
+                        </li>
+                    </ul>
+
+                    <p class="mb-2">
+                        Your selection is stored locally in your browser so the
+                        notice does not reappear on future visits. You can
+                        review or change your choices at any time by selecting
+                        "Cookie preferences" in the Legal section of the
+                        footer, which is available on every page.
+                    </p>
+
+                    <p>
+                        This preference interface records your selected
+                        choices locally; it does not block or delete cookies,
+                        and it does not modify authentication, session, or
+                        other essential browser storage.
                     </p>
                 </section>
 
@@ -967,5 +1027,7 @@ const CONTACT_EMAIL = 'contact@entablature.in';
         <Footer />
 
         <AuthModalController client:load />
+
+        <CookieNotice client:load />
     </body>
 </html>

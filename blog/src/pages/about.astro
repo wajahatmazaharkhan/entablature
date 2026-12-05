@@ -10,6 +10,7 @@ import CtaSection from '../components/CtaSection.astro';
 import Footer from '../components/Footer.astro';
 import SEOHead from '../components/SEOHead.astro';
 import AuthModalController from '../components/modals/AuthModalController.tsx';
+import CookieNotice from '../components/CookieNotice';
 import { ClientRouter } from 'astro:transitions';
 import ExchangeAccessToken from '../components/token/ExchangeAccessToken';
 import AuthGate from '../components/token/AuthGate';
@@ -58,5 +59,6 @@ import AuthGate from '../components/token/AuthGate';
         </main>
         <Footer />
         <AuthModalController client:load />
+        <CookieNotice client:load />
     </body>
 </html>

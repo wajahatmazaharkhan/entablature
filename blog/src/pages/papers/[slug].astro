@@ -1,6 +1,7 @@
 ---
 import { ClientRouter } from 'astro:transitions';
 import SEOHead from '../../components/SEOHead.astro';
+import CookieNotice from '../../components/CookieNotice';
 import '../../styles/globals.css';
 
 export const prerender = false;
@@ -855,5 +856,6 @@ const authorName = primaryAuthor.name;
 
             document.addEventListener('astro:page-load', initPaperView);
         </script>
+        <CookieNotice client:load />
     </body>
 </html>

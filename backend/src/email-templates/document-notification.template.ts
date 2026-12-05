@@ -3,10 +3,13 @@ import fs from "fs";
 import path from "path";
 import { createRequire } from "module";
 
+type DocType = "RESEARCH" | "BLOG";
+
 interface BlogStatusUpdateParams {
   recipientName: string;
   blogTitle: string;
   status: "DRAFT" | "PENDING" | "APPROVED" | "PUBLISHED" | "REJECTED";
+  docType: DocType;
   feedbackNotes?: string;
 }
 
@@ -30,56 +33,95 @@ const bootstrapCss = fs.readFileSync(
   "utf-8",
 );
 
-// Maps each status to a heading, supporting copy, and a badge color
-// so the template stays purely data-driven per status.
-const statusCopy: Record<
-  BlogStatusUpdateParams["status"],
-  { heading: string; message: string; badgeClass: string; badgeLabel: string }
+// Terminology per docType so the copy reads naturally for both
+// research papers and blog posts.
+const docTerms: Record<
+  DocType,
+  { label: string; noun: string }
 > = {
-  DRAFT: {
-    heading: "Your document was moved to draft",
-    message:
-      "Your document has been moved back to draft. You can continue editing it and resubmit whenever you're ready.",
-    badgeClass: "bg-secondary",
-    badgeLabel: "Draft",
+  RESEARCH: {
+    label: "Research Paper",
+    noun: "research paper",
   },
-  PENDING: {
-    heading: "Your document is pending review",
-    message:
-      "Your document has been submitted and is now pending review by our editorial team. We'll notify you as soon as a decision is made.",
-    badgeClass: "bg-warning text-dark",
-    badgeLabel: "Pending Review",
+  BLOG: {
+    label: "Blog Post",
+    noun: "blog post",
   },
-  APPROVED: {
-    heading: "Your document has been approved",
-    message:
-      "Good news — your document has been approved by our editorial team and is on track to be published.",
-    badgeClass: "bg-primary",
-    badgeLabel: "Approved",
-  },
-  PUBLISHED: {
-    heading: "Your document is now live",
-    message:
-      "Your document has been reviewed and published. It's now visible to readers on Entablature.",
-    badgeClass: "bg-success",
-    badgeLabel: "Published",
-  },
-  REJECTED: {
-    heading: "Your document was not approved",
-    message:
-      "After review, your document was not approved for publishing. Please see the feedback below for details on what to revise.",
-    badgeClass: "bg-danger",
-    badgeLabel: "Rejected",
-  },
+};
+
+// Maps each status to a heading, supporting copy, subject line and a
+// badge color so the template stays data-driven per status and docType.
+// APPROVED and PUBLISHED are distinct states: APPROVED means the
+// editorial team has accepted the work but it is not yet public.
+const buildStatusCopy = (
+  docType: DocType,
+): Record<
+  BlogStatusUpdateParams["status"],
+  {
+    heading: string;
+    message: string;
+    subject: (title: string) => string;
+    badgeClass: string;
+    badgeLabel: string;
+  }
+> => {
+  const { noun } = docTerms[docType];
+
+  return {
+    DRAFT: {
+      heading: `Your ${noun} was moved back to draft`,
+      message: `Your ${noun} has been moved back to draft. You can keep working on it and resubmit whenever you're ready.`,
+      subject: (title) => `Your ${noun} "${title}" is back in draft`,
+      badgeClass: "bg-secondary",
+      badgeLabel: "Draft",
+    },
+    PENDING: {
+      heading: `Your ${noun} is awaiting review`,
+      message: `Thank you for your submission. Your ${noun} is now with our editorial team for review, and we'll be in touch as soon as a decision is made.`,
+      subject: (title) =>
+        `Your ${noun} "${title}" is awaiting review`,
+      badgeClass: "bg-warning text-dark",
+      badgeLabel: "Pending Review",
+    },
+    APPROVED: {
+      heading: `Your ${noun} has been approved`,
+      message: docType === "RESEARCH"
+        ? `Congratulations! Your research paper has been approved by our editorial team. It is being prepared and will be published on Entablature shortly.`
+        : `Good news! Your blog post has been approved by our editorial team and is being prepared for publication on Entablature.`,
+      subject: (title) => `Your ${noun} "${title}" has been approved`,
+      badgeClass: "bg-primary",
+      badgeLabel: "Approved",
+    },
+    PUBLISHED: {
+      heading: `Your ${noun} is now published`,
+      message: docType === "RESEARCH"
+        ? `Congratulations! Your research paper has been accepted and published on Entablature. Your work is now available to readers.`
+        : `Good news! Your blog post has been approved and published on Entablature. Readers can now explore your work.`,
+      subject: (title) => `Your ${noun} "${title}" is now published`,
+      badgeClass: "bg-success",
+      badgeLabel: "Published",
+    },
+    REJECTED: {
+      heading: `Your ${noun} was not accepted`,
+      message: `Thank you for taking the time to submit your ${noun}. After careful review by our editorial team, it has not been accepted for publication at this time. Please see the feedback below — we hope it helps if you choose to revise and resubmit.`,
+      subject: (title) =>
+        `An update on your ${noun} "${title}"`,
+      badgeClass: "bg-danger",
+      badgeLabel: "Not Accepted",
+    },
+  };
 };
 
 const buildBlogStatusUpdateMarkup = ({
   recipientName,
   blogTitle,
   status,
+  docType,
   feedbackNotes,
 }: BlogStatusUpdateParams): string => {
-  const { heading, message, badgeClass, badgeLabel } = statusCopy[status];
+  const copy = buildStatusCopy(docType)[status];
+  const { heading, message, badgeClass, badgeLabel } = copy;
+  const { label } = docTerms[docType];
 
   const feedbackBlock = feedbackNotes?.trim()
     ? `
@@ -98,7 +140,7 @@ const buildBlogStatusUpdateMarkup = ({
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document Status Update</title>
+    <title>Submission Update | Entablature</title>
   </head>
   <body class="bg-light">
     <div class="container py-5">
@@ -127,7 +169,7 @@ const buildBlogStatusUpdateMarkup = ({
               <table class="table table-borderless table-sm w-auto mx-auto text-start mb-4">
                 <tbody>
                   <tr>
-                    <td class="text-muted small pe-3">Document</td>
+                    <td class="text-muted small pe-3">${label}</td>
                     <td class="text-dark small fw-semibold">${escapeHtml(blogTitle)}</td>
                   </tr>
                   <tr>
@@ -182,4 +224,15 @@ export const blogStatusUpdateTemplate = (
     applyStyleTags: true,
     xmlMode: false,
   });
+};
+
+// Subject line builder sharing the same per-status, per-docType copy.
+export const blogStatusUpdateSubject = (
+  params: Pick<
+    BlogStatusUpdateParams,
+    "blogTitle" | "status" | "docType"
+  >,
+): string => {
+  const { blogTitle, status, docType } = params;
+  return buildStatusCopy(docType)[status].subject(blogTitle);
 };

@@ -17,6 +17,8 @@ import SEOHead from '../components/SEOHead.astro';
 
 import AuthModalController from '../components/modals/AuthModalController.tsx';
 
+import CookieNotice from '../components/CookieNotice';
+
 import { ClientRouter } from 'astro:transitions';
 
 import ExchangeAccessToken from '../components/token/ExchangeAccessToken';
@@ -705,5 +707,7 @@ const GOVERNING_JURISDICTION = '[INSERT GOVERNING JURISDICTION]'; // TODO: set b
         <Footer />
 
         <AuthModalController client:load />
+
+        <CookieNotice client:load />
     </body>
 </html>

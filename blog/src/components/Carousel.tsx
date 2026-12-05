@@ -54,7 +54,13 @@ const SPOTLIGHT_LIGHT =
 const SPOTLIGHT_DARK =
     'radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(111,207,131,0.14), transparent 70%)';
 
-const CarouselCard = ({ post, index }: { post: BlogCardDTO; index: number }) => {
+const CarouselCard = ({
+    post,
+    index,
+}: {
+    post: BlogCardDTO;
+    index: number;
+}) => {
     const palette = GRADIENT_PALETTES[index % GRADIENT_PALETTES.length];
 
     // Feeds the hover spotlight — only writes two CSS vars, no re-render.
@@ -112,12 +118,16 @@ const CarouselCard = ({ post, index }: { post: BlogCardDTO; index: number }) => 
                     </p>
                     <div className="mt-1 flex items-center gap-2 text-[11px] text-muted-foreground sm:text-[12px] dark:text-brand-gray">
                         <span className="truncate">{post.date}</span>
-                        <span className="text-border dark:text-white/20">&bull;</span>
+                        <span className="text-border dark:text-white/20">
+                            &bull;
+                        </span>
                         <span className="flex shrink-0 items-center gap-1">
                             <Eye className="h-3 w-3" strokeWidth={1.75} />
                             {post.views}
                         </span>
-                        <span className="text-border dark:text-white/20">&bull;</span>
+                        <span className="text-border dark:text-white/20">
+                            &bull;
+                        </span>
                         <span className="flex shrink-0 items-center gap-1">
                             <Clock className="h-3 w-3" strokeWidth={1.75} />
                             {post.readTime}
@@ -170,7 +180,9 @@ const CarouselRow = ({
             <div
                 className="carousel-row-track flex w-max gap-4 sm:gap-5 md:gap-6"
                 style={{
-                    animationName: reverse ? 'carousel-scroll-reverse' : 'carousel-scroll',
+                    animationName: reverse
+                        ? 'carousel-scroll-reverse'
+                        : 'carousel-scroll',
                     animationDuration: `${durationSeconds}s`,
                     animationTimingFunction: 'linear',
                     animationIterationCount: 'infinite',
@@ -178,7 +190,11 @@ const CarouselRow = ({
                 }}
             >
                 {doubled.map((post, index) => (
-                    <CarouselCard key={`${post.id}-${index}`} post={post} index={index} />
+                    <CarouselCard
+                        key={`${post.id}-${index}`}
+                        post={post}
+                        index={index}
+                    />
                 ))}
             </div>
         </div>
@@ -228,7 +244,10 @@ const Carousel = () => {
             `}</style>
 
             {/* Ambient glow behind the whole section */}
-            <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+            <div
+                aria-hidden
+                className="pointer-events-none absolute inset-0 -z-10"
+            >
                 <div
                     className="carousel-anim absolute inset-0 dark:hidden"
                     style={{
@@ -247,10 +266,12 @@ const Carousel = () => {
 
             <div className="w-full max-w-full px-5 sm:px-8 md:px-16 lg:px-[220px]">
                 <h2 className="text-[26px] font-bold leading-tight text-foreground sm:text-[32px] md:text-[40px] dark:text-white">
-                    Research worth <span className="font-serif italic">reading</span>
+                    Research worth{' '}
+                    <span className="font-serif italic">reading</span>
                 </h2>
                 <p className="mt-2 text-[15px] text-muted-foreground sm:text-[16px] md:text-[18px] dark:text-brand-gray">
-                    Explore research and evidence on the ideas shaping what comes next
+                    Explore research and evidence on the ideas shaping what
+                    comes next
                 </p>
             </div>
 
@@ -258,7 +279,10 @@ const Carousel = () => {
                 <div className="px-5 pt-8 sm:px-8 md:px-16 lg:px-[220px]">
                     <p className="text-[14px] text-red-500 dark:text-red-400">
                         {error}{' '}
-                        <button onClick={loadBlogs} className="font-semibold underline underline-offset-2">
+                        <button
+                            onClick={loadBlogs}
+                            className="font-semibold underline underline-offset-2"
+                        >
                             Retry
                         </button>
                     </p>
@@ -277,7 +301,11 @@ const Carousel = () => {
                 <div className="mt-8 flex flex-col gap-4 sm:mt-10 sm:gap-5 md:gap-6">
                     <CarouselRow posts={rowOnePosts} durationSeconds={55} />
                     {rowTwoPosts.length > 0 && (
-                        <CarouselRow posts={rowTwoPosts} durationSeconds={65} reverse />
+                        <CarouselRow
+                            posts={rowTwoPosts}
+                            durationSeconds={65}
+                            reverse
+                        />
                     )}
                 </div>
             )}
