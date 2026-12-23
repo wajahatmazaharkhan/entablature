@@ -448,44 +448,47 @@ export default function ReviewWindow() {
                             </div>
 
                             <div className="p-6 space-y-4">
-                                {/* PDFs */}
-                                {blog.pdfs?.map((pdf, idx) => (
-                                    <div
-                                        key={idx}
-                                        className="group flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-slate-100 bg-white p-4 shadow-sm transition-all hover:border-slate-200 hover:shadow-md"
-                                    >
-                                        <div className="flex items-center gap-4">
-                                            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-red-50 text-red-600 ring-1 ring-inset ring-red-100">
-                                                <FileText className="h-6 w-6" />
-                                            </div>
-                                            <div className="min-w-0">
-                                                <p className="truncate text-sm font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">
-                                                    {pdf.originalName}
-                                                </p>
-                                                <p className="text-xs font-medium text-slate-500">
-                                                    PDF Document
-                                                </p>
-                                            </div>
-                                        </div>
-                                        <div className="flex items-center gap-2">
-                                            <a
-                                                href={pdf.url}
-                                                target="_blank"
-                                                rel="noreferrer"
-                                                className="flex-1 sm:flex-none justify-center rounded-xl bg-slate-50 px-5 py-2.5 text-xs font-bold text-slate-700 shadow-sm ring-1 ring-inset ring-slate-200 transition-colors hover:bg-slate-100 text-center"
-                                            >
-                                                Preview
-                                            </a>
-                                            <a
-                                                href={pdf.url}
-                                                download
-                                                className="flex h-[38px] w-[38px] items-center justify-center rounded-xl bg-white text-slate-500 shadow-sm ring-1 ring-inset ring-slate-200 transition-colors hover:bg-slate-50 hover:text-slate-900"
-                                            >
-                                                <Download className="h-4 w-4" />
-                                            </a>
-                                        </div>
-                                    </div>
-                                ))}
+                               {/* PDFs */}
+{blog.pdfs?.map((pdf, idx) => (
+    <div
+        key={idx}
+        className="group flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-slate-100 bg-white p-4 shadow-sm transition-all hover:border-slate-200 hover:shadow-md"
+    >
+        <div className="flex min-w-0 items-center gap-4 sm:flex-1">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-red-50 text-red-600 ring-1 ring-inset ring-red-100">
+                <FileText className="h-6 w-6" />
+            </div>
+            <div className="min-w-0">
+                <p
+                    title={pdf.originalName}
+                    className="truncate text-sm font-bold text-slate-900 group-hover:text-indigo-600 transition-colors"
+                >
+                    {pdf.originalName}
+                </p>
+                <p className="text-xs font-medium text-slate-500">
+                    PDF Document
+                </p>
+            </div>
+        </div>
+        <div className="flex shrink-0 items-center gap-2">
+            <a
+                href={pdf.url}
+                target="_blank"
+                rel="noreferrer"
+                className="flex-1 sm:flex-none justify-center rounded-xl bg-slate-50 px-5 py-2.5 text-xs font-bold text-slate-700 shadow-sm ring-1 ring-inset ring-slate-200 transition-colors hover:bg-slate-100 text-center"
+            >
+                Preview
+            </a>
+            <a
+                href={pdf.url}
+                download
+                className="flex h-[38px] w-[38px] items-center justify-center rounded-xl bg-white text-slate-500 shadow-sm ring-1 ring-inset ring-slate-200 transition-colors hover:bg-slate-50 hover:text-slate-900"
+            >
+                <Download className="h-4 w-4" />
+            </a>
+        </div>
+    </div>
+))}
 
                                 {/* CSV */}
                                 {blog.csv?.url && (
