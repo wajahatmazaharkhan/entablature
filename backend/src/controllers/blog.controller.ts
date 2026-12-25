@@ -77,6 +77,53 @@ const parseCoAuthorIds = (
   ];
 };
 
+/**
+ * Parses manually entered external co-author names.
+ * Supports JSON arrays and repeated multipart fields.
+ */
+const parseExternalCoAuthors = (raw: unknown): string[] => {
+  if (raw === undefined || raw === null || raw === "") {
+    return [];
+  }
+
+  let values: unknown[] = [];
+
+  if (Array.isArray(raw)) {
+    values = raw;
+  } else if (typeof raw === "string") {
+    const trimmed = raw.trim();
+
+    if (trimmed.startsWith("[")) {
+      try {
+        const parsed: unknown = JSON.parse(trimmed);
+
+        if (!Array.isArray(parsed)) {
+          throw new Error();
+        }
+
+        values = parsed;
+      } catch {
+        throw new Error("Invalid externalCoAuthors JSON format");
+      }
+    } else {
+      values = [trimmed];
+    }
+  } else {
+    throw new Error("Invalid externalCoAuthors format");
+  }
+
+  const names = values
+    .filter((value): value is string => typeof value === "string")
+    .map((value) => value.trim())
+    .filter(Boolean);
+
+  return [
+    ...new Map(
+      names.map((name) => [name.toLowerCase(), name]),
+    ).values(),
+  ];
+};
+
 // Helper to safely delete local temporary files
 const safeUnlink = (filePath?: string) => {
   if (filePath && fs.existsSync(filePath)) {
@@ -106,6 +153,7 @@ export const createBlog = async (req: Request, res: Response) => {
       tags,
       status,
       coAuthors,
+      externalCoAuthors,
       seoKeywords,
     } = req.body;
 
@@ -205,6 +253,14 @@ export const createBlog = async (req: Request, res: Response) => {
 
     const parsedCoAuthors = parseCoAuthorIds(rawCoAuthors);
 
+    const rawExternalCoAuthors =
+      externalCoAuthors !== undefined
+        ? externalCoAuthors
+        : req.body["externalCoAuthors[]"];
+
+    const parsedExternalCoAuthors =
+      parseExternalCoAuthors(rawExternalCoAuthors);
+
     const finalStatus = status === "DRAFT" ? "DRAFT" : "DRAFT";
     const publishedAt = new Date();
 
@@ -218,6 +274,7 @@ export const createBlog = async (req: Request, res: Response) => {
       category: category || "General",
       status: finalStatus,
       tags: parsedTags,
+      externalCoAuthors: parsedExternalCoAuthors,
       publishedAt,
       author: authorId,
       coAuthors: parsedCoAuthors,
@@ -246,7 +303,7 @@ export const getBlogs = async (req: Request, res: Response) => {
   try {
     const blogs = await Blog.find()
       .select(
-        "title slug excerpt seoKeywords coverImage category status tags publishedAt createdAt author coAuthors views docType",
+        "title slug excerpt seoKeywords coverImage category status tags publishedAt createdAt author coAuthors externalCoAuthors views docType",
       )
       .populate("author", "name email avatar")
       .populate("coAuthors", "name email avatar")
@@ -360,7 +417,7 @@ export const getPublishedBlogs = async (req: Request, res: Response) => {
     const [blogs, totalBlogs] = await Promise.all([
       Blog.find(filter)
         .select(
-          "title slug excerpt seoKeywords coverImage category tags publishedAt author coAuthors views createdAt docType",
+          "title slug excerpt seoKeywords coverImage category tags publishedAt author coAuthors externalCoAuthors views createdAt docType",
         )
         .populate("author", "name email avatar")
         .populate("coAuthors", "name email avatar")
@@ -456,6 +513,7 @@ export const updateBlog = async (req: Request, res: Response) => {
       category,
       tags,
       coAuthors,
+      externalCoAuthors,
     } = req.body;
 
     const files = req.files as
@@ -501,6 +559,27 @@ export const updateBlog = async (req: Request, res: Response) => {
           : req.body["coAuthors[]"];
 
       blog.coAuthors = parseCoAuthorIds(rawCoAuthors);
+    }
+
+    // Update external co-authors only when the field is supplied.
+    const hasExternalCoAuthors =
+      Object.prototype.hasOwnProperty.call(
+        req.body,
+        "externalCoAuthors",
+      ) ||
+      Object.prototype.hasOwnProperty.call(
+        req.body,
+        "externalCoAuthors[]",
+      );
+
+    if (hasExternalCoAuthors) {
+      const rawExternalCoAuthors =
+        externalCoAuthors !== undefined
+          ? externalCoAuthors
+          : req.body["externalCoAuthors[]"];
+
+      blog.externalCoAuthors =
+        parseExternalCoAuthors(rawExternalCoAuthors);
     }
 
     // Update cover image.
@@ -565,7 +644,10 @@ export const updateBlog = async (req: Request, res: Response) => {
 
     return res.status(500).json({
       success: false,
-      message: "Failed to update blog",
+      message:
+        error instanceof Error
+          ? error.message
+          : "Failed to update blog",
     });
   }
 };

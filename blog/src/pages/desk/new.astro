@@ -800,7 +800,8 @@ const categories = [
                 let autosaveTimeout: any = null;
                 let isSubmitting = false;
                 let isImageUploading = false;
-                let selectedCoAuthors: { name: string; id?: string }[] = [];
+                let selectedCoAuthors: { name: string; id: string }[] = [];
+                let externalCoAuthors: string[] = [];
 
                 const STORAGE_KEY = 'the_entablature_editor_state_v30';
                 const MAX_BLOG_WORDS = 3000;
@@ -1105,38 +1106,84 @@ const categories = [
 
                 function renderSelectedAuthorsTags() {
                     if (!selectedAuthorsContainer || !authorSearchInput) return;
+
                     selectedAuthorsContainer.innerHTML = '';
 
-                    selectedCoAuthors.forEach((authorObj, idx) => {
+                    const contributors = [
+                        ...selectedCoAuthors.map((author) => ({
+                            name: author.name,
+                            type: 'registered' as const,
+                        })),
+                        ...externalCoAuthors.map((name) => ({
+                            name,
+                            type: 'external' as const,
+                        })),
+                    ];
+
+                    contributors.forEach((contributor, idx) => {
                         const rowItem = document.createElement('div');
+
                         rowItem.className =
                             'author-chip group flex items-center justify-between w-full bg-card hover:bg-accent/50 px-3 py-2 rounded-xl text-xs font-semibold text-foreground border border-border/80 shadow-xs transition-all';
-                        rowItem.innerHTML = `
-              <div class="flex items-center gap-2.5 min-w-0">
-                <div class="w-6 h-6 rounded-full bg-accent text-accent-foreground flex items-center justify-center font-extrabold text-[11px] shrink-0">${authorObj.name.charAt(0).toUpperCase()}</div>
-                <span class="truncate">${authorObj.name}</span>
-              </div>
-              <button type="button" class="remove-author-btn text-muted-foreground hover:text-rose-600 font-bold p-1 cursor-pointer transition-colors" data-idx="${idx}" title="Remove contributor">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-              </button>
-            `;
+
+                        const left = document.createElement('div');
+                        left.className = 'flex items-center gap-2.5 min-w-0';
+
+                        const avatar = document.createElement('div');
+                        avatar.className =
+                            'w-6 h-6 rounded-full bg-accent text-accent-foreground flex items-center justify-center font-extrabold text-[11px] shrink-0';
+
+                        avatar.textContent = contributor.name
+                            .charAt(0)
+                            .toUpperCase();
+
+                        const name = document.createElement('span');
+                        name.className = 'truncate';
+                        name.textContent = contributor.name;
+
+                        const typeLabel = document.createElement('span');
+                        typeLabel.className =
+                            'text-[9px] font-bold uppercase tracking-wide text-muted-foreground shrink-0';
+
+                        typeLabel.textContent =
+                            contributor.type === 'registered'
+                                ? 'Registered'
+                                : 'External';
+
+                        left.append(avatar, name, typeLabel);
+
+                        const removeButton = document.createElement('button');
+                        removeButton.type = 'button';
+                        removeButton.className =
+                            'remove-author-btn text-muted-foreground hover:text-rose-600 font-bold p-1 cursor-pointer transition-colors';
+                        removeButton.title = 'Remove contributor';
+                        removeButton.innerHTML = `
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor"
+                stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+        `;
+
+                        removeButton.onclick = (ev) => {
+                            ev.stopPropagation();
+
+                            if (contributor.type === 'registered') {
+                                selectedCoAuthors.splice(idx, 1);
+                            } else {
+                                const externalIndex =
+                                    idx - selectedCoAuthors.length;
+
+                                externalCoAuthors.splice(externalIndex, 1);
+                            }
+
+                            renderSelectedAuthorsTags();
+                            triggerAutosave();
+                        };
+
+                        rowItem.append(left, removeButton);
                         selectedAuthorsContainer.appendChild(rowItem);
                     });
-
-                    selectedAuthorsContainer
-                        .querySelectorAll('.remove-author-btn')
-                        .forEach((btn) => {
-                            (btn as HTMLElement).onclick = (ev) => {
-                                ev.stopPropagation();
-                                const idx = parseInt(
-                                    btn.getAttribute('data-idx') || '0',
-                                    10,
-                                );
-                                selectedCoAuthors.splice(idx, 1);
-                                renderSelectedAuthorsTags();
-                                triggerAutosave();
-                            };
-                        });
                 }
 
                 renderSelectedAuthorsTags();
@@ -1183,14 +1230,20 @@ const categories = [
                                         const emailDisplay = u.email
                                             ? `(${u.email})`
                                             : '';
-                                        if (
+                                        const alreadySelected =
                                             selectedCoAuthors.some(
-                                                (a) =>
-                                                    a.id === userId ||
-                                                    a.name === identifier,
-                                            )
-                                        )
-                                            return;
+                                                (author) =>
+                                                    author.id === userId ||
+                                                    author.name.toLowerCase() ===
+                                                        identifier.toLowerCase(),
+                                            ) ||
+                                            externalCoAuthors.some(
+                                                (name) =>
+                                                    name.toLowerCase() ===
+                                                    identifier.toLowerCase(),
+                                            );
+
+                                        if (alreadySelected) return;
 
                                         const item =
                                             document.createElement('div');
@@ -1235,30 +1288,44 @@ const categories = [
                         }, 250);
                     };
 
-                    authorSearchInput.onkeydown = (e: any) => {
-                        if (
-                            e.key === 'Enter' &&
-                            authorSearchInput.value.trim()
-                        ) {
-                            e.preventDefault();
+                    authorSearchInput.onkeydown = (e: KeyboardEvent) => {
+                        if (e.key !== 'Enter') return;
 
-                            const val = authorSearchInput.value.trim();
+                        const value = authorSearchInput.value.trim();
 
-                            const existingAuthor = selectedCoAuthors.some(
+                        if (!value) return;
+
+                        e.preventDefault();
+
+                        const normalizedName = value.toLowerCase();
+
+                        const alreadyExists =
+                            selectedCoAuthors.some(
                                 (author) =>
                                     author.name.toLowerCase() ===
-                                    val.toLowerCase(),
+                                    normalizedName,
+                            ) ||
+                            externalCoAuthors.some(
+                                (name) => name.toLowerCase() === normalizedName,
                             );
 
-                            if (!existingAuthor) {
-                                alert(
-                                    'Please select a registered user from the search suggestions.',
-                                );
-                            }
-
+                        if (alreadyExists) {
                             authorSearchInput.value = '';
                             authorSuggestionsDropdown?.classList.add('hidden');
+                            return;
                         }
+
+                        externalCoAuthors.push(value);
+
+                        authorSearchInput.value = '';
+                        authorSuggestionsDropdown?.classList.add('hidden');
+
+                        if (authorSuggestionsDropdown) {
+                            authorSuggestionsDropdown.innerHTML = '';
+                        }
+
+                        renderSelectedAuthorsTags();
+                        triggerAutosave();
                     };
 
                     document.addEventListener('click', (ev: any) => {
@@ -2135,7 +2202,71 @@ const categories = [
                         }
 
                         if (Array.isArray(draft.coAuthors)) {
-                            selectedCoAuthors = draft.coAuthors;
+                            // Migrate old drafts: name-only entries become external co-authors.
+                            const registeredAuthors = draft.coAuthors.filter(
+                                (author: any) =>
+                                    author &&
+                                    typeof author.id === 'string' &&
+                                    /^[a-f\d]{24}$/i.test(author.id),
+                            );
+
+                            const legacyExternalNames = draft.coAuthors
+                                .filter(
+                                    (author: any) =>
+                                        author &&
+                                        typeof author.name === 'string' &&
+                                        (!author.id ||
+                                            !/^[a-f\d]{24}$/i.test(author.id)),
+                                )
+                                .map((author: any) => author.name.trim())
+                                .filter(Boolean);
+
+                            selectedCoAuthors = registeredAuthors;
+
+                            externalCoAuthors = [
+                                ...new Set(
+                                    [
+                                        ...(Array.isArray(
+                                            draft.externalCoAuthors,
+                                        )
+                                            ? draft.externalCoAuthors
+                                            : []),
+                                        ...legacyExternalNames,
+                                    ]
+                                        .filter(
+                                            (name: unknown): name is string =>
+                                                typeof name === 'string',
+                                        )
+                                        .map((name: string) => name.trim())
+                                        .filter(Boolean)
+                                        .map((name: string) =>
+                                            name.toLowerCase(),
+                                        ),
+                                ),
+                            ];
+
+                            // Restore original casing from saved names.
+                            externalCoAuthors = [
+                                ...(Array.isArray(draft.externalCoAuthors)
+                                    ? draft.externalCoAuthors.filter(
+                                          (name: unknown): name is string =>
+                                              typeof name === 'string' &&
+                                              !!name.trim(),
+                                      )
+                                    : []),
+                                ...legacyExternalNames,
+                            ].filter(
+                                (name, index, names) =>
+                                    names.findIndex(
+                                        (item) =>
+                                            item.toLowerCase() ===
+                                            name.toLowerCase(),
+                                    ) === index,
+                            );
+
+                            renderSelectedAuthorsTags();
+                        } else if (Array.isArray(draft.externalCoAuthors)) {
+                            externalCoAuthors = draft.externalCoAuthors;
                             renderSelectedAuthorsTags();
                         }
 
@@ -2198,6 +2329,7 @@ const categories = [
                                 : '',
                             category: selectedCategory,
                             coAuthors: selectedCoAuthors || [],
+                            externalCoAuthors: externalCoAuthors || [],
                             coverImageBase64: coverImageBase64 || '',
                             pdfAttachments: pdfAttachments || [],
                             updatedAt: Date.now(),
@@ -2487,29 +2619,35 @@ const categories = [
 
                         if (invalidAuthors.length > 0) {
                             alert(
-                                `Invalid contributor selection: ${invalidAuthors.map((a) => a.name).join(', ')}. Please remove and select them again from registered users.`,
+                                `Invalid registered contributor selection: ${invalidAuthors
+                                    .map((author) => author.name)
+                                    .join(', ')}`,
                             );
                             return;
                         }
 
                         const coAuthorIds = [
                             ...new Set(
-                                selectedCoAuthors.map((author) => author.id!),
+                                selectedCoAuthors.map((author) => author.id),
                             ),
                         ];
 
-                        const coAuthorNames = selectedCoAuthors.map(
-                            (author) => author.name,
+                        const cleanExternalCoAuthors = [
+                            ...new Map(
+                                externalCoAuthors
+                                    .map((name) => name.trim())
+                                    .filter(Boolean)
+                                    .map((name) => [name.toLowerCase(), name]),
+                            ).values(),
+                        ];
+
+                        // Contributor names must not be stored in tags.
+                        formData.append('tags', selectedCategory || '');
+
+                        formData.append(
+                            'externalCoAuthors',
+                            JSON.stringify(cleanExternalCoAuthors),
                         );
-
-                        const combinedTags = [
-                            selectedCategory,
-                            ...coAuthorNames,
-                        ]
-                            .filter(Boolean)
-                            .join(', ');
-                        formData.append('tags', combinedTags);
-
                         coAuthorIds.forEach((id) => {
                             formData.append('coAuthors[]', id!);
                         });
@@ -2617,11 +2755,9 @@ const categories = [
                 const menuDraft = document.getElementById('menu-btn-draft');
 
                 if (pubBtn) pubBtn.onclick = () => submitCreation(false);
-                if (dftBtn)
-                    dftBtn.onclick = () => {
-                        selectedCoAuthors = [];
-                        submitCreation(true);
-                    };
+                if (dftBtn) {
+                    dftBtn.onclick = () => submitCreation(true);
+                }
                 if (menuPub) menuPub.onclick = () => submitCreation(false);
                 if (menuDraft) menuDraft.onclick = () => submitCreation(true);
             }

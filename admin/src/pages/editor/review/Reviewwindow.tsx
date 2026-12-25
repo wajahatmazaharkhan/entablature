@@ -62,7 +62,8 @@ interface Blog {
     createdAt: string;
     publishedAt?: string | null;
     author: Author;
-    coAuthors?: Author[]; // 👈 Added for multiple authors display
+    coAuthors?: Author[];
+    externalCoAuthors?: string[];
     views: number;
     pdfs: PdfAttachment[];
     csv: CsvAttachment;
@@ -239,6 +240,7 @@ export default function ReviewWindow() {
     const readTime = Math.max(1, Math.ceil(wordCount / 200));
     const totalAttachments = (blog.pdfs?.length || 0) + (blog.csv?.url ? 1 : 0);
     const coAuthors = blog.coAuthors || [];
+    const externalCoAuthors = blog.externalCoAuthors || [];
 
     return (
         <div className="-m-4 text-slate-900 selection:bg-indigo-100 selection:text-indigo-900 sm:-m-6">
@@ -384,14 +386,17 @@ export default function ReviewWindow() {
                                 </div>
 
                                 {/* Co-Authors Box */}
-                                {coAuthors.length > 0 && (
+
+                                {/* Co-Authors Box */}
+                                {(coAuthors.length > 0 || externalCoAuthors.length > 0) && (
                                     <div className="mt-4 rounded-2xl border border-slate-100 bg-slate-50/50 p-5">
                                         <div className="mb-4 flex items-center gap-2">
                                             <Users className="h-4 w-4 text-slate-400" />
                                             <h4 className="text-[11px] font-bold uppercase tracking-widest text-slate-500">
-                                                Co-Authors ({coAuthors.length})
+                                                Contributors ({coAuthors.length + externalCoAuthors.length})
                                             </h4>
                                         </div>
+
                                         <div className="flex flex-wrap gap-3">
                                             {coAuthors.map((coAuthor) => (
                                                 <div
@@ -402,17 +407,14 @@ export default function ReviewWindow() {
                                                         <img
                                                             src={
                                                                 coAuthor.avatar ||
-                                                                "https://media.istockphoto.com/id/1300845620/vector/user-icon-flat-isolated-on-white-background-user-symbol-vector-illustration.jpg?s=612x612&w=0&k=20&c=yBeyba0hUkh14_jgv1OKqIH0CCSWU_4ckRkAoy2p73o="
+                                                                "https://ui-avatars.com/api/?name=" +
+                                                                encodeURIComponent(coAuthor.name)
                                                             }
                                                             alt={coAuthor.name}
                                                             className="h-full w-full object-cover"
-                                                            onError={(e) => {
-                                                                e.currentTarget.onerror = null;
-                                                                e.currentTarget.src =
-                                                                    "https://media.istockphoto.com/id/1300845620/vector/user-icon-flat-isolated-on-white-background-user-symbol-vector-illustration.jpg?s=612x612&w=0&k=20&c=yBeyba0hUkh14_jgv1OKqIH0CCSWU_4ckRkAoy2p73o=";
-                                                            }}
                                                         />
                                                     </div>
+
                                                     <div>
                                                         <p className="text-sm font-bold text-slate-900">
                                                             {coAuthor.name}
@@ -422,12 +424,36 @@ export default function ReviewWindow() {
                                                                 @{coAuthor.username}
                                                             </p>
                                                         )}
+                                                        <span className="text-[10px] font-semibold uppercase tracking-wide text-blue-600">
+                                                            Registered
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            ))}
+
+                                            {externalCoAuthors.map((name, index) => (
+                                                <div
+                                                    key={`external-${index}`}
+                                                    className="flex items-center gap-3 rounded-xl bg-white px-3 py-2 shadow-sm ring-1 ring-inset ring-amber-200"
+                                                >
+                                                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-amber-50 text-sm font-bold text-amber-700">
+                                                        {name.charAt(0).toUpperCase()}
+                                                    </div>
+
+                                                    <div>
+                                                        <p className="text-sm font-bold text-slate-900">
+                                                            {name}
+                                                        </p>
+                                                        <span className="text-[10px] font-semibold uppercase tracking-wide text-amber-600">
+                                                            External Contributor
+                                                        </span>
                                                     </div>
                                                 </div>
                                             ))}
                                         </div>
                                     </div>
                                 )}
+
                             </div>
                         </div>
 
@@ -448,47 +474,47 @@ export default function ReviewWindow() {
                             </div>
 
                             <div className="p-6 space-y-4">
-                               {/* PDFs */}
-{blog.pdfs?.map((pdf, idx) => (
-    <div
-        key={idx}
-        className="group flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-slate-100 bg-white p-4 shadow-sm transition-all hover:border-slate-200 hover:shadow-md"
-    >
-        <div className="flex min-w-0 items-center gap-4 sm:flex-1">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-red-50 text-red-600 ring-1 ring-inset ring-red-100">
-                <FileText className="h-6 w-6" />
-            </div>
-            <div className="min-w-0">
-                <p
-                    title={pdf.originalName}
-                    className="truncate text-sm font-bold text-slate-900 group-hover:text-indigo-600 transition-colors"
-                >
-                    {pdf.originalName}
-                </p>
-                <p className="text-xs font-medium text-slate-500">
-                    PDF Document
-                </p>
-            </div>
-        </div>
-        <div className="flex shrink-0 items-center gap-2">
-            <a
-                href={pdf.url}
-                target="_blank"
-                rel="noreferrer"
-                className="flex-1 sm:flex-none justify-center rounded-xl bg-slate-50 px-5 py-2.5 text-xs font-bold text-slate-700 shadow-sm ring-1 ring-inset ring-slate-200 transition-colors hover:bg-slate-100 text-center"
-            >
-                Preview
-            </a>
-            <a
-                href={pdf.url}
-                download
-                className="flex h-[38px] w-[38px] items-center justify-center rounded-xl bg-white text-slate-500 shadow-sm ring-1 ring-inset ring-slate-200 transition-colors hover:bg-slate-50 hover:text-slate-900"
-            >
-                <Download className="h-4 w-4" />
-            </a>
-        </div>
-    </div>
-))}
+                                {/* PDFs */}
+                                {blog.pdfs?.map((pdf, idx) => (
+                                    <div
+                                        key={idx}
+                                        className="group flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-slate-100 bg-white p-4 shadow-sm transition-all hover:border-slate-200 hover:shadow-md"
+                                    >
+                                        <div className="flex min-w-0 items-center gap-4 sm:flex-1">
+                                            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-red-50 text-red-600 ring-1 ring-inset ring-red-100">
+                                                <FileText className="h-6 w-6" />
+                                            </div>
+                                            <div className="min-w-0">
+                                                <p
+                                                    title={pdf.originalName}
+                                                    className="truncate text-sm font-bold text-slate-900 group-hover:text-indigo-600 transition-colors"
+                                                >
+                                                    {pdf.originalName}
+                                                </p>
+                                                <p className="text-xs font-medium text-slate-500">
+                                                    PDF Document
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <div className="flex shrink-0 items-center gap-2">
+                                            <a
+                                                href={pdf.url}
+                                                target="_blank"
+                                                rel="noreferrer"
+                                                className="flex-1 sm:flex-none justify-center rounded-xl bg-slate-50 px-5 py-2.5 text-xs font-bold text-slate-700 shadow-sm ring-1 ring-inset ring-slate-200 transition-colors hover:bg-slate-100 text-center"
+                                            >
+                                                Preview
+                                            </a>
+                                            <a
+                                                href={pdf.url}
+                                                download
+                                                className="flex h-[38px] w-[38px] items-center justify-center rounded-xl bg-white text-slate-500 shadow-sm ring-1 ring-inset ring-slate-200 transition-colors hover:bg-slate-50 hover:text-slate-900"
+                                            >
+                                                <Download className="h-4 w-4" />
+                                            </a>
+                                        </div>
+                                    </div>
+                                ))}
 
                                 {/* CSV */}
                                 {blog.csv?.url && (
@@ -649,15 +675,14 @@ export default function ReviewWindow() {
                                         {blog.docType}
                                     </div>
                                 </div>
-                                {coAuthors.length > 0 && (
+                                {(coAuthors.length > 0 || externalCoAuthors.length > 0) && (
                                     <div>
                                         <label className="text-[10px] font-bold uppercase tracking-widest text-slate-400">
-                                            Co-Authors
+                                            All Contributors
                                         </label>
+
                                         <div className="mt-1.5 w-full rounded-xl bg-slate-50 p-3 text-sm font-semibold text-slate-700 ring-1 ring-inset ring-slate-200/60">
-                                            {coAuthors
-                                                .map((c) => c.name)
-                                                .join(', ')}
+                                            {[...coAuthors.map((c) => c.name), ...externalCoAuthors].join(', ')}
                                         </div>
                                     </div>
                                 )}

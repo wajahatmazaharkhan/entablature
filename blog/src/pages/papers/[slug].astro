@@ -89,6 +89,7 @@ if (!blog) {
             { name: 'Viral Vaghela', email: 'viral@example.com', avatar: '' },
             { name: 'Weborium', email: 'support@weborium.me', avatar: '' },
         ],
+        externalCoAuthors: [],
         category: 'International Relations',
         tags: ['Diplomacy', 'AI', 'Geopolitics', 'Cyber Governance'],
         seoKeywords: ['diplomacy', 'cyber governance', 'policy simulation'],
@@ -129,6 +130,30 @@ if (Array.isArray(blog.coAuthors)) {
         }
     });
 }
+
+// Add external contributors without duplicating existing authors
+if (Array.isArray(blog.externalCoAuthors)) {
+    blog.externalCoAuthors.forEach((name: string, index: number) => {
+        const normalizedName = name?.trim();
+
+        if (!normalizedName) return;
+
+        const alreadyExists = Array.from(authorMap.values()).some(
+            (author: any) =>
+                author.name.trim().toLowerCase() ===
+                normalizedName.toLowerCase()
+        );
+
+        if (!alreadyExists) {
+            authorMap.set(`external-${index}-${normalizedName.toLowerCase()}`, {
+                name: normalizedName,
+                email: 'External Contributor',
+                avatar: '',
+            });
+        }
+    });
+}
+
 const unifiedAuthors = Array.from(authorMap.values());
 const primaryAuthor = unifiedAuthors[0] || {
     name: 'Researcher',
