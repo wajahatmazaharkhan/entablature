@@ -23,6 +23,7 @@ export interface IBlog {
   seoKeywords: string[];
   author: mongoose.Types.ObjectId;
   coAuthors: mongoose.Types.ObjectId[]; // 👈 Added for multiple authors
+  externalCoAuthors: string[]; // Manually added, unregistered contributors
   category: string;
   tags: string[];
   status: "DRAFT" | "PENDING" | "APPROVED" | "PUBLISHED" | "REJECTED";
@@ -126,6 +127,13 @@ const blogSchema = new Schema<IBlog>(
         ref: "User",
       },
     ],
+
+    externalCoAuthors: {
+      type: [String],
+      default: [],
+      trim: true,
+    },
+
 
     views: {
       type: Number,
