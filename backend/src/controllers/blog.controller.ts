@@ -13,6 +13,70 @@ import {
 import emailService from "../services/email.service.js";
 import BlogView from "../models/blogView.model.js";
 
+
+/**
+ * Parses co-author IDs from JSON or multipart FormData.
+ *
+ * Supported payloads:
+ * - coAuthors: ["id1", "id2"]
+ * - coAuthors: "id1"
+ * - coAuthors: "[\"id1\", \"id2\"]"
+ * - coAuthors[]: repeated multipart fields
+ */
+const parseCoAuthorIds = (
+  raw: unknown,
+): mongoose.Types.ObjectId[] => {
+  if (raw === undefined || raw === null || raw === "") {
+    return [];
+  }
+
+  let values: unknown[] = [];
+
+  if (Array.isArray(raw)) {
+    values = raw;
+  } else if (typeof raw === "string") {
+    const trimmed = raw.trim();
+
+    if (trimmed.startsWith("[")) {
+      try {
+        const parsed: unknown = JSON.parse(trimmed);
+
+        if (!Array.isArray(parsed)) {
+          throw new Error("coAuthors must be an array");
+        }
+
+        values = parsed;
+      } catch {
+        throw new Error("Invalid coAuthors JSON format");
+      }
+    } else {
+      values = [trimmed];
+    }
+  } else {
+    throw new Error("Invalid coAuthors format");
+  }
+
+  const ids = values.map((value) => {
+    if (
+      typeof value !== "string" ||
+      !mongoose.Types.ObjectId.isValid(value.trim())
+    ) {
+      throw new Error(`Invalid co-author ID: ${String(value)}`);
+    }
+
+    return value.trim();
+  });
+
+  return [
+    ...new Map(
+      ids.map((id) => [
+        id.toLowerCase(),
+        new mongoose.Types.ObjectId(id),
+      ]),
+    ).values(),
+  ];
+};
+
 // Helper to safely delete local temporary files
 const safeUnlink = (filePath?: string) => {
   if (filePath && fs.existsSync(filePath)) {
@@ -118,9 +182,9 @@ export const createBlog = async (req: Request, res: Response) => {
       ? tags
       : typeof tags === "string"
         ? tags
-            .split(",")
-            .map((t: string) => t.trim())
-            .filter(Boolean)
+          .split(",")
+          .map((t: string) => t.trim())
+          .filter(Boolean)
         : [];
 
     // 🛠️ Parse Sir's SEO keywords from comma-separated string to array
@@ -128,22 +192,18 @@ export const createBlog = async (req: Request, res: Response) => {
       ? seoKeywords
       : typeof seoKeywords === "string"
         ? seoKeywords
-            .split(",")
-            .map((k: string) => k.trim())
-            .filter(Boolean)
+          .split(",")
+          .map((k: string) => k.trim())
+          .filter(Boolean)
         : [];
 
-    // Safely parse coAuthors array of IDs from FormData or request body
-    let parsedCoAuthors: mongoose.Types.ObjectId[] = [];
-    const rawCoAuthors = coAuthors || req.body["coAuthors[]"];
-    if (rawCoAuthors) {
-      const coAuthorArray = Array.isArray(rawCoAuthors)
-        ? rawCoAuthors
-        : [rawCoAuthors];
-      parsedCoAuthors = coAuthorArray
-        .filter((id) => mongoose.Types.ObjectId.isValid(id))
-        .map((id) => new mongoose.Types.ObjectId(id));
-    }
+    // Parse co-author IDs from JSON or multipart FormData
+    const rawCoAuthors =
+      coAuthors !== undefined
+        ? coAuthors
+        : req.body["coAuthors[]"];
+
+    const parsedCoAuthors = parseCoAuthorIds(rawCoAuthors);
 
     const finalStatus = status === "DRAFT" ? "DRAFT" : "DRAFT";
     const publishedAt = new Date();
@@ -381,14 +441,30 @@ export const updateBlog = async (req: Request, res: Response) => {
   try {
     const { id } = req.params;
 
-    const { title, slug, content, excerpt, category, tags } = req.body;
+    if (!mongoose.Types.ObjectId.isValid(String(id))) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid blog ID",
+      });
+    }
 
-    const files = req.files as {
-      coverImage?: Express.Multer.File[];
-      pdfs?: Express.Multer.File[];
-    };
+    const {
+      title,
+      slug,
+      content,
+      excerpt,
+      category,
+      tags,
+      coAuthors,
+    } = req.body;
 
-    // Find existing blog
+    const files = req.files as
+      | {
+        coverImage?: Express.Multer.File[];
+        pdfs?: Express.Multer.File[];
+      }
+      | undefined;
+
     const blog = await Blog.findById(id);
 
     if (!blog) {
@@ -398,28 +474,41 @@ export const updateBlog = async (req: Request, res: Response) => {
       });
     }
 
-    // -------------------------
-    // UPDATE TEXT FIELDS
-    // -------------------------
-
+    // Update text fields only when supplied.
     if (title !== undefined) blog.title = title;
     if (slug !== undefined) blog.slug = slug;
     if (content !== undefined) blog.content = content;
     if (excerpt !== undefined) blog.excerpt = excerpt;
     if (category !== undefined) blog.category = category;
-    if (tags !== undefined) blog.tags = tags;
 
-    // -------------------------
-    // UPDATE COVER IMAGE
-    // -------------------------
+    if (tags !== undefined) {
+      blog.tags = Array.isArray(tags)
+        ? tags
+        : typeof tags === "string"
+          ? tags.split(",").map((tag: string) => tag.trim()).filter(Boolean)
+          : [];
+    }
 
-    if (files?.coverImage && files.coverImage.length > 0) {
-      // Delete old cover image
+    // Update co-authors only when the request contains the field.
+    const hasCoAuthors =
+      Object.prototype.hasOwnProperty.call(req.body, "coAuthors") ||
+      Object.prototype.hasOwnProperty.call(req.body, "coAuthors[]");
+
+    if (hasCoAuthors) {
+      const rawCoAuthors =
+        coAuthors !== undefined
+          ? coAuthors
+          : req.body["coAuthors[]"];
+
+      blog.coAuthors = parseCoAuthorIds(rawCoAuthors);
+    }
+
+    // Update cover image.
+    if (files?.coverImage?.length) {
       if (blog.coverImage?.publicId) {
         await deleteCloudnery(blog.coverImage.publicId);
       }
 
-      // Upload new cover image
       const result = await uploadoncloudinary(files.coverImage[0].path);
 
       if (!result) {
@@ -435,22 +524,16 @@ export const updateBlog = async (req: Request, res: Response) => {
       };
     }
 
-    // -------------------------
-    // UPDATE PDFs
-    // -------------------------
-
-    if (files?.pdfs && files.pdfs.length > 0) {
-      // Delete old PDFs
+    // Update PDFs.
+    if (files?.pdfs?.length) {
       for (const pdf of blog.pdfs) {
         if (pdf.publicId) {
           await deleteCloudnery(pdf.publicId);
         }
       }
 
-      // Remove old PDFs
       blog.pdfs = [];
 
-      // Upload new PDFs
       for (const file of files.pdfs) {
         const result = await uploadoncloudinary(file.path);
 
@@ -466,10 +549,16 @@ export const updateBlog = async (req: Request, res: Response) => {
 
     await blog.save();
 
+    // Return populated author information.
+    const updatedBlog = await Blog.findById(blog._id)
+      .populate("author", "name email avatar")
+      .populate("coAuthors", "name email avatar")
+      .lean();
+
     return res.status(200).json({
       success: true,
       message: "Blog updated successfully",
-      blog,
+      blog: updatedBlog,
     });
   } catch (error) {
     console.error("Update blog error:", error);

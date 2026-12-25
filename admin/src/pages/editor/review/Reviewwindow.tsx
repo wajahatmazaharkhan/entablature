@@ -340,7 +340,7 @@ export default function ReviewWindow() {
                                     {blog.title}
                                 </h1>
 
-                                <p className="mt-6 border-l-4 border-indigo-500 pl-4 text-lg leading-relaxed text-slate-600">
+                                <p className="mt-6 text-justify border-l-4 border-indigo-500 pl-4 text-lg leading-relaxed text-slate-600">
                                     {blog.excerpt}
                                 </p>
 
