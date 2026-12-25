@@ -3,6 +3,7 @@ import { ClientRouter } from 'astro:transitions';
 import SEOHead from '../../components/SEOHead.astro';
 import CookieNotice from '../../components/CookieNotice';
 import '../../styles/globals.css';
+import IISPPRLogo from '../../assets/IISPPR_logo.png';
 
 export const prerender = false;
 
@@ -24,17 +25,21 @@ try {
         signal: controller.signal,
         headers: { Accept: 'application/json' },
     });
+
     clearTimeout(timeoutId);
 
     if (res.ok) {
         const data = await res.json();
         if (data.success && data.blog) {
             blog = data.blog;
+            console.log(blog);
         }
     }
 } catch (e) {
     console.error('Fetch error:', e);
 }
+
+const logoUrl = String(IISPPRLogo.src);
 
 // Fallback preview data if database is unreachable
 if (!blog) {
@@ -185,28 +190,26 @@ const authorName = primaryAuthor.name;
         />
 
         <!-- 🛠️ Sir's SEO Requirement: Injects dynamic keyword meta tags from database -->
-        {
-            blog.seoKeywords && blog.seoKeywords.length > 0 && (
-                <>
-                    <meta
-                        name="keywords"
-                        content={
-                            Array.isArray(blog.seoKeywords)
-                                ? blog.seoKeywords.join(', ')
-                                : blog.seoKeywords
-                        }
-                    />
-                    <meta
-                        property="article:tag"
-                        content={
-                            Array.isArray(blog.seoKeywords)
-                                ? blog.seoKeywords.join(', ')
-                                : blog.seoKeywords
-                        }
-                    />
-                </>
-            )
-        }
+        {blog.seoKeywords && blog.seoKeywords.length > 0 && (
+            <>
+                <meta
+                    name="keywords"
+                    content={
+                        Array.isArray(blog.seoKeywords)
+                            ? blog.seoKeywords.join(', ')
+                            : blog.seoKeywords
+                    }
+                />
+                <meta
+                    property="article:tag"
+                    content={
+                        Array.isArray(blog.seoKeywords)
+                            ? blog.seoKeywords.join(', ')
+                            : blog.seoKeywords
+                    }
+                />
+            </>
+        )}
 
         <script
             type="application/ld+json"
@@ -223,7 +226,6 @@ const authorName = primaryAuthor.name;
                 },
             })}
         />
-
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link rel="preconnect" href="https://res.cloudinary.com" crossorigin />
@@ -305,6 +307,59 @@ const authorName = primaryAuthor.name;
             }
             .blog-prose p {
                 margin-bottom: 1.35rem;
+                text-align: justify;
+                text-justify: inter-word;
+                text-align-last: left;
+            }
+
+            .blog-prose a {
+                color: var(--primary);
+                text-decoration: underline;
+                text-underline-offset: 4px;
+                font-weight: 600;
+
+                /* Prevent long URLs from overflowing */
+                overflow-wrap: anywhere;
+                word-break: normal;
+                max-width: 100%;
+            }
+
+            .blog-prose {
+                min-width: 0;
+                max-width: 100%;
+                overflow-wrap: break-word;
+            }
+
+            .blog-prose img,
+            .blog-prose video,
+            .blog-prose iframe {
+                max-width: 100%;
+            }
+
+            .blog-prose pre {
+                max-width: 100%;
+                overflow-x: auto;
+                white-space: pre;
+            }
+
+            .blog-prose code {
+                overflow-wrap: anywhere;
+            }
+
+            .blog-prose table {
+                max-width: 100%;
+            }
+
+            .blog-prose th,
+            .blog-prose td {
+                overflow-wrap: break-word;
+                word-break: normal;
+            }
+
+            .blog-prose table,
+            .blog-prose table th,
+            .blog-prose table td {
+                text-align: revert;
             }
             .blog-prose ul {
                 list-style-type: disc;
@@ -340,7 +395,11 @@ const authorName = primaryAuthor.name;
                 font-family: 'Plus Jakarta Sans', sans-serif;
                 border-left: 4px solid var(--primary);
                 padding: 1rem 1.25rem;
-                background: linear-gradient(135deg, var(--accent) 0%, var(--secondary) 100%);
+                background: linear-gradient(
+                    135deg,
+                    var(--accent) 0%,
+                    var(--secondary) 100%
+                );
                 border-radius: 0 20px 20px 0;
                 color: var(--primary);
                 font-style: italic;
@@ -422,17 +481,14 @@ const authorName = primaryAuthor.name;
                 transform: translateX(-50%);
                 border-width: 4px;
                 border-style: solid;
-                border-color: transparent transparent var(--brand-dark) transparent;
+                border-color: transparent transparent var(--brand-dark)
+                    transparent;
             }
         </style>
     </head>
-    <body
-        class="text-foreground antialiased min-h-screen flex flex-col m-0 p-0 font-sans select-none relative"
-    >
+    <body class="text-foreground antialiased min-h-screen flex flex-col m-0 p-0 font-sans select-none relative">
         <!-- Top Sticky Floating Glassmorphism Navbar -->
-        <header
-            class="h-[64px] sm:h-[74px] px-3.5 sm:px-12 flex items-center justify-between shrink-0 z-40 bg-card/80 backdrop-blur-2xl border-b border-white/90 sticky top-0 shadow-[0_4px_25px_rgb(47_122_64/0.06)]"
-        >
+        <header class="h-[64px] sm:h-[74px] px-3.5 sm:px-12 flex items-center justify-between shrink-0 z-40 bg-card/80 backdrop-blur-2xl border-b border-white/90 sticky top-0 shadow-[0_4px_25px_rgb(47_122_64/0.06)]">
             <div class="flex items-center gap-2 sm:gap-3.5 min-w-0">
                 <a
                     href="/discover"
@@ -451,22 +507,26 @@ const authorName = primaryAuthor.name;
                         <path
                             stroke-linecap="round"
                             stroke-linejoin="round"
-                            d="M15 19l-7-7 7-7"></path>
+                            d="M15 19l-7-7 7-7"
+                        ></path>
                     </svg>
                     <span class="hidden xs:inline">Discover</span>
                 </a>
                 <span class="text-border hidden sm:inline">/</span>
-                <span
-                    class="text-[11px] sm:text-xs font-extrabold text-primary uppercase tracking-wider truncate max-w-[110px] sm:max-w-xs"
-                    >{blog.category}</span
-                >
+                <span class="text-[11px] sm:text-xs font-extrabold text-primary uppercase tracking-wider truncate max-w-[110px] sm:max-w-xs">
+                    {blog.category}
+                </span>
             </div>
 
-            <a href="/" class="flex items-center shrink-0" title="Entablature by IISPPR">
+            <a
+                href="/"
+                class="flex items-center shrink-0"
+                title="Entablature by IISPPR"
+            >
                 <img
-                    src={THE_ENTABLATURE_LOGO}
+                    src={logoUrl}
                     alt="Entablature by IISPPR"
-                    class="h-7 sm:h-9 w-auto object-contain drop-shadow-md"
+                    class="h-7 sm:h-9 w-auto object-contain drop-shadow-md rounded-full"
                 />
             </a>
 
@@ -495,135 +555,110 @@ const authorName = primaryAuthor.name;
         </header>
 
         <!-- Main Reader Canvas Optimized for Mobile & Desktop -->
-        <main
-            class="flex-1 w-full max-w-[940px] mx-auto px-3 sm:px-6 py-5 sm:py-14 flex flex-col gap-6 sm:gap-8 safe-bottom"
-        >
+        <main class="flex-1 w-full max-w-[940px] mx-auto px-3 sm:px-6 py-5 sm:py-14 flex flex-col gap-6 sm:gap-8 safe-bottom">
             <!-- Single Seamless Immersive Background Container with Blue Shadow Gradient -->
-            <div
-                class="article-container bg-card/95 backdrop-blur-3xl rounded-[28px] sm:rounded-[44px] shadow-[0_20px_50px_rgb(47_122_64/0.15)] border border-white p-5 sm:p-14 flex flex-col gap-6 sm:gap-10 relative overflow-visible"
-            >
+            <div class="article-container bg-card/95 backdrop-blur-3xl rounded-[28px] sm:rounded-[44px] shadow-[0_20px_50px_rgb(47_122_64/0.15)] border border-white p-5 sm:p-14 flex flex-col gap-6 sm:gap-10 relative overflow-visible">
                 <!-- Ambient Decorative Lighting Effect -->
-                <div
-                    class="absolute -top-32 -right-32 w-72 h-72 sm:w-96 sm:h-96 bg-gradient-to-br from-brand-primary/25 to-brand-deep/10 rounded-full blur-3xl pointer-events-none"
-                >
-                </div>
-                <div
-                    class="absolute -bottom-32 -left-32 w-72 h-72 sm:w-96 sm:h-96 bg-gradient-to-tr from-brand-primary/20 to-brand-deep/10 rounded-full blur-3xl pointer-events-none"
-                >
-                </div>
+                <div class="absolute -top-32 -right-32 w-72 h-72 sm:w-96 sm:h-96 bg-gradient-to-br from-brand-primary/25 to-brand-deep/10 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-32 -left-32 w-72 h-72 sm:w-96 sm:h-96 bg-gradient-to-tr from-brand-primary/20 to-brand-deep/10 rounded-full blur-3xl pointer-events-none"></div>
 
                 <section class="flex flex-col gap-4 sm:gap-6 relative z-10">
-                    <div
-                        class="flex items-center gap-2 sm:gap-3.5 text-[11px] sm:text-xs text-muted-foreground font-semibold flex-wrap"
-                    >
-                        <span
-                            class="px-3 sm:px-4.5 py-1.5 bg-gradient-to-r from-brand-deep to-brand-dark text-primary-foreground rounded-full uppercase tracking-wider font-extrabold shadow-[0_4px_12px_rgb(47_122_64/0.25)]"
-                            >{blog.category}</span
-                        >
+                    <div class="flex items-center gap-2 sm:gap-3.5 text-[11px] sm:text-xs text-muted-foreground font-semibold flex-wrap">
+                        <span class="px-3 sm:px-4.5 py-1.5 bg-gradient-to-r from-brand-deep to-brand-dark text-primary-foreground rounded-full uppercase tracking-wider font-extrabold shadow-[0_4px_12px_rgb(47_122_64/0.25)]">
+                            {blog.category}
+                        </span>
                         <span>•</span>
-                        <span class="font-bold text-foreground"
-                            >{blog.readTime} min read</span
-                        >
+                        <span class="font-bold text-foreground">
+                            {blog.readTime} min read
+                        </span>
                         <span>•</span>
-                        <span class="font-bold text-foreground"
-                            >{formattedDate}</span
-                        >
+                        <span class="font-bold text-foreground">
+                            {formattedDate}
+                        </span>
                         <span>•</span>
-                        <span class="font-bold text-primary"
-                            >{formattedViews}</span
-                        >
+                        <span class="font-bold text-primary">
+                            {formattedViews}
+                        </span>
                     </div>
 
-                    <h1
-                        class="text-2xl sm:text-5xl font-extrabold text-foreground leading-[1.2] tracking-tight"
-                    >
+                    <h1 class="text-2xl sm:text-5xl font-extrabold text-foreground leading-[1.2] tracking-tight">
                         {blog.title}
                     </h1>
 
-                    <div
-                        class="flex items-center justify-between gap-3 pt-4 sm:pt-6 border-t border-border pb-1 flex-wrap"
-                    >
+                    <div class="flex items-center justify-between gap-3 pt-4 sm:pt-6 border-t border-border pb-1 flex-wrap">
                         <!-- Professional Unified Authors List Display: 1-2 authors full view, 3+ authors clean stacked avatars with tooltips -->
-                        <div
-                            class="flex items-center gap-2 sm:gap-3 max-w-full overflow-visible py-2"
-                        >
-                            {
-                                unifiedAuthors.length > 2 ? (
-                                    <div class="flex items-center -space-x-3 overflow-visible py-1 px-1.5">
-                                        {unifiedAuthors.map((auth: any) => (
-                                            <div class="author-avatar-group shrink-0 cursor-pointer">
-                                                {auth.avatar ? (
-                                                    <img
-                                                        onerror="this.onerror=null; this.src='https://media.istockphoto.com/id/1300845620/vector/user-icon-flat-isolated-on-white-background-user-symbol-vector-illustration.jpg?s=612x612&w=0&k=20&c=yBeyba0hUkh14_jgv1OKqIH0CCSWU_4ckRkAoy2p73o=';"
-                                                        src={auth.avatar}
-                                                        alt={auth.name}
-                                                        class="w-10 h-10 sm:w-11 sm:h-11 rounded-full object-cover shadow-md border-2 border-white hover:scale-110 hover:z-30 transition-transform"
-                                                    />
-                                                ) : (
-                                                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-gradient-to-br from-brand-deep to-brand-dark text-primary-foreground flex items-center justify-center text-xs font-extrabold shadow-md border-2 border-white hover:scale-110 hover:z-30 transition-transform">
-                                                        {auth.name.charAt(0)}
-                                                    </div>
-                                                )}
-                                                <span class="author-tooltip-box">
-                                                    {auth.name}
-                                                </span>
-                                            </div>
-                                        ))}
-                                    </div>
-                                ) : (
-                                    unifiedAuthors.map((auth: any) => (
-                                        <div class="flex items-center gap-2.5">
+                        <div class="flex items-center gap-2 sm:gap-3 max-w-full overflow-visible py-2">
+                            {unifiedAuthors.length > 2 ? (
+                                <div class="flex items-center -space-x-3 overflow-visible py-1 px-1.5">
+                                    {unifiedAuthors.map((auth: any) => (
+                                        <div class="author-avatar-group shrink-0 cursor-pointer">
                                             {auth.avatar ? (
                                                 <img
                                                     onerror="this.onerror=null; this.src='https://media.istockphoto.com/id/1300845620/vector/user-icon-flat-isolated-on-white-background-user-symbol-vector-illustration.jpg?s=612x612&w=0&k=20&c=yBeyba0hUkh14_jgv1OKqIH0CCSWU_4ckRkAoy2p73o=';"
                                                     src={auth.avatar}
                                                     alt={auth.name}
-                                                    class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl object-cover shadow-sm border border-white shrink-0"
+                                                    class="w-10 h-10 sm:w-11 sm:h-11 rounded-full object-cover shadow-md border-2 border-white hover:scale-110 hover:z-30 transition-transform"
                                                 />
                                             ) : (
-                                                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-brand-deep via-brand-primary to-brand-dark flex items-center justify-center text-primary-foreground font-extrabold text-sm sm:text-base shrink-0 shadow-[0_4px_15px_rgb(47_122_64/0.3)]">
+                                                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-gradient-to-br from-brand-deep to-brand-dark text-primary-foreground flex items-center justify-center text-xs font-extrabold shadow-md border-2 border-white hover:scale-110 hover:z-30 transition-transform">
                                                     {auth.name.charAt(0)}
                                                 </div>
                                             )}
-                                            <div class="flex flex-col min-w-0">
-                                                <span class="text-xs sm:text-sm font-extrabold text-foreground truncate">
-                                                    {auth.name}
-                                                </span>
-                                                <span class="text-[10px] sm:text-[11px] text-muted-foreground font-semibold truncate mt-0.5">
-                                                    {auth.email}
-                                                </span>
-                                            </div>
+                                            <span class="author-tooltip-box">
+                                                {auth.name}
+                                            </span>
                                         </div>
-                                    ))
-                                )
-                            }
+                                    ))}
+                                </div>
+                            ) : (
+                                unifiedAuthors.map((auth: any) => (
+                                    <div class="flex items-center gap-2.5">
+                                        {auth.avatar ? (
+                                            <img
+                                                onerror="this.onerror=null; this.src='https://media.istockphoto.com/id/1300845620/vector/user-icon-flat-isolated-on-white-background-user-symbol-vector-illustration.jpg?s=612x612&w=0&k=20&c=yBeyba0hUkh14_jgv1OKqIH0CCSWU_4ckRkAoy2p73o=';"
+                                                src={auth.avatar}
+                                                alt={auth.name}
+                                                class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl object-cover shadow-sm border border-white shrink-0"
+                                            />
+                                        ) : (
+                                            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-brand-deep via-brand-primary to-brand-dark flex items-center justify-center text-primary-foreground font-extrabold text-sm sm:text-base shrink-0 shadow-[0_4px_15px_rgb(47_122_64/0.3)]">
+                                                {auth.name.charAt(0)}
+                                            </div>
+                                        )}
+                                        <div class="flex flex-col min-w-0">
+                                            <span class="text-xs sm:text-sm font-extrabold text-foreground truncate">
+                                                {auth.name}
+                                            </span>
+                                            <span class="text-[10px] sm:text-[11px] text-muted-foreground font-semibold truncate mt-0.5">
+                                                {auth.email}
+                                            </span>
+                                        </div>
+                                    </div>
+                                ))
+                            )}
                         </div>
                     </div>
                 </section>
 
                 <!-- HERO COVER IMAGE -->
-                {
-                    blog.coverImage?.url && (
-                        <div class="w-full h-[220px] sm:h-[460px] rounded-[24px] sm:rounded-[32px] overflow-hidden bg-brand-dark shadow-[0_15px_35px_rgb(16_45_25/0.1)] relative z-10 border border-border/50">
-                            <img
-                                src={blog.coverImage.url}
-                                alt={blog.title}
-                                loading="eager"
-                                fetchpriority="high"
-                                decoding="async"
-                                class="w-full h-full object-cover"
-                            />
-                        </div>
-                    )
-                }
+                {blog.coverImage?.url && (
+                    <div class="w-full h-[220px] sm:h-[460px] rounded-[24px] sm:rounded-[32px] overflow-hidden bg-brand-dark shadow-[0_15px_35px_rgb(16_45_25/0.1)] relative z-10 border border-border/50">
+                        <img
+                            src={blog.coverImage.url}
+                            alt={blog.title}
+                            loading="eager"
+                            fetchpriority="high"
+                            decoding="async"
+                            class="w-full h-full object-cover"
+                        />
+                    </div>
+                )}
 
-                {
-                    blog.excerpt && (
-                        <div class="p-4 sm:p-8 bg-gradient-to-br from-accent/90 via-accent/50 to-background rounded-[22px] sm:rounded-[28px] border border-accent text-foreground text-base sm:text-xl leading-relaxed font-medium italic shadow-inner relative z-10">
-                            "{blog.excerpt}"
-                        </div>
-                    )
-                }
+                {blog.excerpt && (
+                    <div class="p-4 text-justify sm:p-8 bg-gradient-to-br from-accent/90 via-accent/50 to-background rounded-[22px] sm:rounded-[28px] border border-accent text-foreground text-base sm:text-xl leading-relaxed font-medium italic shadow-inner relative z-10">
+                        {blog.excerpt}
+                    </div>
+                )}
 
                 <!-- ARTICLE BODY -->
                 <article class="blog-prose pt-1 sm:pt-2 relative z-10">
@@ -631,111 +666,109 @@ const authorName = primaryAuthor.name;
                 </article>
 
                 <!-- ATTACHED PDFS -->
-                {
-                    blog.pdfs && blog.pdfs.length > 0 && (
-                        <section class="mt-4 pt-6 sm:pt-8 border-t border-border/70 flex flex-col gap-4 relative z-10">
-                            <div class="flex items-center justify-between flex-wrap gap-2">
-                                <div class="flex items-center gap-2.5">
-                                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-rose-500 to-red-600 text-white flex items-center justify-center shadow-md">
-                                        <svg
-                                            class="w-4 h-4 sm:w-5 sm:h-5"
-                                            fill="currentColor"
-                                            viewBox="0 0 24 24"
-                                        >
-                                            <path d="M12 2C6.49 2 2 6.49 2 12s4.49 10 10 10 10-4.49 10-10S17.51 2 12 2zm-1 15v-4H8l4-5 4 5h-3v4h-2z" />
-                                        </svg>
+                {blog.pdfs && blog.pdfs.length > 0 && (
+                    <section class="mt-4 pt-6 sm:pt-8 border-t border-border/70 flex flex-col gap-4 relative z-10">
+                        <div class="flex items-center justify-between flex-wrap gap-2">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-rose-500 to-red-600 text-white flex items-center justify-center shadow-md">
+                                    <svg
+                                        class="w-4 h-4 sm:w-5 sm:h-5"
+                                        fill="currentColor"
+                                        viewBox="0 0 24 24"
+                                    >
+                                        <path d="M12 2C6.49 2 2 6.49 2 12s4.49 10 10 10 10-4.49 10-10S17.51 2 12 2zm-1 15v-4H8l4-5 4 5h-3v4h-2z" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="text-sm sm:text-base font-extrabold text-foreground">
+                                        Research Documentation
+                                    </h3>
+                                    <p class="text-[11px] sm:text-xs text-muted-foreground font-semibold">
+                                        {blog.pdfs.length} verified PDF evidence
+                                        file(s)
+                                    </p>
+                                </div>
+                            </div>
+                            <span class="text-[11px] font-bold text-rose-600 bg-rose-50 px-3 py-1 rounded-full border border-rose-200/60 shadow-sm">
+                                Verified PDF
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-1 gap-3 sm:gap-4">
+                            {blog.pdfs.map((pdf: any, idx: number) => (
+                                <div class="p-4 sm:p-5 bg-gradient-to-br from-white via-neutral-50 to-neutral-100 rounded-[22px] sm:rounded-[26px] border border-border/80 shadow-[0_4px_15px_rgb(16_45_25/0.03)] flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 transition hover:shadow-md">
+                                    <div class="flex items-start gap-3 min-w-0 flex-1">
+                                        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0 shadow-sm border border-rose-100">
+                                            <svg
+                                                class="w-4 h-4 sm:w-5 sm:h-5"
+                                                fill="none"
+                                                stroke="currentColor"
+                                                stroke-width="2.2"
+                                                viewBox="0 0 24 24"
+                                            >
+                                                <path
+                                                    stroke-linecap="round"
+                                                    stroke-linejoin="round"
+                                                    d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"
+                                                />
+                                            </svg>
+                                        </div>
+                                        <div class="flex flex-col min-w-0 flex-1">
+                                            <span
+                                                class="text-xs sm:text-sm font-extrabold text-foreground truncate"
+                                                title={pdf.originalName}
+                                            >
+                                                {pdf.originalName ||
+                                                    `Entablature_Document_${idx + 1}.pdf`}
+                                            </span>
+                                            <span class="text-[10.5px] sm:text-[11px] text-muted-foreground font-semibold mt-0.5">
+                                                Secure PDF Document
+                                            </span>
+                                        </div>
                                     </div>
-                                    <div>
-                                        <h3 class="text-sm sm:text-base font-extrabold text-foreground">
-                                            Research Documentation
-                                        </h3>
-                                        <p class="text-[11px] sm:text-xs text-muted-foreground font-semibold">
-                                            {blog.pdfs.length} verified PDF
-                                            evidence file(s)
-                                        </p>
+
+                                    <div class="flex items-center gap-2 pt-2.5 sm:pt-0 border-t sm:border-t-0 border-border/60 shrink-0">
+                                        <button
+                                            type="button"
+                                            class="btn-preview-pdf flex-1 sm:flex-initial py-2 px-3.5 rounded-xl bg-card hover:bg-muted text-foreground text-xs font-extrabold transition cursor-pointer text-center border border-border shadow-sm"
+                                            data-pdf-url={pdf.url}
+                                            data-pdf-name={
+                                                pdf.originalName ||
+                                                `Document ${idx + 1}`
+                                            }
+                                        >
+                                            Preview
+                                        </button>
+                                        <a
+                                            href={pdf.url}
+                                            target="_blank"
+                                            download={
+                                                pdf.originalName ||
+                                                'document.pdf'
+                                            }
+                                            class="flex-1 sm:flex-initial py-2 px-4 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-extrabold transition flex items-center justify-center gap-1.5 cursor-pointer shadow-[0_4px_12px_rgb(47_122_64/0.3)]"
+                                        >
+                                            <svg
+                                                class="w-3.5 h-3.5"
+                                                fill="none"
+                                                stroke="currentColor"
+                                                stroke-width="2.5"
+                                                viewBox="0 0 24 24"
+                                            >
+                                                <path
+                                                    stroke-linecap="round"
+                                                    stroke-linejoin="round"
+                                                    d="M4 16v1a3 3 0 002 3h12a3 3 0 002-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+                                                />
+                                            </svg>
+                                            <span>Download</span>
+                                        </a>
                                     </div>
                                 </div>
-                                <span class="text-[11px] font-bold text-rose-600 bg-rose-50 px-3 py-1 rounded-full border border-rose-200/60 shadow-sm">
-                                    Verified PDF
-                                </span>
-                            </div>
-
-                            <div class="grid grid-cols-1 gap-3 sm:gap-4">
-                                {blog.pdfs.map((pdf: any, idx: number) => (
-                                    <div class="p-4 sm:p-5 bg-gradient-to-br from-white via-neutral-50 to-neutral-100 rounded-[22px] sm:rounded-[26px] border border-border/80 shadow-[0_4px_15px_rgb(16_45_25/0.03)] flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 transition hover:shadow-md">
-                                        <div class="flex items-start gap-3 min-w-0 flex-1">
-                                            <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0 shadow-sm border border-rose-100">
-                                                <svg
-                                                    class="w-4 h-4 sm:w-5 sm:h-5"
-                                                    fill="none"
-                                                    stroke="currentColor"
-                                                    stroke-width="2.2"
-                                                    viewBox="0 0 24 24"
-                                                >
-                                                    <path
-                                                        stroke-linecap="round"
-                                                        stroke-linejoin="round"
-                                                        d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"
-                                                    />
-                                                </svg>
-                                            </div>
-                                            <div class="flex flex-col min-w-0 flex-1">
-                                                <span
-                                                    class="text-xs sm:text-sm font-extrabold text-foreground truncate"
-                                                    title={pdf.originalName}
-                                                >
-                                                    {pdf.originalName ||
-                                                        `Entablature_Document_${idx + 1}.pdf`}
-                                                </span>
-                                                <span class="text-[10.5px] sm:text-[11px] text-muted-foreground font-semibold mt-0.5">
-                                                    Secure PDF Document
-                                                </span>
-                                            </div>
-                                        </div>
-
-                                        <div class="flex items-center gap-2 pt-2.5 sm:pt-0 border-t sm:border-t-0 border-border/60 shrink-0">
-                                            <button
-                                                type="button"
-                                                class="btn-preview-pdf flex-1 sm:flex-initial py-2 px-3.5 rounded-xl bg-card hover:bg-muted text-foreground text-xs font-extrabold transition cursor-pointer text-center border border-border shadow-sm"
-                                                data-pdf-url={pdf.url}
-                                                data-pdf-name={
-                                                    pdf.originalName ||
-                                                    `Document ${idx + 1}`
-                                                }
-                                            >
-                                                Preview
-                                            </button>
-                                            <a
-                                                href={pdf.url}
-                                                target="_blank"
-                                                download={
-                                                    pdf.originalName ||
-                                                    'document.pdf'
-                                                }
-                                                class="flex-1 sm:flex-initial py-2 px-4 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-extrabold transition flex items-center justify-center gap-1.5 cursor-pointer shadow-[0_4px_12px_rgb(47_122_64/0.3)]"
-                                            >
-                                                <svg
-                                                    class="w-3.5 h-3.5"
-                                                    fill="none"
-                                                    stroke="currentColor"
-                                                    stroke-width="2.5"
-                                                    viewBox="0 0 24 24"
-                                                >
-                                                    <path
-                                                        stroke-linecap="round"
-                                                        stroke-linejoin="round"
-                                                        d="M4 16v1a3 3 0 002 3h12a3 3 0 002-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
-                                                    />
-                                                </svg>
-                                                <span>Download</span>
-                                            </a>
-                                        </div>
-                                    </div>
-                                ))}
-                            </div>
-                        </section>
-                    )
-                }
+                            ))}
+                        </div>
+                    </section>
+                )}
             </div>
 
             <!-- Fast Bottom Navigation Optimized for Mobile Viewports -->
@@ -757,14 +790,13 @@ const authorName = primaryAuthor.name;
             id="pdf-modal"
             class="fixed inset-0 z-50 bg-brand-dark/85 backdrop-blur-md hidden flex-col justify-between"
         >
-            <div
-                class="h-14 sm:h-16 px-4 sm:px-8 bg-brand-dark text-white flex items-center justify-between shrink-0 border-b border-border shadow-md"
-            >
+            <div class="h-14 sm:h-16 px-4 sm:px-8 bg-brand-dark text-white flex items-center justify-between shrink-0 border-b border-border shadow-md">
                 <span
                     id="modal-pdf-title"
                     class="text-xs sm:text-sm font-bold truncate max-w-[140px] sm:max-w-md"
-                    >Document Preview</span
                 >
+                    Document Preview
+                </span>
                 <div class="flex items-center gap-2 sm:gap-3">
                     <a
                         id="modal-download-btn"
@@ -786,7 +818,8 @@ const authorName = primaryAuthor.name;
             </div>
             <iframe
                 id="modal-pdf-frame"
-                class="flex-1 w-full h-full border-none bg-card"></iframe>
+                class="flex-1 w-full h-full border-none bg-card"
+            ></iframe>
         </div>
 
         <!-- Client Scripts -->
