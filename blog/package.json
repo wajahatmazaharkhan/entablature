@@ -58,6 +58,7 @@
     },
     "devDependencies": {
         "@bokub/prettier-config": "^2.1.0",
+        "@tailwindcss/typography": "^0.5.20",
         "prettier": "^3.9.6"
     }
 }

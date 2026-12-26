@@ -1,0 +1,58 @@
+---
+interface Props {
+    content: string;
+}
+
+const { content } = Astro.props;
+---
+
+<article class="article-content prose prose-lg max-w-none">
+    <div set:html={content} />
+</article>
+
+<style>
+    .article-content {
+        font-family: Georgia, 'Times New Roman', serif;
+        font-size: 17px;
+        line-height: 1.85;
+        color: var(--foreground);
+    }
+
+    .article-content :global(p.ql-align-justify) {
+        text-align: justify;
+        text-justify: inter-word;
+        hyphens: auto;
+    }
+
+    .article-content :global(table) {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+        border-collapse: collapse;
+        font-size: 0.9em;
+    }
+
+    .article-content :global(td),
+    .article-content :global(th) {
+        border: 1px solid #d1d5db;
+        padding: 10px 14px;
+        vertical-align: top;
+    }
+
+    .article-content :global(img) {
+        max-width: 100%;
+        height: auto;
+        margin: 24px auto;
+    }
+
+    .article-content :global(strong) {
+        font-weight: 700;
+    }
+
+    .article-content :global(h2),
+    .article-content :global(h3) {
+        font-family: inherit;
+        font-weight: 700;
+        margin-top: 2rem;
+    }
+</style>
