@@ -108,7 +108,7 @@ if (blog.author) {
     const pKey = String(pAuth._id || pAuth.name);
     authorMap.set(pKey, {
         name: pAuth.name || 'Researcher',
-        email: pAuth.email || 'Academic Contributor',
+        email: pAuth.email || 'Author',
         avatar: pAuth.avatar || '',
     });
 }
@@ -123,7 +123,7 @@ if (Array.isArray(blog.coAuthors)) {
             if (!authorMap.has(coKey)) {
                 authorMap.set(coKey, {
                     name: coObj.name || 'Contributor',
-                    email: coObj.email || 'Collaborator',
+                    email: coObj.email || 'co-author',
                     avatar: coObj.avatar || '',
                 });
             }
@@ -141,7 +141,7 @@ if (Array.isArray(blog.externalCoAuthors)) {
         const alreadyExists = Array.from(authorMap.values()).some(
             (author: any) =>
                 author.name.trim().toLowerCase() ===
-                normalizedName.toLowerCase()
+                normalizedName.toLowerCase(),
         );
 
         if (!alreadyExists) {
@@ -610,58 +610,31 @@ const authorName = primaryAuthor.name;
                         {blog.title}
                     </h1>
 
-                    <div class="flex items-center justify-between gap-3 pt-4 sm:pt-6 border-t border-border pb-1 flex-wrap">
-                        <!-- Professional Unified Authors List Display: 1-2 authors full view, 3+ authors clean stacked avatars with tooltips -->
-                        <div class="flex items-center gap-2 sm:gap-3 max-w-full overflow-visible py-2">
-                            {unifiedAuthors.length > 2 ? (
-                                <div class="flex items-center -space-x-3 overflow-visible py-1 px-1.5">
-                                    {unifiedAuthors.map((auth: any) => (
-                                        <div class="author-avatar-group shrink-0 cursor-pointer">
-                                            {auth.avatar ? (
-                                                <img
-                                                    onerror="this.onerror=null; this.src='https://media.istockphoto.com/id/1300845620/vector/user-icon-flat-isolated-on-white-background-user-symbol-vector-illustration.jpg?s=612x612&w=0&k=20&c=yBeyba0hUkh14_jgv1OKqIH0CCSWU_4ckRkAoy2p73o=';"
-                                                    src={auth.avatar}
-                                                    alt={auth.name}
-                                                    class="w-10 h-10 sm:w-11 sm:h-11 rounded-full object-cover shadow-md border-2 border-white hover:scale-110 hover:z-30 transition-transform"
-                                                />
-                                            ) : (
-                                                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-gradient-to-br from-brand-deep to-brand-dark text-primary-foreground flex items-center justify-center text-xs font-extrabold shadow-md border-2 border-white hover:scale-110 hover:z-30 transition-transform">
-                                                    {auth.name.charAt(0)}
-                                                </div>
-                                            )}
-                                            <span class="author-tooltip-box">
-                                                {auth.name}
-                                            </span>
-                                        </div>
-                                    ))}
-                                </div>
-                            ) : (
-                                unifiedAuthors.map((auth: any) => (
-                                    <div class="flex items-center gap-2.5">
-                                        {auth.avatar ? (
+                    <div class="pt-4 sm:pt-6 border-t border-border">
+                        <p class="mb-3 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-muted-foreground">
+                            {unifiedAuthors.length > 1 ? 'Authors' : 'Author'}
+                        </p>
+                        <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-3 m-0 p-0 list-none">
+                            {unifiedAuthors.map((auth: any) => (
+                                <li class="flex items-center gap-3 min-w-0">
+                                    <span class="relative w-10 h-10 shrink-0 overflow-hidden rounded-full bg-gradient-to-br from-brand-deep to-brand-dark text-primary-foreground flex items-center justify-center text-sm font-extrabold uppercase">
+                                        {auth.name.charAt(0)}
+                                        {auth.avatar && (
                                             <img
-                                                onerror="this.onerror=null; this.src='https://media.istockphoto.com/id/1300845620/vector/user-icon-flat-isolated-on-white-background-user-symbol-vector-illustration.jpg?s=612x612&w=0&k=20&c=yBeyba0hUkh14_jgv1OKqIH0CCSWU_4ckRkAoy2p73o=';"
                                                 src={auth.avatar}
-                                                alt={auth.name}
-                                                class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl object-cover shadow-sm border border-white shrink-0"
+                                                alt=""
+                                                referrerpolicy="no-referrer"
+                                                onerror="this.remove()"
+                                                class="absolute inset-0 w-full h-full object-cover"
                                             />
-                                        ) : (
-                                            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-brand-deep via-brand-primary to-brand-dark flex items-center justify-center text-primary-foreground font-extrabold text-sm sm:text-base shrink-0 shadow-[0_4px_15px_rgb(47_122_64/0.3)]">
-                                                {auth.name.charAt(0)}
-                                            </div>
                                         )}
-                                        <div class="flex flex-col min-w-0">
-                                            <span class="text-xs sm:text-sm font-extrabold text-foreground truncate">
-                                                {auth.name}
-                                            </span>
-                                            <span class="text-[10px] sm:text-[11px] text-muted-foreground font-semibold truncate mt-0.5">
-                                                {auth.email}
-                                            </span>
-                                        </div>
-                                    </div>
-                                ))
-                            )}
-                        </div>
+                                    </span>
+                                    <span class="min-w-0 break-words text-sm font-bold leading-snug text-foreground">
+                                        {auth.name}
+                                    </span>
+                                </li>
+                            ))}
+                        </ul>
                     </div>
                 </section>
 
