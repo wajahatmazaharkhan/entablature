@@ -939,7 +939,10 @@ function SectionHeader({
                     </p>
                 </div>
             </div>
-            <span onClick={() => navigate('/editor/review/queue')} className="shrink-0 cursor-pointer rounded-full bg-indigo-600 px-3 py-1 text-xs font-bold text-white">
+            <span
+                onClick={() => navigate('/editor/review/queue')}
+                className="shrink-0 cursor-pointer rounded-full bg-indigo-600 px-3 py-1 text-xs font-bold text-white"
+            >
                 {pendingCount} Pending
             </span>
         </div>
@@ -967,7 +970,7 @@ export default function EditorOverview({
     onReviewResearch,
     onReviewBlog,
 }: EditorOverviewProps) {
-    useTitle('Editor Dashboard')
+    useTitle('Editor Dashboard');
     const { data, isLoading, error, refetch } = useOverviewData();
 
     const stats = data?.stats;

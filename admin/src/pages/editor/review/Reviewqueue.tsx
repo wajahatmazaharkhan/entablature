@@ -118,9 +118,9 @@ const resolveDocType = (item: BlogItem): DocType => {
     return 'RESEARCH';
 };
 
-export const shortFormatter = new Intl.NumberFormat("en-US", {
-    notation: "compact",
-    compactDisplay: "short",
+export const shortFormatter = new Intl.NumberFormat('en-US', {
+    notation: 'compact',
+    compactDisplay: 'short',
 });
 
 // =====================================================================
@@ -128,7 +128,7 @@ export const shortFormatter = new Intl.NumberFormat("en-US", {
 // =====================================================================
 
 export default function ReviewQueue() {
-    useTitle('Review Queue')
+    useTitle('Review Queue');
     const navigate = useNavigate();
 
     // Data & Lifecycle State
@@ -165,7 +165,7 @@ export default function ReviewQueue() {
         } catch (err: any) {
             setError(
                 err?.response?.data?.message ||
-                'Internal server error fetching queue.',
+                    'Internal server error fetching queue.',
             );
         } finally {
             setIsLoading(false);
@@ -217,14 +217,12 @@ export default function ReviewQueue() {
                     item.slug.toLowerCase().includes(query) ||
                     item.author?.name?.toLowerCase().includes(query) ||
                     item.author?.email?.toLowerCase().includes(query) ||
-                    item.tags?.some((tag) =>
-                        tag.toLowerCase().includes(query),
-                    );
+                    item.tags?.some((tag) => tag.toLowerCase().includes(query));
 
                 const matchesCategory =
                     selectedCategory === 'ALL' ||
                     item.category.toLowerCase() ===
-                    selectedCategory.toLowerCase();
+                        selectedCategory.toLowerCase();
 
                 return matchesSearch && matchesCategory;
             })
@@ -247,8 +245,8 @@ export default function ReviewQueue() {
         activeTab === 'ALL'
             ? filteredBlogs
             : activeTab === 'RESEARCH'
-                ? researchQueue
-                : blogQueue;
+              ? researchQueue
+              : blogQueue;
     const totalPages = Math.max(
         1,
         Math.ceil(activeDataset.length / itemsPerPage),
@@ -264,15 +262,15 @@ export default function ReviewQueue() {
         activeTab === 'ALL'
             ? paginatedDataset.filter((b) => resolveDocType(b) === 'RESEARCH')
             : activeTab === 'RESEARCH'
-                ? paginatedDataset
-                : [];
+              ? paginatedDataset
+              : [];
 
     const paginatedBlog =
         activeTab === 'ALL'
             ? paginatedDataset.filter((b) => resolveDocType(b) === 'BLOG')
             : activeTab === 'BLOG'
-                ? paginatedDataset
-                : [];
+              ? paginatedDataset
+              : [];
 
     return (
         <Box
@@ -341,7 +339,7 @@ export default function ReviewQueue() {
                                             <Search className="h-4 w-4 text-slate-400" />
                                         </InputAdornment>
                                     ),
-                                }
+                                },
                             }}
                             sx={{ maxWidth: { md: '36rem' } }}
                         />
@@ -459,7 +457,9 @@ export default function ReviewQueue() {
                 {error && (
                     <div className="flex items-start sm:items-center gap-3 rounded-2xl border border-red-200 bg-red-50 p-4 text-red-700">
                         <AlertCircle className="h-5 w-5 shrink-0" />
-                        <p className="text-sm font-medium break-words">{error}</p>
+                        <p className="text-sm font-medium break-words">
+                            {error}
+                        </p>
                     </div>
                 )}
 
@@ -485,7 +485,7 @@ export default function ReviewQueue() {
 
                                 {paginatedResearch.length === 0 ? (
                                     activeTab === 'ALL' &&
-                                        paginatedBlog.length > 0 ? null : (
+                                    paginatedBlog.length > 0 ? null : (
                                         <EmptyQueueState message="No published research manuscripts match current criteria." />
                                     )
                                 ) : (
@@ -525,7 +525,7 @@ export default function ReviewQueue() {
 
                                 {paginatedBlog.length === 0 ? (
                                     activeTab === 'ALL' &&
-                                        paginatedResearch.length > 0 ? null : (
+                                    paginatedResearch.length > 0 ? null : (
                                         <EmptyQueueState message="No published blog articles match current criteria." />
                                     )
                                 ) : (
@@ -675,7 +675,9 @@ function ResearchQueueCard({
                         </span>
                         <span className="flex items-center gap-1 text-[11px] whitespace-nowrap">
                             <Eye className="h-3 w-3 text-slate-400 shrink-0" />
-                            {shortFormatter.format(Number(item.views)) || 0} views
+                            {shortFormatter.format(Number(item.views)) ||
+                                0}{' '}
+                            views
                         </span>
                     </div>
                 </div>
@@ -685,11 +687,11 @@ function ResearchQueueCard({
                         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-slate-900 font-bold text-white text-xs">
                             {item.author?.name
                                 ? item.author.name
-                                    .split(' ')
-                                    .map((n) => n[0])
-                                    .join('')
-                                    .substring(0, 2)
-                                    .toUpperCase()
+                                      .split(' ')
+                                      .map((n) => n[0])
+                                      .join('')
+                                      .substring(0, 2)
+                                      .toUpperCase()
                                 : 'AU'}
                         </div>
                         <div className="min-w-0 flex-1">
@@ -831,7 +833,8 @@ function BlogQueueCard({
                             </span>
                             <span className="flex items-center gap-1 text-[11px] whitespace-nowrap">
                                 <Eye className="h-3 w-3 text-slate-400 shrink-0" />
-                                {shortFormatter.format(Number(item.views)) || 0} views
+                                {shortFormatter.format(Number(item.views)) || 0}{' '}
+                                views
                             </span>
                         </div>
                     </div>
@@ -842,11 +845,11 @@ function BlogQueueCard({
                         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-indigo-600 font-bold text-white text-xs">
                             {item.author?.name
                                 ? item.author.name
-                                    .split(' ')
-                                    .map((n) => n[0])
-                                    .join('')
-                                    .substring(0, 2)
-                                    .toUpperCase()
+                                      .split(' ')
+                                      .map((n) => n[0])
+                                      .join('')
+                                      .substring(0, 2)
+                                      .toUpperCase()
                                 : 'AU'}
                         </div>
                         <div className="min-w-0 flex-1">

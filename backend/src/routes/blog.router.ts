@@ -18,8 +18,9 @@ import { upload } from "../middleware/multer.middleware.js";
 import Blog from "../models/blog.model.js";
 import multer from "multer";
 
-import { authenticate } from "../middleware/auth.middleware.js";
+import { authenticate, authorize } from "../middleware/auth.middleware.js";
 import { getPublishedBlogsLanding } from "../controllers/blog.new.controller.js";
+import { uploadoncloudinary } from "../services/cloudinary.service.js";
 
 const blogRouter = Router();
 
@@ -66,8 +67,8 @@ blogRouter.use(authenticate);
 
 blogRouter.post("/upload", handleUpload, createBlog);
 blogRouter.put("/update/:id", handleUpload, updateBlog); // Reuses handleUpload for safe error catching
-blogRouter.delete("/delete/:id", deleteBlog);
-blogRouter.put("/statusupdate/:id", updateBlogStatus);
+blogRouter.delete("/delete/:id", authorize('ADMIN'), deleteBlog);
+blogRouter.put("/statusupdate/:id", authorize('ADMIN', 'EDITOR'), updateBlogStatus);
 blogRouter.get("/overview", getDeskOverview);
 
 blogRouter.get("/published-by-type", async (req, res) => {
@@ -102,5 +103,21 @@ blogRouter.get("/published-by-type", async (req, res) => {
     return;
   }
 });
+
+blogRouter.post(
+  "/image",
+  authorize("ADMIN", "EDITOR"),
+  upload.single("image"),
+  async (req: Request, res: Response) => {
+    if (!req.file?.mimetype.startsWith("image/")) {
+      return res.status(400).json({ success: false, message: "Image required" });
+    }
+    const result = await uploadoncloudinary(req.file.path);
+    if (!result) {
+      return res.status(500).json({ success: false, message: "Upload failed" });
+    }
+    return res.status(201).json({ success: true, url: result.secure_url });
+  },
+);
 
 export default blogRouter;

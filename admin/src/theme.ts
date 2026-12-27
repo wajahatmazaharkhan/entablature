@@ -106,20 +106,51 @@ const themeOptions: ThemeOptions = {
     },
 
     typography: {
-        fontFamily: "'Public Sans Variable', 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+        fontFamily:
+            "'Public Sans Variable', 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
         fontSize: 14,
         fontWeightLight: 300,
         fontWeightRegular: 400,
         fontWeightMedium: 500,
         fontWeightBold: 700,
-        h1: { fontSize: '2rem', fontWeight: 700, lineHeight: 1.2, letterSpacing: '-0.02em' },
-        h2: { fontSize: '1.75rem', fontWeight: 700, lineHeight: 1.25, letterSpacing: '-0.02em' },
-        h3: { fontSize: '1.5rem', fontWeight: 700, lineHeight: 1.3, letterSpacing: '-0.015em' },
-        h4: { fontSize: '1.25rem', fontWeight: 700, lineHeight: 1.35, letterSpacing: '-0.01em' },
-        h5: { fontSize: '1.125rem', fontWeight: 600, lineHeight: 1.4, letterSpacing: '-0.01em' },
+        h1: {
+            fontSize: '2rem',
+            fontWeight: 700,
+            lineHeight: 1.2,
+            letterSpacing: '-0.02em',
+        },
+        h2: {
+            fontSize: '1.75rem',
+            fontWeight: 700,
+            lineHeight: 1.25,
+            letterSpacing: '-0.02em',
+        },
+        h3: {
+            fontSize: '1.5rem',
+            fontWeight: 700,
+            lineHeight: 1.3,
+            letterSpacing: '-0.015em',
+        },
+        h4: {
+            fontSize: '1.25rem',
+            fontWeight: 700,
+            lineHeight: 1.35,
+            letterSpacing: '-0.01em',
+        },
+        h5: {
+            fontSize: '1.125rem',
+            fontWeight: 600,
+            lineHeight: 1.4,
+            letterSpacing: '-0.01em',
+        },
         h6: { fontSize: '1rem', fontWeight: 600, lineHeight: 1.45 },
         subtitle1: { fontSize: '0.9375rem', fontWeight: 500, lineHeight: 1.5 },
-        subtitle2: { fontSize: '0.875rem', fontWeight: 500, lineHeight: 1.5, color: SLATE_700 },
+        subtitle2: {
+            fontSize: '0.875rem',
+            fontWeight: 500,
+            lineHeight: 1.5,
+            color: SLATE_700,
+        },
         body1: { fontSize: '0.9375rem', lineHeight: 1.6 },
         body2: { fontSize: '0.875rem', lineHeight: 1.6, color: SLATE_600 },
         caption: { fontSize: '0.75rem', lineHeight: 1.5, color: SLATE_500 },
@@ -150,7 +181,9 @@ const themeOptions: ThemeOptions = {
         '0 20px 25px -5px rgba(15, 23, 42, 0.1), 0 8px 10px -6px rgba(15, 23, 42, 0.05)',
         '0 25px 50px -12px rgba(15, 23, 42, 0.22)',
         // Pad to MUI v9's required shadow slots (25) with a neutral modal shadow.
-        ...(Array(25 - 10).fill('0 25px 50px -12px rgba(15, 23, 42, 0.22)') as string[]),
+        ...(Array(25 - 10).fill(
+            '0 25px 50px -12px rgba(15, 23, 42, 0.22)',
+        ) as string[]),
     ] as ThemeOptions['shadows'],
     components: {
         // ---------------- Buttons ----------------
@@ -168,9 +201,14 @@ const themeOptions: ThemeOptions = {
                     lineHeight: 1.4,
                     paddingTop: 7,
                     paddingBottom: 7,
-                    transition: 'background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease, color 150ms ease',
-                    '&.MuiButton-containedPrimary:hover': { backgroundColor: INDIGO_700 },
-                    '&.MuiButton-containedSecondary:hover': { backgroundColor: SLATE_700 },
+                    transition:
+                        'background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease, color 150ms ease',
+                    '&.MuiButton-containedPrimary:hover': {
+                        backgroundColor: INDIGO_700,
+                    },
+                    '&.MuiButton-containedSecondary:hover': {
+                        backgroundColor: SLATE_700,
+                    },
                     '&.MuiButton-outlined': {
                         borderColor: SLATE_300,
                         color: SLATE_700,
@@ -182,11 +220,17 @@ const themeOptions: ThemeOptions = {
                     },
                     '&.MuiButton-outlinedPrimary': {
                         borderColor: SLATE_300,
-                        '&:hover': { borderColor: INDIGO_600, backgroundColor: INDIGO_50 },
+                        '&:hover': {
+                            borderColor: INDIGO_600,
+                            backgroundColor: INDIGO_50,
+                        },
                     },
                     '&.MuiButton-text': {
                         color: SLATE_600,
-                        '&:hover': { backgroundColor: SLATE_100, color: SLATE_900 },
+                        '&:hover': {
+                            backgroundColor: SLATE_100,
+                            color: SLATE_900,
+                        },
                     },
                 },
                 sizeSmall: {
@@ -252,7 +296,12 @@ const themeOptions: ThemeOptions = {
             },
         },
         MuiCardContent: {
-            styleOverrides: { root: { padding: '12px 24px 20px', '&:last-child': { paddingBottom: 20 } } },
+            styleOverrides: {
+                root: {
+                    padding: '12px 24px 20px',
+                    '&:last-child': { paddingBottom: 20 },
+                },
+            },
         },
         MuiCardActions: {
             styleOverrides: { root: { padding: '8px 16px 16px' } },
@@ -269,26 +318,43 @@ const themeOptions: ThemeOptions = {
                     backgroundColor: '#ffffff',
                     fontSize: '0.875rem',
                     color: SLATE_900,
-                    '&:hover .MuiOutlinedInput-notchedOutline': { borderColor: SLATE_400 },
+                    '&:hover .MuiOutlinedInput-notchedOutline': {
+                        borderColor: SLATE_400,
+                    },
                     '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
                         borderColor: INDIGO_600,
                         borderWidth: 2,
                     },
-                    '&.Mui-disabled': { backgroundColor: SLATE_100, color: SLATE_400 },
+                    '&.Mui-disabled': {
+                        backgroundColor: SLATE_100,
+                        color: SLATE_400,
+                    },
                 },
                 notchedOutline: { borderColor: SLATE_300 },
-                input: { paddingTop: 10, paddingBottom: 10, '&::placeholder': { color: SLATE_400, opacity: 1 } },
+                input: {
+                    paddingTop: 10,
+                    paddingBottom: 10,
+                    '&::placeholder': { color: SLATE_400, opacity: 1 },
+                },
             },
         },
         MuiFormControlLabel: {
-            styleOverrides: { label: { fontSize: '0.875rem', color: SLATE_700 } },
+            styleOverrides: {
+                label: { fontSize: '0.875rem', color: SLATE_700 },
+            },
         },
         MuiInputLabel: {
-            styleOverrides: { outlined: { fontSize: '0.875rem', color: SLATE_500 } },
+            styleOverrides: {
+                outlined: { fontSize: '0.875rem', color: SLATE_500 },
+            },
         },
         MuiSelect: {
             styleOverrides: {
-                select: { fontSize: '0.875rem', paddingTop: 10, paddingBottom: 10 },
+                select: {
+                    fontSize: '0.875rem',
+                    paddingTop: 10,
+                    paddingBottom: 10,
+                },
             },
         },
         MuiCheckbox: {
@@ -296,7 +362,11 @@ const themeOptions: ThemeOptions = {
         },
         MuiSwitch: {
             styleOverrides: {
-                root: { '& .MuiSwitch-switchBase.Mui-checked': { color: INDIGO_600 } },
+                root: {
+                    '& .MuiSwitch-switchBase.Mui-checked': {
+                        color: INDIGO_600,
+                    },
+                },
             },
         },
         MuiTextField: {
@@ -313,13 +383,35 @@ const themeOptions: ThemeOptions = {
                     height: 26,
                     color: SLATE_700,
                     backgroundColor: SLATE_100,
-                    '&.MuiChip-colorPrimary': { backgroundColor: INDIGO_100, color: INDIGO_800 },
-                    '&.MuiChip-colorSecondary': { backgroundColor: SLATE_100, color: SLATE_700 },
-                    '&.MuiChip-colorError': { backgroundColor: '#ffe4e6', color: '#be123c' },
-                    '&.MuiChip-colorSuccess': { backgroundColor: '#d1fae5', color: '#047857' },
-                    '&.MuiChip-colorWarning': { backgroundColor: '#fef3c7', color: '#b45309' },
-                    '&.MuiChip-colorInfo': { backgroundColor: '#dbeafe', color: '#1d4ed8' },
-                    '&.MuiChip-outlined': { borderColor: SLATE_300, color: SLATE_600, backgroundColor: '#ffffff' },
+                    '&.MuiChip-colorPrimary': {
+                        backgroundColor: INDIGO_100,
+                        color: INDIGO_800,
+                    },
+                    '&.MuiChip-colorSecondary': {
+                        backgroundColor: SLATE_100,
+                        color: SLATE_700,
+                    },
+                    '&.MuiChip-colorError': {
+                        backgroundColor: '#ffe4e6',
+                        color: '#be123c',
+                    },
+                    '&.MuiChip-colorSuccess': {
+                        backgroundColor: '#d1fae5',
+                        color: '#047857',
+                    },
+                    '&.MuiChip-colorWarning': {
+                        backgroundColor: '#fef3c7',
+                        color: '#b45309',
+                    },
+                    '&.MuiChip-colorInfo': {
+                        backgroundColor: '#dbeafe',
+                        color: '#1d4ed8',
+                    },
+                    '&.MuiChip-outlined': {
+                        borderColor: SLATE_300,
+                        color: SLATE_600,
+                        backgroundColor: '#ffffff',
+                    },
                 },
                 label: { paddingLeft: 10, paddingRight: 10 },
                 sizeSmall: { height: 22, fontSize: '0.6875rem' },
@@ -392,16 +484,26 @@ const themeOptions: ThemeOptions = {
             },
         },
         MuiDialogContent: {
-            styleOverrides: { root: { padding: '12px 24px', color: SLATE_700 } },
+            styleOverrides: {
+                root: { padding: '12px 24px', color: SLATE_700 },
+            },
         },
         MuiDialogActions: {
             styleOverrides: {
-                root: { padding: '8px 24px 20px', justifyContent: 'flex-end', gap: 8 },
+                root: {
+                    padding: '8px 24px 20px',
+                    justifyContent: 'flex-end',
+                    gap: 8,
+                },
             },
         },
         MuiMenu: {
             styleOverrides: {
-                paper: { borderRadius: 10, border: `1px solid ${SLATE_200}`, boxShadow: '0 10px 20px -4px rgba(15, 23, 42, 0.12)' },
+                paper: {
+                    borderRadius: 10,
+                    border: `1px solid ${SLATE_200}`,
+                    boxShadow: '0 10px 20px -4px rgba(15, 23, 42, 0.12)',
+                },
             },
         },
         MuiMenuItem: {
@@ -434,10 +536,22 @@ const themeOptions: ThemeOptions = {
                     fontSize: '0.875rem',
                     fontWeight: 500,
                     alignItems: 'flex-start',
-                    '&.MuiAlert-standardError': { backgroundColor: '#fff1f2', color: '#9f1239' },
-                    '&.MuiAlert-standardWarning': { backgroundColor: '#fffbeb', color: '#92400e' },
-                    '&.MuiAlert-standardSuccess': { backgroundColor: '#ecfdf5', color: '#065f46' },
-                    '&.MuiAlert-standardInfo': { backgroundColor: '#eff6ff', color: '#1e40af' },
+                    '&.MuiAlert-standardError': {
+                        backgroundColor: '#fff1f2',
+                        color: '#9f1239',
+                    },
+                    '&.MuiAlert-standardWarning': {
+                        backgroundColor: '#fffbeb',
+                        color: '#92400e',
+                    },
+                    '&.MuiAlert-standardSuccess': {
+                        backgroundColor: '#ecfdf5',
+                        color: '#065f46',
+                    },
+                    '&.MuiAlert-standardInfo': {
+                        backgroundColor: '#eff6ff',
+                        color: '#1e40af',
+                    },
                 },
                 message: { padding: '10px 0' },
                 icon: { padding: '10px 0 10px 0', marginRight: 10 },
@@ -461,7 +575,13 @@ const themeOptions: ThemeOptions = {
             },
         },
         MuiLinearProgress: {
-            styleOverrides: { root: { borderRadius: 4, height: 6, backgroundColor: SLATE_100 } },
+            styleOverrides: {
+                root: {
+                    borderRadius: 4,
+                    height: 6,
+                    backgroundColor: SLATE_100,
+                },
+            },
         },
         MuiCircularProgress: {
             defaultProps: { thickness: 3 },
@@ -502,7 +622,11 @@ const themeOptions: ThemeOptions = {
         },
         MuiPaginationItem: {
             styleOverrides: {
-                root: { borderRadius: 8, fontSize: '0.8125rem', fontWeight: 600 },
+                root: {
+                    borderRadius: 8,
+                    fontSize: '0.8125rem',
+                    fontWeight: 600,
+                },
             },
         },
     },

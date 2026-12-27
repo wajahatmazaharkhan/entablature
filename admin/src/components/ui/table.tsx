@@ -87,12 +87,20 @@ function TableCell({ className, ...props }: React.ComponentProps<'td'>) {
     );
 }
 
-function TableCaption({ className, ...props }: React.ComponentProps<'caption'>) {
+function TableCaption({
+    className,
+    ...props
+}: React.ComponentProps<'caption'>) {
     return (
         <caption
             data-slot="table-caption"
             className={className}
-            style={{ captionSide: 'bottom', fontSize: '0.8125rem', color: '#64748b', padding: '8px 4px' }}
+            style={{
+                captionSide: 'bottom',
+                fontSize: '0.8125rem',
+                color: '#64748b',
+                padding: '8px 4px',
+            }}
             {...props}
         />
     );
@@ -107,4 +115,4 @@ export {
     TableRow,
     TableCell,
     TableCaption,
-}
+};

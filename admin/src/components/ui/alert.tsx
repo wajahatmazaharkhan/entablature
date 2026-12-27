@@ -17,7 +17,9 @@ function Alert({
     variant,
     children,
     ...props
-}: Omit<MuiAlertProps, 'variant' | 'severity' | 'icon'> & { variant?: AlertVariant }) {
+}: Omit<MuiAlertProps, 'variant' | 'severity' | 'icon'> & {
+    variant?: AlertVariant;
+}) {
     const severity = variant === 'destructive' ? 'error' : 'info';
 
     return (
@@ -66,13 +68,7 @@ function AlertDescription({
 }
 
 function AlertAction({ className, ...props }: React.ComponentProps<'div'>) {
-    return (
-        <div
-            data-slot="alert-action"
-            className={className}
-            {...props}
-        />
-    );
+    return <div data-slot="alert-action" className={className} {...props} />;
 }
 
 export { Alert, AlertTitle, AlertDescription, AlertAction };

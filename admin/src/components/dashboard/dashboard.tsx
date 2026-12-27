@@ -124,7 +124,8 @@ function useDashboardData(range: RangeOption) {
     const authLoading = useAuthStore((s) => s.isLoading);
 
     const [data, setData] = React.useState<DashboardData | null>(null);
-    const [rangeData, setRangeData] = React.useState<ViewsTimeseriesResponse | null>(null);
+    const [rangeData, setRangeData] =
+        React.useState<ViewsTimeseriesResponse | null>(null);
     const [isLoading, setIsLoading] = React.useState(true);
     const [error, setError] = React.useState<string | null>(null);
 
@@ -182,8 +183,8 @@ function useDashboardData(range: RangeOption) {
             const blockedCount =
                 blockedRes.status === 'fulfilled'
                     ? (blockedRes.value.data.count ??
-                        blockedRes.value.data.users?.length ??
-                        0)
+                      blockedRes.value.data.users?.length ??
+                      0)
                     : 0;
 
             const editorCount =
@@ -668,7 +669,8 @@ export default function Dashboard() {
     // `range` is declared BEFORE useDashboardData because the hook now
     // takes it as a parameter (drives the /views-timeseries query).
     const [range, setRange] = React.useState<RangeOption>('7 Days');
-    const { data, rangeData, isLoading, error, refetch } = useDashboardData(range);
+    const { data, rangeData, isLoading, error, refetch } =
+        useDashboardData(range);
     useTitle('Dashboard');
 
     // Real, range-scoped values — sourced from the backend aggregation,

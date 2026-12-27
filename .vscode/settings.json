@@ -6,9 +6,11 @@
         "IISPPR",
         "pdfs",
         "Reviewwindow",
+        "statusupdate",
         "uploadoncloudinary",
         "useremail",
-        "Usermanagement"
+        "Usermanagement",
+        "Weborium"
     ],
     "python.terminal.useEnvFile": true
 }

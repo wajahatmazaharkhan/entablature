@@ -26,7 +26,9 @@ function toPx(value: string): number | undefined {
  * `className` and re-express them as theme styles, so MUI's own root height
  * does not swallow the caller's sizing intent.
  */
-function heightsFromClassName(className: string | undefined): Record<string, number | undefined> {
+function heightsFromClassName(
+    className: string | undefined,
+): Record<string, number | undefined> {
     const result: Record<string, number | undefined> = {};
     if (!className) return result;
 
@@ -45,7 +47,12 @@ function heightsFromClassName(className: string | undefined): Record<string, num
     return result;
 }
 
-function Skeleton({ className, sx, variant = 'rectangular', ...props }: MuiSkeletonProps) {
+function Skeleton({
+    className,
+    sx,
+    variant = 'rectangular',
+    ...props
+}: MuiSkeletonProps) {
     const heightStyles = heightsFromClassName(className);
 
     return (
@@ -59,4 +66,4 @@ function Skeleton({ className, sx, variant = 'rectangular', ...props }: MuiSkele
     );
 }
 
-export { Skeleton }
+export { Skeleton };

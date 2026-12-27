@@ -357,8 +357,7 @@ function getPageWindow(current: number, total: number): PageToken[] {
 function extractErrorMessage(error: unknown, fallback: string): string {
     if (axios.isAxiosError(error)) {
         const data = error.response?.data as
-            | { message?: string; msg?: string }
-            | undefined;
+            { message?: string; msg?: string } | undefined;
         const serverMessage = data?.message || data?.msg;
         if (serverMessage) return serverMessage;
     }
@@ -480,8 +479,8 @@ function useAccessControlUsers() {
 
                 toast.add({
                     type: 'success',
-                    description: 'User blocked successfully.'
-                })
+                    description: 'User blocked successfully.',
+                });
 
                 if (!response.data?.success) {
                     throw new Error(
@@ -503,7 +502,11 @@ function useAccessControlUsers() {
                     if (alreadyListed) {
                         return prev.map((u) =>
                             u.email === email
-                                ? { ...u, ...(serverUser ?? {}), isActive: false }
+                                ? {
+                                      ...u,
+                                      ...(serverUser ?? {}),
+                                      isActive: false,
+                                  }
                                 : u,
                         );
                     }
@@ -516,8 +519,9 @@ function useAccessControlUsers() {
             } catch (error) {
                 toast.add({
                     type: 'error',
-                    description: 'Failed to block this account. Please try again.'
-                })
+                    description:
+                        'Failed to block this account. Please try again.',
+                });
                 throw new Error(
                     extractErrorMessage(
                         error,
@@ -539,8 +543,8 @@ function useAccessControlUsers() {
 
                 toast.add({
                     type: 'success',
-                    description: 'User unblocked successfully.'
-                })
+                    description: 'User unblocked successfully.',
+                });
 
                 if (!response.data?.success) {
                     throw new Error(
@@ -557,12 +561,15 @@ function useAccessControlUsers() {
                             : u,
                     ),
                 );
-                setBlockedUsers((prev) => prev.filter((u) => u.email !== email));
+                setBlockedUsers((prev) =>
+                    prev.filter((u) => u.email !== email),
+                );
             } catch (error) {
                 toast.add({
                     type: 'error',
-                    description: 'Failed to unblock this account. Please try again.'
-                })
+                    description:
+                        'Failed to unblock this account. Please try again.',
+                });
                 throw new Error(
                     extractErrorMessage(
                         error,
@@ -610,8 +617,8 @@ function Avatar({
         size === 'lg'
             ? 'h-16 w-16 text-lg'
             : size === 'sm'
-                ? 'h-9 w-9 text-xs'
-                : 'h-11 w-11 text-sm';
+              ? 'h-9 w-9 text-xs'
+              : 'h-11 w-11 text-sm';
 
     if (avatar && !imageFailed) {
         return (
@@ -1145,7 +1152,8 @@ const MobileUserCard = memo(function MobileUserCard({
 
             <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-3 text-xs text-slate-500">
                 <span className="inline-flex items-center gap-1.5">
-                    <Calendar className="h-3.5 w-3.5" aria-hidden="true" /> Joined
+                    <Calendar className="h-3.5 w-3.5" aria-hidden="true" />{' '}
+                    Joined
                 </span>
                 <span className="font-medium text-slate-700">
                     {memberSince.date}
@@ -1250,8 +1258,8 @@ function UserDetailModal({
     const authProvider = user?.googleId
         ? 'Google'
         : user?.authProviderId
-            ? 'Direct sign-up'
-            : 'Unknown';
+          ? 'Direct sign-up'
+          : 'Unknown';
 
     return (
         <Dialog.Root open={isOpen} onOpenChange={onOpenChange}>
@@ -1294,7 +1302,9 @@ function UserDetailModal({
                             <div className="px-6 py-2">
                                 <div className="flex flex-wrap items-center gap-2 py-3">
                                     <RoleBadge role={user.role} />
-                                    <AccessStatusBadge isActive={user.isActive} />
+                                    <AccessStatusBadge
+                                        isActive={user.isActive}
+                                    />
                                     <VerificationBadge
                                         isVerified={Boolean(user.isVerified)}
                                     />
@@ -1339,7 +1349,9 @@ function UserDetailModal({
                                             <AccessActionButton
                                                 user={user}
                                                 onRequestBlock={onRequestBlock}
-                                                onRequestUnblock={onRequestUnblock}
+                                                onRequestUnblock={
+                                                    onRequestUnblock
+                                                }
                                                 fullWidth
                                             />
                                         </div>
@@ -1402,7 +1414,7 @@ function UserDetailModal({
                                         label="Phone number"
                                         value={
                                             user.phone_number &&
-                                                user.phone_number.length > 0
+                                            user.phone_number.length > 0
                                                 ? user.phone_number
                                                 : 'Not provided'
                                         }
@@ -1566,7 +1578,10 @@ function ConfirmAccessDialog({
                                     )}
                                 >
                                     {isBlockAction ? (
-                                        <Ban className="h-5 w-5" aria-hidden="true" />
+                                        <Ban
+                                            className="h-5 w-5"
+                                            aria-hidden="true"
+                                        />
                                     ) : (
                                         <Unlock
                                             className="h-5 w-5"
@@ -1581,7 +1596,8 @@ function ConfirmAccessDialog({
                                             : 'Unblock this account?'}
                                     </Dialog.Title>
                                     <p className="mt-0.5 truncate text-sm text-slate-500">
-                                        {pending.user.name} · {pending.user.email}
+                                        {pending.user.name} ·{' '}
+                                        {pending.user.email}
                                     </p>
                                 </div>
                             </div>
@@ -1705,7 +1721,9 @@ function ErrorBanner({
                     aria-hidden="true"
                 />
                 <div>
-                    <p className="text-sm font-semibold text-red-800">{title}</p>
+                    <p className="text-sm font-semibold text-red-800">
+                        {title}
+                    </p>
                     <p className="text-sm text-red-600">{message}</p>
                 </div>
             </div>
@@ -1766,7 +1784,7 @@ function EmptyState({
  * ========================================================================== */
 
 export default function BlockedUsers() {
-    useTitle('Blocked Users')
+    useTitle('Blocked Users');
     const {
         allUsers,
         allStatus,
@@ -1827,7 +1845,8 @@ export default function BlockedUsers() {
             blocked,
             verified,
             activePercent: total === 0 ? 0 : Math.round((active / total) * 100),
-            blockedPercent: total === 0 ? 0 : Math.round((blocked / total) * 100),
+            blockedPercent:
+                total === 0 ? 0 : Math.round((blocked / total) * 100),
         };
     }, [allUsers]);
 
@@ -1846,7 +1865,9 @@ export default function BlockedUsers() {
         const readers = sourceUsers.filter(
             (u) => normalizeRole(u.role) === 'READER',
         ).length;
-        const verified = sourceUsers.filter((u) => u.isVerified === true).length;
+        const verified = sourceUsers.filter(
+            (u) => u.isVerified === true,
+        ).length;
         const blocked = sourceUsers.filter((u) => u.isActive === false).length;
 
         return { admins, publishers, editors, readers, verified, blocked };
@@ -1937,36 +1958,40 @@ export default function BlockedUsers() {
         icon?: typeof CheckCircle2;
         className?: string;
     }> = [
-            {
-                key: 'all',
-                label: activeTab === 'blocked' ? 'All Blocked' : 'All Accounts',
-                count: sourceUsers.length,
-            },
-            { key: 'admin', label: 'Admins', count: filterCounts.admins },
-            { key: 'publisher', label: 'Publishers', count: filterCounts.publishers },
-            { key: 'editor', label: 'Editors', count: filterCounts.editors },
-            { key: 'reader', label: 'Readers', count: filterCounts.readers },
-            {
-                key: 'verified',
-                label: 'Verified',
-                count: filterCounts.verified,
-                icon: CheckCircle2,
-                className: 'hidden md:inline-flex',
-            },
-            // The "Blocked" pill is only meaningful on the "All Users" tab — on
-            // the "Blocked Users" tab every row already matches it.
-            ...(activeTab === 'all'
-                ? [
-                    {
-                        key: 'blocked' as FilterKey,
-                        label: 'Blocked',
-                        count: filterCounts.blocked,
-                        icon: Ban,
-                        className: 'hidden md:inline-flex',
-                    },
-                ]
-                : []),
-        ];
+        {
+            key: 'all',
+            label: activeTab === 'blocked' ? 'All Blocked' : 'All Accounts',
+            count: sourceUsers.length,
+        },
+        { key: 'admin', label: 'Admins', count: filterCounts.admins },
+        {
+            key: 'publisher',
+            label: 'Publishers',
+            count: filterCounts.publishers,
+        },
+        { key: 'editor', label: 'Editors', count: filterCounts.editors },
+        { key: 'reader', label: 'Readers', count: filterCounts.readers },
+        {
+            key: 'verified',
+            label: 'Verified',
+            count: filterCounts.verified,
+            icon: CheckCircle2,
+            className: 'hidden md:inline-flex',
+        },
+        // The "Blocked" pill is only meaningful on the "All Users" tab — on
+        // the "Blocked Users" tab every row already matches it.
+        ...(activeTab === 'all'
+            ? [
+                  {
+                      key: 'blocked' as FilterKey,
+                      label: 'Blocked',
+                      count: filterCounts.blocked,
+                      icon: Ban,
+                      className: 'hidden md:inline-flex',
+                  },
+              ]
+            : []),
+    ];
 
     const isLoading = sourceStatus === 'loading';
     const isError = sourceStatus === 'error';
@@ -1996,7 +2021,10 @@ export default function BlockedUsers() {
                     </div>
 
                     <span className="inline-flex items-center gap-1.5 self-start rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm font-semibold text-slate-600 shadow-sm">
-                        <Lock className="h-4 w-4 text-slate-400" aria-hidden="true" />
+                        <Lock
+                            className="h-4 w-4 text-slate-400"
+                            aria-hidden="true"
+                        />
                         Access Control Enabled
                     </span>
                 </div>
