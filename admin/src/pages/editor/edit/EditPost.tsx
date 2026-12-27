@@ -4,6 +4,7 @@ import { FileText, Settings, X } from 'lucide-react';
 import RichEditor from '@/components/editor/RichEditor';
 import { apiClient } from '@/api/api-client';
 import AuthorsEditor, { type Authors } from '@/components/editor/AuthorsEditor';
+import PdfEditor, { type Pdf } from '@/components/editor/PdfEditor';
 
 interface Post extends Authors {
     _id: string;
@@ -13,6 +14,7 @@ interface Post extends Authors {
     category: string;
     tags: string[];
     status: string;
+    pdfs?: Pdf[]
 }
 
 export default function EditPost() {
@@ -25,6 +27,7 @@ export default function EditPost() {
     const [saving, setSaving] = useState(false);
     const [message, setMessage] = useState('');
     const [settings, setSettings] = useState(false);
+    const [newPdfs, setNewPdfs] = useState<File[]>([]);
     const draftKey = `admin-draft:${slug}`;
 
     useEffect(() => {
@@ -84,10 +87,14 @@ export default function EditPost() {
         form.append('coAuthors', JSON.stringify((post.coAuthors ?? []).map((c) => c._id)));
         form.append('externalCoAuthors', JSON.stringify(post.externalCoAuthors ?? []));
         if (cover) form.append('coverImage', cover);
+        form.append('keepPdfs', JSON.stringify((post.pdfs ?? []).map((p) => p.publicId)));
+        newPdfs.forEach((file) => form.append('pdfs', file));
 
         setSaving(true);
         try {
-            await apiClient.put(`/blog/update/${post._id}`, form);
+            const { data } = await apiClient.put(`/blog/update/${post._id}`, form);
+            setPost((p) => (p ? { ...p, pdfs: data.blog.pdfs } : p));
+            setNewPdfs([]);
             localStorage.removeItem(draftKey);
             setDirty(false);
             setCover(null);
@@ -177,6 +184,14 @@ export default function EditPost() {
                     <label className="block text-sm">Tags (comma separated)
                         <input className={field} value={tags} onChange={(e) => { setTags(e.target.value); setDirty(true); }} />
                     </label>
+                    <PdfEditor
+                        existing={post.pdfs ?? []}
+                        added={newPdfs}
+                        onChange={(pdfs, files) => {
+                            update({ pdfs });
+                            setNewPdfs(files);
+                        }}
+                    />
                     <label className="block text-sm">Replace cover image
                         <input type="file" accept="image/png,image/jpeg,image/webp" className={field} onChange={(e) => { setCover(e.target.files?.[0] ?? null); setDirty(true); }} />
                     </label>

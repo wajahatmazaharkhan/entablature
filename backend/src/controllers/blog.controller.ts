@@ -514,6 +514,8 @@ export const updateBlog = async (req: Request, res: Response) => {
       tags,
       coAuthors,
       externalCoAuthors,
+      author,
+      keepPdfs,
     } = req.body;
 
     const files = req.files as
@@ -532,17 +534,35 @@ export const updateBlog = async (req: Request, res: Response) => {
       });
     }
 
-    const { author } = req.body;
+    // Only staff or the post's own author may edit it.
+    const isStaff = ["ADMIN", "EDITOR"].includes(req.user!.role);
+
+    if (!isStaff && String(blog.author) !== String(req.user!._id)) {
+      return res.status(403).json({
+        success: false,
+        message: "Not allowed to edit this post",
+      });
+    }
+
+    // Only staff may change the main author.
     if (author !== undefined && author !== String(blog.author)) {
-      if (!["ADMIN", "EDITOR"].includes(req.user!.role)) {
-        return res.status(403).json({ success: false, message: "Not allowed to change author" });
+      if (!isStaff) {
+        return res.status(403).json({
+          success: false,
+          message: "Not allowed to change author",
+        });
       }
+
       if (
         !mongoose.Types.ObjectId.isValid(String(author)) ||
         !(await mongoose.model("User").exists({ _id: author }))
       ) {
-        return res.status(400).json({ success: false, message: "Invalid author" });
+        return res.status(400).json({
+          success: false,
+          message: "Invalid author",
+        });
       }
+
       blog.author = new mongoose.Types.ObjectId(String(author));
     }
 
@@ -596,12 +616,12 @@ export const updateBlog = async (req: Request, res: Response) => {
         parseExternalCoAuthors(rawExternalCoAuthors);
     }
 
+    // Old files are deleted only after the post is saved.
+    let oldCoverId = "";
+    let removedPdfIds: string[] = [];
+
     // Update cover image.
     if (files?.coverImage?.length) {
-      if (blog.coverImage?.publicId) {
-        await deleteCloudnery(blog.coverImage.publicId);
-      }
-
       const result = await uploadoncloudinary(files.coverImage[0].path);
 
       if (!result) {
@@ -611,6 +631,8 @@ export const updateBlog = async (req: Request, res: Response) => {
         });
       }
 
+      oldCoverId = blog.coverImage?.publicId ?? "";
+
       blog.coverImage = {
         url: result.secure_url,
         publicId: result.public_id,
@@ -618,29 +640,76 @@ export const updateBlog = async (req: Request, res: Response) => {
     }
 
     // Update PDFs.
-    if (files?.pdfs?.length) {
-      for (const pdf of blog.pdfs) {
-        if (pdf.publicId) {
-          await deleteCloudnery(pdf.publicId);
-        }
+    // With keepPdfs: keep those and add the new files.
+    // Without it: new files replace all old ones (previous behaviour).
+    const newPdfs = files?.pdfs ?? [];
+
+    if (keepPdfs !== undefined || newPdfs.length) {
+      let keepIds: unknown;
+
+      try {
+        keepIds = keepPdfs === undefined ? [] : JSON.parse(keepPdfs);
+      } catch {
+        keepIds = null;
       }
 
-      blog.pdfs = [];
-
-      for (const file of files.pdfs) {
-        const result = await uploadoncloudinary(file.path);
-
-        if (result) {
-          blog.pdfs.push({
-            url: result.secure_url,
-            publicId: result.public_id,
-            originalName: file.originalname,
-          });
-        }
+      if (!Array.isArray(keepIds)) {
+        newPdfs.forEach((file) => safeUnlink(file.path));
+        return res.status(400).json({
+          success: false,
+          message: "Invalid keepPdfs",
+        });
       }
+
+      const kept = blog.pdfs.filter((pdf) => keepIds.includes(pdf.publicId));
+
+      if (
+        kept.length + newPdfs.length > 3 ||
+        newPdfs.some((file) => file.mimetype !== "application/pdf")
+      ) {
+        newPdfs.forEach((file) => safeUnlink(file.path));
+        return res.status(400).json({
+          success: false,
+          message: "Only PDF files are allowed, 3 at most",
+        });
+      }
+
+      const results = await Promise.all(
+        newPdfs.map((file) => uploadoncloudinary(file.path)),
+      );
+
+      const added = results.flatMap((result, i) =>
+        result
+          ? [
+            {
+              url: result.secure_url,
+              publicId: result.public_id,
+              originalName: newPdfs[i].originalname,
+            },
+          ]
+          : [],
+      );
+
+      if (added.length !== newPdfs.length) {
+        await Promise.all(added.map((pdf) => deleteCloudnery(pdf.publicId)));
+        return res.status(500).json({
+          success: false,
+          message: "PDF upload failed",
+        });
+      }
+
+      removedPdfIds = blog.pdfs
+        .filter((pdf) => !keepIds.includes(pdf.publicId))
+        .map((pdf) => pdf.publicId)
+        .filter(Boolean);
+
+      blog.pdfs = [...kept, ...added];
     }
 
     await blog.save();
+
+    if (oldCoverId) await deleteCloudnery(oldCoverId);
+    await Promise.all(removedPdfIds.map((publicId) => deleteCloudnery(publicId)));
 
     // Return populated author information.
     const updatedBlog = await Blog.findById(blog._id)
