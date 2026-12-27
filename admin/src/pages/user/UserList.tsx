@@ -426,8 +426,8 @@ function useAdminUsers() {
                 if (!response.data?.success) {
                     toast.add({
                         type: 'error',
-                        description: response.data?.message
-                    })
+                        description: response.data?.message,
+                    });
                     throw new Error(
                         response.data?.message || 'Failed to update user role.',
                     );
@@ -436,8 +436,8 @@ function useAdminUsers() {
                 if (response.status === 200) {
                     toast.add({
                         type: 'success',
-                        description: 'User role updated successfully.'
-                    })
+                        description: 'User role updated successfully.',
+                    });
                 }
 
                 const returnedUser = response.data.user;
@@ -500,8 +500,8 @@ function Avatar({
         size === 'lg'
             ? 'h-16 w-16 text-lg'
             : size === 'sm'
-                ? 'h-9 w-9 text-xs'
-                : 'h-11 w-11 text-sm';
+              ? 'h-9 w-9 text-xs'
+              : 'h-11 w-11 text-sm';
 
     if (avatar && !imageFailed) {
         return (
@@ -1233,8 +1233,8 @@ function UserDetailModal({
     const authProvider = user?.googleId
         ? 'Google'
         : user?.authProviderId
-            ? 'Direct sign-up'
-            : 'Unknown';
+          ? 'Direct sign-up'
+          : 'Unknown';
 
     return (
         <Dialog.Root open={isOpen} onOpenChange={onOpenChange}>
@@ -1346,7 +1346,7 @@ function UserDetailModal({
                                         label="Phone number"
                                         value={
                                             user.phone_number &&
-                                                user.phone_number.length > 0
+                                            user.phone_number.length > 0
                                                 ? user.phone_number
                                                 : 'Not provided'
                                         }
@@ -1494,7 +1494,7 @@ function EmptyState({ hasQuery }: { hasQuery: boolean }) {
  * ========================================================================== */
 
 export default function UsersList() {
-    useTitle('Users Directory')
+    useTitle('Users Directory');
     const { users, status, errorMessage, reload, updateUserRole } =
         useAdminUsers();
     const [query, setQuery] = useState('');
@@ -1631,26 +1631,26 @@ export default function UsersList() {
         icon?: typeof CheckCircle2;
         className?: string;
     }> = [
-            { key: 'all', label: 'All Accounts', count: stats.total },
-            { key: 'admin', label: 'Admins', count: stats.admins },
-            { key: 'publisher', label: 'Publishers', count: stats.publishers },
-            { key: 'editor', label: 'Editors', count: stats.editors },
-            { key: 'reader', label: 'Readers', count: stats.readers },
-            {
-                key: 'verified',
-                label: 'Verified',
-                count: stats.verified,
-                icon: CheckCircle2,
-                className: 'hidden md:inline-flex',
-            },
-            {
-                key: 'suspended',
-                label: 'Suspended',
-                count: stats.suspended,
-                icon: PauseCircle,
-                className: 'hidden md:inline-flex',
-            },
-        ];
+        { key: 'all', label: 'All Accounts', count: stats.total },
+        { key: 'admin', label: 'Admins', count: stats.admins },
+        { key: 'publisher', label: 'Publishers', count: stats.publishers },
+        { key: 'editor', label: 'Editors', count: stats.editors },
+        { key: 'reader', label: 'Readers', count: stats.readers },
+        {
+            key: 'verified',
+            label: 'Verified',
+            count: stats.verified,
+            icon: CheckCircle2,
+            className: 'hidden md:inline-flex',
+        },
+        {
+            key: 'suspended',
+            label: 'Suspended',
+            count: stats.suspended,
+            icon: PauseCircle,
+            className: 'hidden md:inline-flex',
+        },
+    ];
 
     const isLoading = status === 'loading';
     const isError = status === 'error';

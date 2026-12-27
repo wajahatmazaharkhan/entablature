@@ -38,7 +38,11 @@ const VerifyToken = () => {
         navigate(roleRedirectMap[role], { replace: true });
     }, [navigate, setAccessToken, setRole]);
 
-    return <div className='h-screen place-content-center flex justify-center'>Verifying...</div>;
+    return (
+        <div className="h-screen place-content-center flex justify-center">
+            Verifying...
+        </div>
+    );
 };
 
 export default VerifyToken;

@@ -1,5 +1,11 @@
 import * as React from 'react';
-import { Link, Navigate, replace, useLocation, useNavigate } from 'react-router-dom';
+import {
+    Link,
+    Navigate,
+    replace,
+    useLocation,
+    useNavigate,
+} from 'react-router-dom';
 import Box from '@mui/material/Box';
 import IconButton from '@mui/material/IconButton';
 import ListItemButton from '@mui/material/ListItemButton';
@@ -236,7 +242,16 @@ function HamburgerButton({
                 open && 'bg-amber-400 text-slate-900 ring-amber-400',
             )}
         >
-            <Box sx={{ position: 'relative', display: 'flex', width: 20, height: 20, alignItems: 'center', justifyContent: 'center' }}>
+            <Box
+                sx={{
+                    position: 'relative',
+                    display: 'flex',
+                    width: 20,
+                    height: 20,
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                }}
+            >
                 <Menu
                     className={cn(
                         'absolute h-5 w-5 transition-all duration-200 ease-out motion-reduce:transition-none',
@@ -342,7 +357,9 @@ export default function AdminSidebar({
     // Restore the persisted preference once, on mount.
     React.useEffect(() => {
         if (!collapsible || typeof window === 'undefined') return;
-        const stored = window.localStorage.getItem(SIDEBAR_COLLAPSE_STORAGE_KEY);
+        const stored = window.localStorage.getItem(
+            SIDEBAR_COLLAPSE_STORAGE_KEY,
+        );
         if (stored !== null) setCollapsed(stored === '1');
     }, [collapsible]);
 
@@ -371,7 +388,9 @@ export default function AdminSidebar({
 
     const isRailCollapsed = collapsible && collapsed;
 
-    const visibleNavItems = navItems.filter((item) => isItemVisible(item, role));
+    const visibleNavItems = navItems.filter((item) =>
+        isItemVisible(item, role),
+    );
     const consoleLabel = getConsoleLabel(role);
 
     const navigate = useNavigate();
@@ -400,8 +419,12 @@ export default function AdminSidebar({
                 className={cn(
                     'fixed inset-y-0 left-0 z-40 flex h-dvh w-[85vw] max-w-72 shrink-0 flex-col overflow-hidden bg-[#121826] text-slate-200 transition-transform duration-300 ease-in-out will-change-transform motion-reduce:transition-none',
                     'md:sticky md:top-0 md:z-auto md:h-dvh md:translate-x-0 md:border-r md:border-white/[0.06]',
-                    isRailCollapsed ? 'md:w-[76px]' : 'md:w-72 md:max-w-none lg:w-[280px]',
-                    open ? 'translate-x-0 shadow-2xl' : '-translate-x-full md:translate-x-0',
+                    isRailCollapsed
+                        ? 'md:w-[76px]'
+                        : 'md:w-72 md:max-w-none lg:w-[280px]',
+                    open
+                        ? 'translate-x-0 shadow-2xl'
+                        : '-translate-x-full md:translate-x-0',
                 )}
             >
                 {/* Brand row */}
@@ -414,7 +437,9 @@ export default function AdminSidebar({
                         gap: 1.25,
                         px: 2,
                         borderBottom: '1px solid rgba(255,255,255,0.06)',
-                        justifyContent: { md: isRailCollapsed ? 'center' : 'flex-start' },
+                        justifyContent: {
+                            md: isRailCollapsed ? 'center' : 'flex-start',
+                        },
                         pl: { md: isRailCollapsed ? 0 : 2 },
                         pr: { md: isRailCollapsed ? 0 : 2 },
                     }}
@@ -439,7 +464,9 @@ export default function AdminSidebar({
                             type="button"
                             onClick={() => setCollapsed((prev) => !prev)}
                             aria-label={
-                                isRailCollapsed ? 'Expand sidebar' : 'Collapse sidebar'
+                                isRailCollapsed
+                                    ? 'Expand sidebar'
+                                    : 'Collapse sidebar'
                             }
                             sx={{
                                 ml: 'auto',
@@ -449,7 +476,10 @@ export default function AdminSidebar({
                                 borderRadius: '8px',
                                 color: '#94a3b8',
                                 display: { xs: 'none', md: 'flex' },
-                                '&:hover': { bgcolor: 'rgba(255,255,255,0.06)', color: '#ffffff' },
+                                '&:hover': {
+                                    bgcolor: 'rgba(255,255,255,0.06)',
+                                    color: '#ffffff',
+                                },
                             }}
                         >
                             {isRailCollapsed ? (
@@ -462,7 +492,15 @@ export default function AdminSidebar({
                 </Box>
 
                 {/* Body (scrollable) */}
-                <Box sx={{ flex: 1, overflowY: 'auto', overflowX: 'hidden', px: 1.5, py: 2 }}>
+                <Box
+                    sx={{
+                        flex: 1,
+                        overflowY: 'auto',
+                        overflowX: 'hidden',
+                        px: 1.5,
+                        py: 2,
+                    }}
+                >
                     {/* User card */}
                     <Box
                         sx={{
@@ -471,7 +509,9 @@ export default function AdminSidebar({
                             gap: 1.5,
                             borderRadius: '12px',
                             bgcolor: 'rgba(255,255,255,0.04)',
-                            justifyContent: { md: isRailCollapsed ? 'center' : 'flex-start' },
+                            justifyContent: {
+                                md: isRailCollapsed ? 'center' : 'flex-start',
+                            },
                             p: { xs: 1.25, md: isRailCollapsed ? 1 : 1.25 },
                         }}
                     >
@@ -510,17 +550,32 @@ export default function AdminSidebar({
                             sx={{
                                 minWidth: 0,
                                 flex: 1,
-                                display: { md: isRailCollapsed ? 'none' : 'block' },
+                                display: {
+                                    md: isRailCollapsed ? 'none' : 'block',
+                                },
                             }}
                         >
                             <Typography
-                                sx={{ fontSize: '0.875rem', fontWeight: 600, color: '#ffffff', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}
+                                sx={{
+                                    fontSize: '0.875rem',
+                                    fontWeight: 600,
+                                    color: '#ffffff',
+                                    overflow: 'hidden',
+                                    textOverflow: 'ellipsis',
+                                    whiteSpace: 'nowrap',
+                                }}
                             >
                                 {userName || consoleLabel}
                             </Typography>
                             {userName && (
                                 <Typography
-                                    sx={{ fontSize: '0.75rem', color: '#94a3b8', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}
+                                    sx={{
+                                        fontSize: '0.75rem',
+                                        color: '#94a3b8',
+                                        overflow: 'hidden',
+                                        textOverflow: 'ellipsis',
+                                        whiteSpace: 'nowrap',
+                                    }}
                                 >
                                     {consoleLabel}
                                 </Typography>
@@ -532,7 +587,14 @@ export default function AdminSidebar({
                     <Box
                         component="nav"
                         aria-label="Primary"
-                        sx={{ mt: 5, pt: 2, borderTop: '1px solid rgba(255,255,255,0.06)', display: 'flex', flexDirection: 'column', gap: 0.25 }}
+                        sx={{
+                            mt: 5,
+                            pt: 2,
+                            borderTop: '1px solid rgba(255,255,255,0.06)',
+                            display: 'flex',
+                            flexDirection: 'column',
+                            gap: 0.25,
+                        }}
                     >
                         {visibleNavItems.map(
                             ({
@@ -552,8 +614,12 @@ export default function AdminSidebar({
                                         // eslint-disable-next-line @typescript-eslint/no-explicit-any
                                         component={Link as any}
                                         to={navigateTo ?? '#'}
-                                        aria-current={active ? 'page' : undefined}
-                                        onClick={(event: React.MouseEvent<HTMLAnchorElement>) => {
+                                        aria-current={
+                                            active ? 'page' : undefined
+                                        }
+                                        onClick={(
+                                            event: React.MouseEvent<HTMLAnchorElement>,
+                                        ) => {
                                             // Items without a real destination (e.g. "Settings" until
                                             // it's wired up) shouldn't navigate to a broken route.
                                             if (!navigateTo)
@@ -565,26 +631,53 @@ export default function AdminSidebar({
                                             py: 1,
                                             minHeight: 40,
                                             borderLeft: '2px solid',
-                                            borderColor: active ? '#fbbf24' : 'transparent',
-                                            color: active ? '#ffffff' : '#94a3b8',
-                                            bgcolor: active ? 'rgba(251,191,36,0.10)' : 'transparent',
-                                            justifyContent: { md: isRailCollapsed ? 'center' : 'flex-start' },
-                                            pl: { xs: 1.25, md: isRailCollapsed ? 0 : 1.25 },
-                                            pr: { xs: 1.25, md: isRailCollapsed ? 0 : 1.25 },
+                                            borderColor: active
+                                                ? '#fbbf24'
+                                                : 'transparent',
+                                            color: active
+                                                ? '#ffffff'
+                                                : '#94a3b8',
+                                            bgcolor: active
+                                                ? 'rgba(251,191,36,0.10)'
+                                                : 'transparent',
+                                            justifyContent: {
+                                                md: isRailCollapsed
+                                                    ? 'center'
+                                                    : 'flex-start',
+                                            },
+                                            pl: {
+                                                xs: 1.25,
+                                                md: isRailCollapsed ? 0 : 1.25,
+                                            },
+                                            pr: {
+                                                xs: 1.25,
+                                                md: isRailCollapsed ? 0 : 1.25,
+                                            },
                                             '&:hover': {
-                                                bgcolor: active ? 'rgba(251,191,36,0.14)' : 'rgba(255,255,255,0.05)',
-                                                color: active ? '#ffffff' : '#f1f5f9',
+                                                bgcolor: active
+                                                    ? 'rgba(251,191,36,0.14)'
+                                                    : 'rgba(255,255,255,0.05)',
+                                                color: active
+                                                    ? '#ffffff'
+                                                    : '#f1f5f9',
                                             },
                                         }}
                                     >
                                         <ListItemIcon
                                             sx={{
-                                                minWidth: { xs: 44, md: isRailCollapsed ? 40 : 44 },
+                                                minWidth: {
+                                                    xs: 44,
+                                                    md: isRailCollapsed
+                                                        ? 40
+                                                        : 44,
+                                                },
                                                 justifyContent: 'center',
                                                 width: 28,
                                                 height: 28,
                                                 borderRadius: '6px',
-                                                bgcolor: active ? 'rgba(251,191,36,0.15)' : 'transparent',
+                                                bgcolor: active
+                                                    ? 'rgba(251,191,36,0.15)'
+                                                    : 'transparent',
                                                 color: 'inherit',
                                                 display: 'flex',
                                             }}
@@ -592,7 +685,9 @@ export default function AdminSidebar({
                                             <Icon
                                                 className={cn(
                                                     'h-[17px] w-[17px]',
-                                                    active ? 'text-amber-300' : 'text-slate-500',
+                                                    active
+                                                        ? 'text-amber-300'
+                                                        : 'text-slate-500',
                                                 )}
                                             />
                                         </ListItemIcon>
@@ -606,7 +701,11 @@ export default function AdminSidebar({
                                                 overflow: 'hidden',
                                                 textOverflow: 'ellipsis',
                                                 whiteSpace: 'nowrap',
-                                                display: { md: isRailCollapsed ? 'none' : 'block' },
+                                                display: {
+                                                    md: isRailCollapsed
+                                                        ? 'none'
+                                                        : 'block',
+                                                },
                                             }}
                                         >
                                             {label}
@@ -616,9 +715,17 @@ export default function AdminSidebar({
                                                 component="span"
                                                 className={cn(
                                                     'shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold tabular-nums',
-                                                    BADGE_TONE_CLASSES[badge.tone],
+                                                    BADGE_TONE_CLASSES[
+                                                        badge.tone
+                                                    ],
                                                 )}
-                                                sx={{ display: { md: isRailCollapsed ? 'none' : 'block' } }}
+                                                sx={{
+                                                    display: {
+                                                        md: isRailCollapsed
+                                                            ? 'none'
+                                                            : 'block',
+                                                    },
+                                                }}
                                             >
                                                 {badge.label}
                                             </Typography>
@@ -630,7 +737,9 @@ export default function AdminSidebar({
                                     <MuiTooltip
                                         key={label}
                                         title={
-                                            badge?.label ? `${label} · ${badge.label}` : label
+                                            badge?.label
+                                                ? `${label} · ${badge.label}`
+                                                : label
                                         }
                                         placement="right"
                                         arrow
@@ -646,7 +755,14 @@ export default function AdminSidebar({
                 </Box>
 
                 {/* Footer */}
-                <Box sx={{ flexShrink: 0, px: 1.5, py: 1.5, borderTop: '1px solid rgba(255,255,255,0.06)' }}>
+                <Box
+                    sx={{
+                        flexShrink: 0,
+                        px: 1.5,
+                        py: 1.5,
+                        borderTop: '1px solid rgba(255,255,255,0.06)',
+                    }}
+                >
                     <Box
                         sx={{
                             mb: 1,
@@ -659,17 +775,28 @@ export default function AdminSidebar({
                             fontSize: '0.75rem',
                             fontWeight: 500,
                             color: '#94a3b8',
-                            justifyContent: { md: isRailCollapsed ? 'center' : 'flex-start' },
+                            justifyContent: {
+                                md: isRailCollapsed ? 'center' : 'flex-start',
+                            },
                             px: { xs: 1.5, md: isRailCollapsed ? 0 : 1.5 },
                         }}
                     >
                         <Box
                             component="span"
-                            sx={{ width: 6, height: 6, flexShrink: 0, borderRadius: '50%', bgcolor: '#34d399' }}
+                            sx={{
+                                width: 6,
+                                height: 6,
+                                flexShrink: 0,
+                                borderRadius: '50%',
+                                bgcolor: '#34d399',
+                            }}
                         />
                         <Link
                             to="https://stats.uptimerobot.com/hbpwUvexUV"
-                            className={cn('cursor-pointer hover:underline', isRailCollapsed && 'md:hidden')}
+                            className={cn(
+                                'cursor-pointer hover:underline',
+                                isRailCollapsed && 'md:hidden',
+                            )}
                         >
                             View system status
                         </Link>
@@ -685,18 +812,35 @@ export default function AdminSidebar({
                             color: '#94a3b8',
                             fontSize: '0.875rem',
                             fontWeight: 500,
-                            justifyContent: { md: isRailCollapsed ? 'center' : 'flex-start' },
+                            justifyContent: {
+                                md: isRailCollapsed ? 'center' : 'flex-start',
+                            },
                             pl: { xs: 1.5, md: isRailCollapsed ? 0 : 1.5 },
                             pr: { xs: 1.5, md: isRailCollapsed ? 0 : 1.5 },
-                            '&:hover': { bgcolor: 'rgba(244,63,94,0.10)', color: '#fda4af' },
+                            '&:hover': {
+                                bgcolor: 'rgba(244,63,94,0.10)',
+                                color: '#fda4af',
+                            },
                         }}
                     >
-                        <ListItemIcon sx={{ minWidth: { xs: 36, md: isRailCollapsed ? 0 : 36 }, color: 'inherit' }}>
+                        <ListItemIcon
+                            sx={{
+                                minWidth: {
+                                    xs: 36,
+                                    md: isRailCollapsed ? 0 : 36,
+                                },
+                                color: 'inherit',
+                            }}
+                        >
                             <LogOut className="h-4 w-4 shrink-0" />
                         </ListItemIcon>
                         <Typography
                             component="span"
-                            sx={{ display: { md: isRailCollapsed ? 'none' : 'block' } }}
+                            sx={{
+                                display: {
+                                    md: isRailCollapsed ? 'none' : 'block',
+                                },
+                            }}
                         >
                             Log out
                         </Typography>

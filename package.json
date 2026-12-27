@@ -1,0 +1,24 @@
+{
+  "name": "entablature",
+  "version": "1.0.0",
+  "description": "",
+  "homepage": "https://github.com/wajahatmazaharkhan/entablature#readme",
+  "bugs": {
+    "url": "https://github.com/wajahatmazaharkhan/entablature/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wajahatmazaharkhan/entablature.git"
+  },
+  "license": "ISC",
+  "author": "Weborium Labs",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "install:all": "pnpm --dir blog install && pnpm --dir backend install && pnpm --dir admin install",
+    "dev": "concurrently \"pnpm --dir blog dev\" \"pnpm --dir backend dev\" \"pnpm --dir admin dev\""
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}

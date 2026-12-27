@@ -9,7 +9,8 @@ import CircularProgress from '@mui/material/CircularProgress';
 //   <Toaster />                        → renders the toast stack
 // =====================================================================
 
-type ToastType = 'success' | 'error' | 'warning' | 'info' | 'loading' | (string & {});
+type ToastType =
+    'success' | 'error' | 'warning' | 'info' | 'loading' | (string & {});
 
 interface ToastOptions {
     type?: ToastType;
@@ -38,7 +39,10 @@ const toast = {
         return toastId;
     },
     remove(id?: number) {
-        entries = typeof id === 'number' ? entries.filter((entry) => entry.id !== id) : [];
+        entries =
+            typeof id === 'number'
+                ? entries.filter((entry) => entry.id !== id)
+                : [];
         emit();
     },
     dismiss(id?: number) {
@@ -59,7 +63,8 @@ function getSnapshot() {
 
 // Kept for API parity with the previous implementation.
 const createToastManager = () => toast;
-const useToastManager = () => React.useSyncExternalStore(subscribe, getSnapshot, getSnapshot);
+const useToastManager = () =>
+    React.useSyncExternalStore(subscribe, getSnapshot, getSnapshot);
 
 // =====================================================================
 // Presentational pieces (kept exported for API parity)
@@ -144,13 +149,17 @@ function Toaster({
             {items.map((entry, index) => {
                 const severity = severityFor(entry.type);
                 const autoHideDuration =
-                    entry.duration ?? (entry.type === 'loading' ? null : defaultDuration);
+                    entry.duration ??
+                    (entry.type === 'loading' ? null : defaultDuration);
 
                 return (
                     <Snackbar
                         key={entry.id}
                         open
-                        anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
+                        anchorOrigin={{
+                            vertical: 'bottom',
+                            horizontal: 'right',
+                        }}
                         autoHideDuration={autoHideDuration}
                         onClose={() => toast.remove(entry.id)}
                         sx={{ bottom: `${16 + index * 76}px !important` }}
@@ -160,7 +169,12 @@ function Toaster({
                             variant="filled"
                             onClose={() => toast.remove(entry.id)}
                             icon={
-                                entry.type === 'loading' ? <CircularProgress size={18} color="inherit" /> : undefined
+                                entry.type === 'loading' ? (
+                                    <CircularProgress
+                                        size={18}
+                                        color="inherit"
+                                    />
+                                ) : undefined
                             }
                             sx={{ width: '100%', alignItems: 'center' }}
                         >
@@ -194,4 +208,4 @@ export {
     createToastManager,
     toast,
     useToastManager,
-}
+};

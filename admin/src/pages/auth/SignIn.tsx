@@ -36,14 +36,29 @@ export default function SignIn() {
                         alt="Your Company"
                         src="https://pub-d65f9d792dba44cfb4b36fdd1925ed72.r2.dev/TheEvidence_logo.png"
                         draggable="false"
-                        style={{ height: 200, width: 'auto', margin: '0 auto', display: 'block' }}
+                        style={{
+                            height: 200,
+                            width: 'auto',
+                            margin: '0 auto',
+                            display: 'block',
+                        }}
                     />
 
-                    <Typography variant="h5" sx={{ mt: 3, fontWeight: 700, letterSpacing: '-0.02em' }}>
+                    <Typography
+                        variant="h5"
+                        sx={{
+                            mt: 3,
+                            fontWeight: 700,
+                            letterSpacing: '-0.02em',
+                        }}
+                    >
                         Sign in to the panel
                     </Typography>
 
-                    <Typography variant="body2" sx={{ mt: 1, color: 'text.secondary' }}>
+                    <Typography
+                        variant="body2"
+                        sx={{ mt: 1, color: 'text.secondary' }}
+                    >
                         Choose your role to continue
                     </Typography>
                 </Box>

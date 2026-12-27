@@ -283,7 +283,7 @@ export const createBlog = async (req: Request, res: Response) => {
       pdfs,
     });
 
-    console.log("✅ Blog created successfully:", blog._id);
+    console.log("Blog created successfully:", blog._id);
 
     return res.status(201).json({
       success: true,
@@ -530,6 +530,20 @@ export const updateBlog = async (req: Request, res: Response) => {
         success: false,
         message: "Blog not found",
       });
+    }
+
+    const { author } = req.body;
+    if (author !== undefined && author !== String(blog.author)) {
+      if (!["ADMIN", "EDITOR"].includes(req.user!.role)) {
+        return res.status(403).json({ success: false, message: "Not allowed to change author" });
+      }
+      if (
+        !mongoose.Types.ObjectId.isValid(String(author)) ||
+        !(await mongoose.model("User").exists({ _id: author }))
+      ) {
+        return res.status(400).json({ success: false, message: "Invalid author" });
+      }
+      blog.author = new mongoose.Types.ObjectId(String(author));
     }
 
     // Update text fields only when supplied.

@@ -1,12 +1,11 @@
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from 'react-router-dom';
 
 const UnauthorizedAccess = () => {
-
     const navigate = useNavigate();
 
     const navigateBack = () => {
         navigate(-1); // Navigate back to the previous page
-    }
+    };
 
     return (
         <div className="h-screen flex items-center justify-center">

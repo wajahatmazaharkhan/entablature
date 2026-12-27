@@ -2690,10 +2690,6 @@ const categories = [
                                 );
                             });
                         }
-
-                        console.log(
-                            `🚀 Dispatching ${activeDocType} upload request...`,
-                        );
                         const response = await apiClient.post(
                             '/blog/upload',
                             formData,

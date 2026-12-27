@@ -7,7 +7,7 @@ const AdminAccessDenied = () => {
     const navigate = useNavigate();
 
     const error = searchParams.get('error');
-    useTitle('Access Restricted')
+    useTitle('Access Restricted');
 
     if (error !== 'admin_access_denied') {
         return (

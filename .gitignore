@@ -8,3 +8,5 @@ dist/
 backend/package-lock.json
 blog/.astro/dev.json
 blog/.astro/settings.json
+
+node_modules

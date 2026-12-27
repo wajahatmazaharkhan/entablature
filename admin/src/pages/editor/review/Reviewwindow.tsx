@@ -15,6 +15,8 @@ import {
     Edit3,
     ImageIcon,
     Users,
+    SquarePen,
+    TriangleExclamationPoint,
 } from 'lucide-react';
 import ManuscriptPreview from './ManuscriptPreview';
 import { apiClient } from '@/api/api-client';
@@ -89,7 +91,7 @@ interface Blog {
 // =====================================================================
 
 export default function ReviewWindow() {
-    useTitle('Review Window')
+    useTitle('Review Window');
     const { slug } = useParams<{ slug: string }>();
     const navigate = useNavigate();
 
@@ -156,7 +158,7 @@ export default function ReviewWindow() {
                 `/blog/statusupdate/${blog._id}`,
                 {
                     status: newStatus,
-                    feedbackNotes
+                    feedbackNotes,
                 },
             );
 
@@ -164,23 +166,43 @@ export default function ReviewWindow() {
                 setBlog({ ...blog, status: newStatus });
                 toast.add({
                     type: 'success',
-                    description: `Document status updated to: ${newStatus.toUpperCase()}`
-                })
+                    description: `Document status updated to: ${newStatus.toUpperCase()}`,
+                });
             }
         } catch (err: any) {
             if (err.status === 409) {
                 toast.add({
                     type: 'error',
-                    description: `Document already published`
-                })
-                return
+                    description: `Document already published`,
+                });
+                return;
             }
             toast.add({
                 type: 'error',
-                description: `Failed to update status`
-            })
+                description: `Failed to update status`,
+            });
         } finally {
             setIsUpdatingStatus(false);
+        }
+    };
+
+    const deletePost = async () => {
+        const confirmed = window.confirm(
+            'Are you sure you want to delete this post? This action cannot be undone.'
+        );
+
+        if (!confirmed) return;
+
+        try {
+            const res = await apiClient.delete(`/blog/delete/${blog?._id}`);
+            console.log(res)
+            if (res.status === 200) {
+                alert('Post has been deleted!')
+                navigate(-1)
+            }
+        } catch (error) {
+            console.log(error)
+            alert('Error deleting post!')
         }
     };
 
@@ -388,72 +410,85 @@ export default function ReviewWindow() {
                                 {/* Co-Authors Box */}
 
                                 {/* Co-Authors Box */}
-                                {(coAuthors.length > 0 || externalCoAuthors.length > 0) && (
-                                    <div className="mt-4 rounded-2xl border border-slate-100 bg-slate-50/50 p-5">
-                                        <div className="mb-4 flex items-center gap-2">
-                                            <Users className="h-4 w-4 text-slate-400" />
-                                            <h4 className="text-[11px] font-bold uppercase tracking-widest text-slate-500">
-                                                Contributors ({coAuthors.length + externalCoAuthors.length})
-                                            </h4>
-                                        </div>
+                                {(coAuthors.length > 0 ||
+                                    externalCoAuthors.length > 0) && (
+                                        <div className="mt-4 rounded-2xl border border-slate-100 bg-slate-50/50 p-5">
+                                            <div className="mb-4 flex items-center gap-2">
+                                                <Users className="h-4 w-4 text-slate-400" />
+                                                <h4 className="text-[11px] font-bold uppercase tracking-widest text-slate-500">
+                                                    Contributors (
+                                                    {coAuthors.length +
+                                                        externalCoAuthors.length}
+                                                    )
+                                                </h4>
+                                            </div>
 
-                                        <div className="flex flex-wrap gap-3">
-                                            {coAuthors.map((coAuthor) => (
-                                                <div
-                                                    key={coAuthor._id}
-                                                    className="flex items-center gap-3 rounded-xl bg-white px-3 py-2 shadow-sm ring-1 ring-inset ring-slate-200"
-                                                >
-                                                    <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full border-2 border-white shadow-sm">
-                                                        <img
-                                                            src={
-                                                                coAuthor.avatar ||
-                                                                "https://ui-avatars.com/api/?name=" +
-                                                                encodeURIComponent(coAuthor.name)
-                                                            }
-                                                            alt={coAuthor.name}
-                                                            className="h-full w-full object-cover"
-                                                        />
-                                                    </div>
+                                            <div className="flex flex-wrap gap-3">
+                                                {coAuthors.map((coAuthor) => (
+                                                    <div
+                                                        key={coAuthor._id}
+                                                        className="flex items-center gap-3 rounded-xl bg-white px-3 py-2 shadow-sm ring-1 ring-inset ring-slate-200"
+                                                    >
+                                                        <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full border-2 border-white shadow-sm">
+                                                            <img
+                                                                src={
+                                                                    coAuthor.avatar ||
+                                                                    'https://ui-avatars.com/api/?name=' +
+                                                                    encodeURIComponent(
+                                                                        coAuthor.name,
+                                                                    )
+                                                                }
+                                                                alt={coAuthor.name}
+                                                                className="h-full w-full object-cover"
+                                                            />
+                                                        </div>
 
-                                                    <div>
-                                                        <p className="text-sm font-bold text-slate-900">
-                                                            {coAuthor.name}
-                                                        </p>
-                                                        {coAuthor.username && (
-                                                            <p className="text-[11px] font-medium text-slate-400">
-                                                                @{coAuthor.username}
+                                                        <div>
+                                                            <p className="text-sm font-bold text-slate-900">
+                                                                {coAuthor.name}
                                                             </p>
-                                                        )}
-                                                        <span className="text-[10px] font-semibold uppercase tracking-wide text-blue-600">
-                                                            Registered
-                                                        </span>
+                                                            {coAuthor.username && (
+                                                                <p className="text-[11px] font-medium text-slate-400">
+                                                                    @
+                                                                    {
+                                                                        coAuthor.username
+                                                                    }
+                                                                </p>
+                                                            )}
+                                                            <span className="text-[10px] font-semibold uppercase tracking-wide text-blue-600">
+                                                                Registered
+                                                            </span>
+                                                        </div>
                                                     </div>
-                                                </div>
-                                            ))}
+                                                ))}
 
-                                            {externalCoAuthors.map((name, index) => (
-                                                <div
-                                                    key={`external-${index}`}
-                                                    className="flex items-center gap-3 rounded-xl bg-white px-3 py-2 shadow-sm ring-1 ring-inset ring-amber-200"
-                                                >
-                                                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-amber-50 text-sm font-bold text-amber-700">
-                                                        {name.charAt(0).toUpperCase()}
-                                                    </div>
+                                                {externalCoAuthors.map(
+                                                    (name, index) => (
+                                                        <div
+                                                            key={`external-${index}`}
+                                                            className="flex items-center gap-3 rounded-xl bg-white px-3 py-2 shadow-sm ring-1 ring-inset ring-amber-200"
+                                                        >
+                                                            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-amber-50 text-sm font-bold text-amber-700">
+                                                                {name
+                                                                    .charAt(0)
+                                                                    .toUpperCase()}
+                                                            </div>
 
-                                                    <div>
-                                                        <p className="text-sm font-bold text-slate-900">
-                                                            {name}
-                                                        </p>
-                                                        <span className="text-[10px] font-semibold uppercase tracking-wide text-amber-600">
-                                                            External Contributor
-                                                        </span>
-                                                    </div>
-                                                </div>
-                                            ))}
+                                                            <div>
+                                                                <p className="text-sm font-bold text-slate-900">
+                                                                    {name}
+                                                                </p>
+                                                                <span className="text-[10px] font-semibold uppercase tracking-wide text-amber-600">
+                                                                    External
+                                                                    Contributor
+                                                                </span>
+                                                            </div>
+                                                        </div>
+                                                    ),
+                                                )}
+                                            </div>
                                         </div>
-                                    </div>
-                                )}
-
+                                    )}
                             </div>
                         </div>
 
@@ -675,17 +710,21 @@ export default function ReviewWindow() {
                                         {blog.docType}
                                     </div>
                                 </div>
-                                {(coAuthors.length > 0 || externalCoAuthors.length > 0) && (
-                                    <div>
-                                        <label className="text-[10px] font-bold uppercase tracking-widest text-slate-400">
-                                            All Contributors
-                                        </label>
+                                {(coAuthors.length > 0 ||
+                                    externalCoAuthors.length > 0) && (
+                                        <div>
+                                            <label className="text-[10px] font-bold uppercase tracking-widest text-slate-400">
+                                                All Contributors
+                                            </label>
 
-                                        <div className="mt-1.5 w-full rounded-xl bg-slate-50 p-3 text-sm font-semibold text-slate-700 ring-1 ring-inset ring-slate-200/60">
-                                            {[...coAuthors.map((c) => c.name), ...externalCoAuthors].join(', ')}
+                                            <div className="mt-1.5 w-full rounded-xl bg-slate-50 p-3 text-sm font-semibold text-slate-700 ring-1 ring-inset ring-slate-200/60">
+                                                {[
+                                                    ...coAuthors.map((c) => c.name),
+                                                    ...externalCoAuthors,
+                                                ].join(', ')}
+                                            </div>
                                         </div>
-                                    </div>
-                                )}
+                                    )}
                             </div>
                         </div>
 
@@ -704,7 +743,8 @@ export default function ReviewWindow() {
                             </div>
 
                             <p className="mb-5 text-xs font-medium leading-relaxed text-slate-500 sm:text-sm">
-                                Leave revision notes or guidance (Visible to Author)
+                                Leave revision notes or guidance (Visible to
+                                Author)
                             </p>
 
                             {/* Feedback */}
@@ -712,7 +752,9 @@ export default function ReviewWindow() {
                                 <textarea
                                     rows={4}
                                     value={feedbackNotes}
-                                    onChange={(e) => setFeedbackNotes(e.target.value)}
+                                    onChange={(e) =>
+                                        setFeedbackNotes(e.target.value)
+                                    }
                                     maxLength={1200}
                                     placeholder={`Add specific guidance or praise for ${blog.author.name}...`}
                                     className="w-full resize-none rounded-2xl border-0 bg-slate-50 p-4 text-sm font-medium leading-relaxed text-slate-900 shadow-inner ring-1 ring-inset ring-slate-200 placeholder:text-slate-400 transition-all duration-200 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-600"
@@ -723,56 +765,19 @@ export default function ReviewWindow() {
                             <div className="mt-3 flex items-center justify-between px-1 text-[11px] font-semibold text-slate-400 sm:text-xs">
                                 <span>Markdown supported</span>
 
-                                <span className={feedbackNotes.length >= 1100 ? "text-amber-500" : ""}>
+                                <span
+                                    className={
+                                        feedbackNotes.length >= 1100
+                                            ? 'text-amber-500'
+                                            : ''
+                                    }
+                                >
                                     {feedbackNotes.length} / 1200
                                 </span>
                             </div>
 
                             {/* Actions */}
                             <div className="mt-7 space-y-3">
-                                {/* Approve & Publish */}
-                                <button
-                                    type="button"
-                                    onClick={() => handleUpdateStatus("PUBLISHED")}
-                                    disabled={isUpdatingStatus || checkedCount < totalChecklist}
-                                    className="
-                group
-                flex
-                w-full
-                min-h-[56px]
-                items-center
-                justify-center
-                gap-2.5
-                rounded-2xl
-                bg-indigo-600
-                px-5
-                py-4
-                text-sm
-                font-bold
-                uppercase
-                tracking-wide
-                text-white
-                shadow-md
-                shadow-indigo-600/20
-                transition-all
-                duration-200
-                hover:bg-indigo-700
-                hover:shadow-lg
-                hover:shadow-indigo-600/25
-                active:scale-[0.99]
-                disabled:cursor-not-allowed
-                disabled:opacity-50
-                disabled:hover:bg-indigo-600
-                disabled:hover:shadow-md
-                disabled:active:scale-100
-                sm:text-base
-            "
-                                >
-                                    <Check className="h-5 w-5 shrink-0 transition-transform duration-200 group-hover:scale-110" />
-
-                                    <span>Approve & Publish</span>
-                                </button>
-
                                 {/* Checklist Warning */}
                                 {checkedCount < totalChecklist && (
                                     <p className="px-2 text-center text-[10px] font-semibold leading-relaxed text-amber-600 sm:text-xs">
@@ -780,46 +785,36 @@ export default function ReviewWindow() {
                                     </p>
                                 )}
 
-                                {/* Reject */}
-                                <button
-                                    type="button"
-                                    onClick={() => handleUpdateStatus("REJECTED")}
-                                    disabled={isUpdatingStatus}
-                                    className="
-                group
-                flex
-                w-full
-                min-h-[52px]
-                items-center
-                justify-center
-                gap-2.5
-                rounded-2xl
-                bg-red-50
-                px-5
-                py-3.5
-                text-sm
-                font-bold
-                uppercase
-                tracking-wide
-                text-red-600
-                ring-1
-                ring-inset
-                ring-red-100
-                transition-all
-                duration-200
-                hover:bg-red-100
-                hover:text-red-700
-                hover:ring-red-200
-                active:scale-[0.99]
-                disabled:cursor-not-allowed
-                disabled:opacity-50
-                disabled:active:scale-100
-                sm:text-base
-            "
-                                >
-                                    <X className="h-5 w-5 shrink-0 transition-transform duration-200 group-hover:scale-110" />
+                                {/* Approve & Publish */}
+                                <button type="button" onClick={() => handleUpdateStatus('PUBLISHED')}
+                                    disabled={isUpdatingStatus || checkedCount < totalChecklist}
+                                    className="group flex w-full min-h-[56px] items-center justify-center gap-2.5 rounded-2xl bg-indigo-600 px-5 py-4 text-sm font-bold uppercase tracking-wide text-white shadow-md shadow-indigo-600/20 transition-all duration-200 hover:bg-indigo-700 hover:shadow-lg hover:shadow-indigo-600/25 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-indigo-600 disabled:hover:shadow-md disabled:active:scale-100 sm:text-base">
+                                    <Check className="h-5 w-5 shrink-0 transition-transform duration-200 group-hover:scale-110" />
+                                    <span>Approve & Publish</span>
+                                </button>
 
+                                {/* Edit Post */}
+                                <button type="button" onClick={() => navigate(`/editor/edit/${slug}`)}
+                                    disabled={isUpdatingStatus}
+                                    className="group flex w-full min-h-[52px] items-center justify-center gap-2.5 rounded-2xl bg-gray-50 px-5 py-3.5 text-sm font-bold uppercase tracking-wide ring-1 ring-inset ring-red-100 transition-all duration-200hover:bg-red-100 hover:text-red-700hover:ring-red-200 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100 sm:text-base">
+                                    <SquarePen className="h-5 w-5 shrink-0 transition-transform duration-200 group-hover:scale-110" />
+                                    <span>Edit Post</span>
+                                </button>
+
+                                {/* Reject */}
+                                <button type="button" onClick={() => handleUpdateStatus('REJECTED')}
+                                    disabled={isUpdatingStatus}
+                                    className="group flex w-full min-h-[52px] items-center justify-center gap-2.5 rounded-2xl bg-red-50 px-5 py-3.5 text-sm font-bold uppercase tracking-wide text-red-600 ring-1 ring-inset ring-red-100 transition-all duration-200hover:bg-red-100 hover:text-red-700hover:ring-red-200 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100 sm:text-base">
+                                    <X className="h-5 w-5 shrink-0 transition-transform duration-200 group-hover:scale-110" />
                                     <span>Reject & unpublish</span>
+                                </button>
+
+                                {/* Reject */}
+                                <button type="button" onClick={() => deletePost()}
+                                    disabled={isUpdatingStatus}
+                                    className="group flex w-full min-h-[52px] items-center justify-center gap-2.5 rounded-2xl bg-red-50 px-5 py-3.5 text-sm font-bold uppercase tracking-wide text-red-600 ring-1 ring-inset ring-red-100 transition-all duration-200hover:bg-red-100 hover:text-red-700hover:ring-red-200 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100 sm:text-base">
+                                    <TriangleExclamationPoint className="h-5 w-5 shrink-0 transition-transform duration-200 group-hover:scale-110" />
+                                    <span>Delete Post</span>
                                 </button>
                             </div>
                         </div>

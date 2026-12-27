@@ -18,10 +18,11 @@ import ReviewQueue from '@/pages/editor/review/Reviewqueue';
 import BlockedUsers from '@/pages/user/BlockedUsers';
 import UnauthorizedAccess from '@/components/route/UnauthorizedAccess';
 import { Toaster } from '@/components/ui/toast';
+import EditPost from '@/pages/editor/edit/EditPost';
 
 function EditorOverviewRoute() {
     const navigate = useNavigate();
-return (
+    return (
         <AdminPanelLayout>
             <EditorOverview
                 onReviewResearch={(item) =>
@@ -34,11 +35,12 @@ return (
 }
 
 const App = () => {
+    const isPublicBootstrapRoute = [
+        '/verify-token',
+        '/auth/login',
+        '/',
+    ].includes(window.location.pathname);
 
-    const isPublicBootstrapRoute = ['/verify-token', '/auth/login', '/'].includes(
-        window.location.pathname,
-    );
-    
     useEffect(() => {
         if (isPublicBootstrapRoute) {
             useAuthStore.getState().setLoading(false);
@@ -74,7 +76,9 @@ const App = () => {
                     <Route path="/verify-token" element={<VerifyToken />} />
 
                     {/* Admin-only routes */}
-                    <Route element={<ProtectedRoute allowedRoles={["ADMIN"]} />}>
+                    <Route
+                        element={<ProtectedRoute allowedRoles={['ADMIN']} />}
+                    >
                         <Route
                             path="/admin/dashboard"
                             element={
@@ -110,7 +114,21 @@ const App = () => {
                     </Route>
 
                     {/* Editor-only routes */}
-                    <Route element={<ProtectedRoute allowedRoles={["EDITOR", "ADMIN"]} />}>
+                    <Route
+                        element={
+                            <ProtectedRoute
+                                allowedRoles={['EDITOR', 'ADMIN']}
+                            />
+                        }
+                    >
+                        <Route
+                            path="/editor/edit/:slug"
+                            element={
+                                <AdminPanelLayout>
+                                    <EditPost />
+                                </AdminPanelLayout>
+                            }
+                        />
                         <Route
                             path="/editor/overview"
                             element={<EditorOverviewRoute />}
@@ -133,7 +151,10 @@ const App = () => {
                         />
                     </Route>
 
-                    <Route path="/unauthorized-access" element={<UnauthorizedAccess />} />
+                    <Route
+                        path="/unauthorized-access"
+                        element={<UnauthorizedAccess />}
+                    />
                     <Route path="*" element={<AdminNotFound />} />
                 </Routes>
             </BrowserRouter>

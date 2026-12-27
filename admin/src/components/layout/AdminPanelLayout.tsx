@@ -88,7 +88,14 @@ export default function AdminPanelLayout({
     };
 
     return (
-        <Box sx={{ display: 'flex', minHeight: '100vh', width: '100%', bgcolor: 'background.default' }}>
+        <Box
+            sx={{
+                display: 'flex',
+                minHeight: '100vh',
+                width: '100%',
+                bgcolor: 'background.default',
+            }}
+        >
             <AdminSidebar
                 role={role}
                 userName={userName}
@@ -99,7 +106,14 @@ export default function AdminPanelLayout({
                 onOpenChange={setIsSidebarOpen}
             />
 
-            <Box sx={{ display: 'flex', minWidth: 0, flex: 1, flexDirection: 'column' }}>
+            <Box
+                sx={{
+                    display: 'flex',
+                    minWidth: 0,
+                    flex: 1,
+                    flexDirection: 'column',
+                }}
+            >
                 {/*
                     In-flow mobile topbar. Sticky, not fixed — it reserves
                     height in the document, so it cannot overlap whatever
@@ -140,11 +154,21 @@ export default function AdminPanelLayout({
                             borderRadius: '8px',
                             color: isSidebarOpen ? '#ffffff' : 'text.secondary',
                             bgcolor: isSidebarOpen ? '#121826' : 'transparent',
-                            transition: 'background-color 150ms ease, transform 150ms ease',
+                            transition:
+                                'background-color 150ms ease, transform 150ms ease',
                             '&:active': { transform: 'scale(0.92)' },
                         }}
                     >
-                        <Box sx={{ position: 'relative', display: 'flex', width: 20, height: 20, alignItems: 'center', justifyContent: 'center' }}>
+                        <Box
+                            sx={{
+                                position: 'relative',
+                                display: 'flex',
+                                width: 20,
+                                height: 20,
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                            }}
+                        >
                             <Menu
                                 className={cn(
                                     'absolute h-5 w-5 transition-all duration-200 ease-out motion-reduce:transition-none',
@@ -182,7 +206,9 @@ export default function AdminPanelLayout({
                             width: '100%',
                             px: { xs: 2, sm: 3, lg: 4 },
                             py: 6,
-                            ...(contentWidth === 'default' ? { maxWidth: 'none' } : {}),
+                            ...(contentWidth === 'default'
+                                ? { maxWidth: 'none' }
+                                : {}),
                         }}
                     >
                         {(title || description || actions) && (
@@ -192,7 +218,10 @@ export default function AdminPanelLayout({
                                     pb: 2.5,
                                     display: 'flex',
                                     flexDirection: { xs: 'column', sm: 'row' },
-                                    alignItems: { xs: 'stretch', sm: 'flex-end' },
+                                    alignItems: {
+                                        xs: 'stretch',
+                                        sm: 'flex-end',
+                                    },
                                     justifyContent: 'space-between',
                                     gap: 4,
                                     borderBottom: '1px solid',
@@ -204,7 +233,10 @@ export default function AdminPanelLayout({
                                         <Typography
                                             variant="h5"
                                             sx={{
-                                                display: { xs: 'none', md: 'block' },
+                                                display: {
+                                                    xs: 'none',
+                                                    md: 'block',
+                                                },
                                                 fontWeight: 600,
                                                 letterSpacing: '-0.015em',
                                                 color: 'text.primary',
@@ -217,7 +249,11 @@ export default function AdminPanelLayout({
                                     {description && (
                                         <Typography
                                             variant="body2"
-                                            sx={{ mt: 1, maxWidth: '42rem', color: 'text.secondary' }}
+                                            sx={{
+                                                mt: 1,
+                                                maxWidth: '42rem',
+                                                color: 'text.secondary',
+                                            }}
                                         >
                                             {description}
                                         </Typography>
@@ -225,7 +261,11 @@ export default function AdminPanelLayout({
                                 </Box>
 
                                 {actions && (
-                                    <Stack direction="row" spacing={1.5} sx={{ flexShrink: 0 }}>
+                                    <Stack
+                                        direction="row"
+                                        spacing={1.5}
+                                        sx={{ flexShrink: 0 }}
+                                    >
                                         {actions}
                                     </Stack>
                                 )}
