@@ -16,7 +16,8 @@
   "main": "index.js",
   "scripts": {
     "install:all": "pnpm --dir blog install && pnpm --dir backend install && pnpm --dir admin install",
-    "dev": "concurrently \"pnpm --dir blog dev\" \"pnpm --dir backend dev\" \"pnpm --dir admin dev\""
+    "dev": "concurrently \"pnpm --dir blog dev\" \"pnpm --dir backend dev\" \"pnpm --dir admin dev\"",
+    "start":"concurrently \"pnpm --dir blog start \" \"pnpm --dir backend start \" \"pnpm --dir admin start\""
   },
   "devDependencies": {
     "concurrently": "^10.1.0"
